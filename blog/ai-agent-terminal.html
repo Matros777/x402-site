@@ -176,6 +176,113 @@
     header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     header.site nav .link { padding: 8px 12px; }
     header.site .lang-switch { margin-left: 8px; }
+
+    /* --- Content basics: lists, inline code, code blocks, tables --- */
+    article ul { margin: 16px 0 22px 22px; color: var(--text-secondary); }
+    article li { margin-bottom: 8px; }
+    article code {
+      font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      background: #161616; border: 1px solid var(--border-subtle);
+      padding: 1px 6px; border-radius: 6px; font-size: 0.88em; color: #d6d6d6;
+    }
+    article table {
+      display: block; width: 100%; max-width: 100%; overflow-x: auto;
+      border-collapse: collapse; margin: 20px 0 26px; font-size: 0.92rem;
+    }
+    article th, article td {
+      text-align: left; vertical-align: top; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); color: var(--text-secondary);
+    }
+    article th { color: var(--text); font-weight: 600; border-bottom-color: #2e2e2e; white-space: nowrap; }
+    article table code { white-space: nowrap; }
+    article pre.code {
+      background: #141414; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 46px 18px 18px;
+      overflow-x: auto; margin: 0;
+      scrollbar-color: #2a2a2a transparent; scrollbar-width: thin;
+    }
+    article pre.code code {
+      background: none; border: 0; padding: 0; border-radius: 0;
+      font-size: 0.86rem; line-height: 1.6; color: #e5e5e5;
+      white-space: pre; font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    article pre.code::-webkit-scrollbar { width: 5px; height: 5px; }
+    article pre.code::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+    article pre.code::-webkit-scrollbar-track { background: transparent; }
+    .code-block { position: relative; margin: 20px 0 28px; }
+    .code-block pre.code { margin-top: 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      background: #222; color: #ddd; border: 1px solid #333;
+      border-radius: 6px; padding: 6px 12px; font-size: 0.78rem;
+      cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s, color .2s;
+    }
+    .copy-btn:hover { background: #333; border-color: #555; color: #fff; }
+    .copy-btn.copied { border-color: #22c55e; color: #22c55e; }
+
+    /* --- GitHub CTA cards (same style as the homepage teaser) --- */
+    .gh-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; font-size: 0.9rem; font-weight: 500;
+      border-radius: var(--radius-sm); background: #2a2a2a; color: #d4d4d4 !important;
+      border: 1px solid #333; cursor: pointer; text-align: center;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .gh-btn:hover {
+      background: #3a3a3a; color: #f5f5f5 !important; border-color: #555;
+      transform: translateY(-1px);
+    }
+    .gh-btn.ghost { background: transparent; color: #8f8f8f !important; border-color: #2a2a2a; }
+    .gh-btn.ghost:hover { background: rgba(255,255,255,0.06); color: #cfcfcf !important; border-color: #444; transform: translateY(-1px); }
+    .gh-cta {
+      display: flex; align-items: center; gap: 22px;
+      margin: 32px 0; padding: 24px 26px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition);
+    }
+    .gh-cta:hover { border-color: #2f2f2f; }
+    .gh-cta-media { flex: 0 0 auto; }
+    article .gh-cta-media img {
+      display: block; width: 96px; height: 96px; max-width: none; margin: 0;
+      border-radius: 18px; border: 1px solid var(--border); background: #050505;
+      object-fit: cover;
+    }
+    .gh-cta-end .gh-cta-media img { width: 112px; height: 112px; }
+    .gh-cta-mid .gh-cta-media img { width: 84px; height: 84px; }
+    .gh-cta-body { min-width: 0; flex: 1 1 auto; }
+    .gh-cta-kicker {
+      font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #3b82f6; margin-bottom: 8px;
+    }
+    .gh-cta h3 {
+      font-size: 1.18rem; font-weight: 600; letter-spacing: -0.02em;
+      line-height: 1.3; margin: 0 0 8px; color: var(--text);
+    }
+    .gh-cta p { font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin: 0 0 14px; }
+    .gh-cta-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+    .gh-cta-tags span {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: var(--radius-full); white-space: nowrap;
+    }
+    .gh-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gh-cta-mid { padding: 20px 22px; gap: 18px; }
+    @media (max-width: 640px) {
+      .gh-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 18px; margin: 26px 0; }
+      .gh-cta-media { flex: 0 0 auto; }
+      html body article .gh-cta .gh-cta-media img {
+        width: 72px !important; height: 72px !important; max-width: none !important;
+        max-height: none !important; margin: 0 !important; border-radius: 14px !important;
+        object-fit: cover !important;
+      }
+      .gh-cta h3 { font-size: 1.12rem; }
+      .gh-cta p { font-size: 0.92rem; }
+      .gh-cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+      .gh-cta-actions .gh-btn { width: 100%; white-space: normal; }
+      .gh-cta-tags span { font-size: 0.66rem; }
+    }
   </style>
 </head>
 <body>
@@ -301,13 +408,26 @@ docker compose up -d --build</code></pre>
 
 <p data-i18n="p14">Что требует ключей: <code>exa_search</code> — бесплатный ключ Exa (Настройки → Общие), <code>generate_image</code> — ключ image API или ASI1-провайдера. Остальные инструменты работают без ключей: BTC Observer — публичный воркер, новости — RSS, веб — обычный HTTP.</p>
 
+<div class="gh-cta gh-cta-mid">
+ <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="84" height="84" loading="lazy" decoding="async"></div>
+ <div class="gh-cta-body">
+  <div class="gh-cta-kicker" data-i18n="ctaMidKicker">AI Agent Terminal · open source</div>
+  <h3 data-i18n="ctaMidTitle">Нужен свой агент под вашими правилами?</h3>
+  <p data-i18n="ctaMidDesc">Исходники, установка в 4 команды и подробный README — на GitHub. Ключи, чаты и данные остаются на вашей машине.</p>
+  <div class="gh-cta-actions">
+   <a class="gh-btn" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="ctaMidBtn1">GitHub проекта →</a>
+   <a class="gh-btn ghost" data-href-ru="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" data-href-en="https://github.com/Matros777/ai-agent-terminal#readme" href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener" data-i18n="ctaMidBtn2">README / установка</a>
+  </div>
+ </div>
+</div>
+
 <h2 data-i18n="h2_6">MCP, Playwright, скиллы, cron и Telegram</h2>
 
 <ul>
  <li data-i18n="li24"><strong>MCP-серверы.</strong> Настройки → MCP поддерживает транспорт <code>stdio</code> (команда + аргументы) и <code>streamable HTTP</code> (URL + заголовки). Есть быстрые пресеты: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Каждый инструмент MCP становится отдельным тулом <code>mcp_<сервер>_<тул></code>; можно выключать отдельные тулы и целые серверы, ключи маскируются и передаются только процессу сервера. Агент сам может предложить подключить или удалить MCP — в чате появляется карточка подтверждения.</li>
  <li data-i18n="li25"><strong>Playwright MCP уже в коробке.</strong> Headless Chromium внутри контейнера даёт 25 браузерных инструментов: открыть страницу, снять accessibility/DOM-снимок, кликнуть, заполнить форму, выполнить JS, прочитать консоль и сеть, сделать скриншот. Скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате картинками. Браузер не нужен на вашем рабочем столе — всё работает в контейнере.</li>
  <li data-i18n="li26"><strong>Скиллы.</strong> Markdown-файлы в <code>workspace/skills/*.md</code> с front matter <code>name</code>/<code>description</code> — это переиспользуемые инструкции («как деплоить на Cloudflare», «как делать SEO-аудит»). Агент видит список скиллов в промпте, подгружает нужный через <code>skill_view</code> и может сам сохранить удачный рецепт через <code>write_file</code>.</li>
- <li data-i18n="li27"><strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Minsk), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.</li>
+ <li data-i18n="li27"><strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Moscow), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.</li>
  <li data-i18n="li28"><strong>Telegram-бот.</strong> В Настройки → Общие достаточно вписать токен @BotFather и свой chat ID — бот сам запустится, установит имя, описание, команды и аватар-логотип. Он работает со всеми инструментами, форматирует Markdown в HTML, присылает картинки (генерация, скриншоты Playwright), принимает фото для vision-моделей и голосовые сообщения (распознавание речи через pydub + SpeechRecognition). Сессии сохраняются в веб-истории с пометкой Telegram. Команды: <code>/new</code>, <code>/id</code>, <code>/help</code>.</li>
 </ul>
 
@@ -333,9 +453,57 @@ docker compose up -d --build</code></pre>
  <li data-i18n="li36">Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.</li>
 </ul>
 
+<h2 data-i18n="h2_10">С телефона и выход в интернет</h2>
+
+<p data-i18n="p18">Веб-интерфейс адаптивный и работает с телефона из коробки — Telegram не единственный вариант. Пока телефон в одной Wi-Fi-сети с машиной, где запущен контейнер, чат открывается по локальному адресу: ни домен, ни HTTPS для этого не нужны.</p>
+
+<ul>
+ <li data-i18n="li37"><strong>В локальной сети.</strong> Узнайте IP машины с контейнером: <code>ipconfig</code> в Windows или <code>hostname -I</code> в Linux. Откройте на телефоне <code>http://&lt;IP&gt;:8020</code> — это тот же чат с историей, настройками и инструментами. В меню браузера выберите «Установить приложение» или «Добавить на главный экран» — появится иконка как у обычного приложения.</li>
+ <li data-i18n="li38"><strong>Если страница не открывается.</strong> Разрешите входящий порт <code>8020</code> в брандмауэре Windows или в <code>ufw</code> на Linux и убедитесь, что телефон в той же сети (а не в гостевом Wi-Fi).</li>
+ <li data-i18n="li39"><strong>Telegram уже работает везде.</strong> Боту не нужны ни домен, ни проброс портов — достаточно токена @BotFather и chat ID. Для мобильного сценария вне дома это самый простой и безопасный путь.</li>
+</ul>
+
+<p data-i18n="p19">Если чат нужен из любой сети и с любого устройства, есть два коротких пути выставить его в интернет. В обоих случаях сначала включите вход по email OTP + PIN в Настройки → Общие → Безопасность и доступ (нужны email владельца и бесплатный ключ Resend): у агента есть shell и файлы, открытым без пароля его оставлять нельзя.</p>
+
+<p data-i18n="p19b"><strong>Вариант A — свой домен и reverse proxy (Caddy).</strong> Направьте A-запись домена на IP сервера и откройте порты 80 и 443. Caddy сам получит и будет продлевать сертификат Let's Encrypt:</p>
+
+<div class="code-block">
+ <button class="copy-btn" type="button" onclick="copyBlock('code2', this)" data-i18n="copyBtn">⧉ Копировать</button>
+ <pre class="code"><code data-i18n="code2"># DNS: chat.example.com → IP сервера; открыты порты 80/443
+caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
+</div>
+
+<p data-i18n="p19c"><strong>Вариант B — Cloudflare Tunnel, без открытых портов.</strong> Подходит, если контейнер стоит за NAT или на домашнем ПК: исходящее соединение само поднимает публичный HTTPS-адрес. Бесплатный быстрый туннель — одна команда:</p>
+
+<div class="code-block">
+ <button class="copy-btn" type="button" onclick="copyBlock('code3', this)" data-i18n="copyBtn">⧉ Копировать</button>
+ <pre class="code"><code data-i18n="code3">cloudflared tunnel --url http://localhost:8020</code></pre>
+</div>
+
+<p data-i18n="p20">Для постоянного адреса на своём домене Cloudflare Tunnel настраивается как named tunnel в Zero Trust — либо оставайтесь на варианте A с Caddy. После подключения домена откройте его на телефоне и добавьте на главный экран: чат будет доступен откуда угодно, а вход останется прикрыт логином и HTTPS.</p>
+
 <h2 data-i18n="h2_9">Кому это подойдёт</h2>
 
 <p data-i18n="p17">AI Agent Terminal — для разработчиков и технических пользователей, которым нужен <strong>свой</strong> агент: с локальными моделями и без облачной зависимости, с реальными инструментами и браузером, доступом из Telegram и расписанием, с данными на собственной машине. Проект открыт для идей и вклада: <a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a>, <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md">документация RU</a>, <a href="https://clawhub.ai/matros777">ClawHub @matros777</a>.</p>
+
+<div class="gh-cta gh-cta-end">
+ <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="112" height="112" loading="lazy" decoding="async"></div>
+ <div class="gh-cta-body">
+  <div class="gh-cta-kicker" data-i18n="ctaEndKicker">Open source · AGPL-3.0 · self-hosted</div>
+  <h3 data-i18n="ctaEndTitle">Попробуйте AI Agent Terminal на своей машине</h3>
+  <p data-i18n="ctaEndDesc">Один Docker-контейнер, 35 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.</p>
+  <div class="gh-cta-tags">
+   <span data-i18n="ctaTag1">35 инструментов</span>
+   <span data-i18n="ctaTag2">MCP + Playwright</span>
+   <span data-i18n="ctaTag3">cron → Telegram</span>
+   <span data-i18n="ctaTag4">Docker · PWA</span>
+  </div>
+  <div class="gh-cta-actions">
+   <a class="gh-btn" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="ctaEndBtn1">GitHub проекта →</a>
+   <a class="gh-btn ghost" data-href-ru="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" data-href-en="https://github.com/Matros777/ai-agent-terminal#readme" href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener" data-i18n="ctaEndBtn2">README.ru / установка</a>
+  </div>
+ </div>
+</div>
 
 
   </div>
@@ -468,7 +636,7 @@ docker compose up -d --build</code></pre>
  li24: "<strong>MCP-серверы.</strong> Настройки → MCP поддерживает транспорт <code>stdio</code> (команда + аргументы) и <code>streamable HTTP</code> (URL + заголовки). Есть быстрые пресеты: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Каждый инструмент MCP становится отдельным тулом <code>mcp_<сервер>_<тул></code>; можно выключать отдельные тулы и целые серверы, ключи маскируются и передаются только процессу сервера. Агент сам может предложить подключить или удалить MCP — в чате появляется карточка подтверждения.",
  li25: "<strong>Playwright MCP уже в коробке.</strong> Headless Chromium внутри контейнера даёт 25 браузерных инструментов: открыть страницу, снять accessibility/DOM-снимок, кликнуть, заполнить форму, выполнить JS, прочитать консоль и сеть, сделать скриншот. Скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате картинками. Браузер не нужен на вашем рабочем столе — всё работает в контейнере.",
  li26: "<strong>Скиллы.</strong> Markdown-файлы в <code>workspace/skills/*.md</code> с front matter <code>name</code>/<code>description</code> — это переиспользуемые инструкции («как деплоить на Cloudflare», «как делать SEO-аудит»). Агент видит список скиллов в промпте, подгружает нужный через <code>skill_view</code> и может сам сохранить удачный рецепт через <code>write_file</code>.",
- li27: "<strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Minsk), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.",
+ li27: "<strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Moscow), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.",
  li28: "<strong>Telegram-бот.</strong> В Настройки → Общие достаточно вписать токен @BotFather и свой chat ID — бот сам запустится, установит имя, описание, команды и аватар-логотип. Он работает со всеми инструментами, форматирует Markdown в HTML, присылает картинки (генерация, скриншоты Playwright), принимает фото для vision-моделей и голосовые сообщения (распознавание речи через pydub + SpeechRecognition). Сессии сохраняются в веб-истории с пометкой Telegram. Команды: <code>/new</code>, <code>/id</code>, <code>/help</code>.",
  h2_7: "Безопасность по умолчанию",
  p15: "Три переключателя в Настройки → Общие → Безопасность и доступ:",
@@ -484,6 +652,32 @@ docker compose up -d --build</code></pre>
  li36: "Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.",
  h2_9: "Кому это подойдёт",
  p17: "AI Agent Terminal — для разработчиков и технических пользователей, которым нужен <strong>свой</strong> агент: с локальными моделями и без облачной зависимости, с реальными инструментами и браузером, доступом из Telegram и расписанием, с данными на собственной машине. Проект открыт для идей и вклада: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">документация RU</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+ h2_10: "С телефона и выход в интернет",
+ p18: "Веб-интерфейс адаптивный и работает с телефона из коробки — Telegram не единственный вариант. Пока телефон в одной Wi-Fi-сети с машиной, где запущен контейнер, чат открывается по локальному адресу: ни домен, ни HTTPS для этого не нужны.",
+ li37: "<strong>В локальной сети.</strong> Узнайте IP машины с контейнером: <code>ipconfig</code> в Windows или <code>hostname -I</code> в Linux. Откройте на телефоне <code>http://&lt;IP&gt;:8020</code> — это тот же чат с историей, настройками и инструментами. В меню браузера выберите «Установить приложение» или «Добавить на главный экран» — появится иконка как у обычного приложения.",
+ li38: "<strong>Если страница не открывается.</strong> Разрешите входящий порт <code>8020</code> в брандмауэре Windows или в <code>ufw</code> на Linux и убедитесь, что телефон в той же сети (а не в гостевом Wi-Fi).",
+ li39: "<strong>Telegram уже работает везде.</strong> Боту не нужны ни домен, ни проброс портов — достаточно токена @BotFather и chat ID. Для мобильного сценария вне дома это самый простой и безопасный путь.",
+ p19: "Если чат нужен из любой сети и с любого устройства, есть два коротких пути выставить его в интернет. В обоих случаях сначала включите вход по email OTP + PIN в Настройки → Общие → Безопасность и доступ (нужны email владельца и бесплатный ключ Resend): у агента есть shell и файлы, открытым без пароля его оставлять нельзя.",
+ p19b: "<strong>Вариант A — свой домен и reverse proxy (Caddy).</strong> Направьте A-запись домена на IP сервера и откройте порты 80 и 443. Caddy сам получит и будет продлевать сертификат Let's Encrypt:",
+ code2: "# DNS: chat.example.com → IP сервера; открыты порты 80/443\ncaddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020",
+ p19c: "<strong>Вариант B — Cloudflare Tunnel, без открытых портов.</strong> Подходит, если контейнер стоит за NAT или на домашнем ПК: исходящее соединение само поднимает публичный HTTPS-адрес. Бесплатный быстрый туннель — одна команда:",
+ code3: "cloudflared tunnel --url http://localhost:8020",
+ p20: "Для постоянного адреса на своём домене Cloudflare Tunnel настраивается как named tunnel в Zero Trust — либо оставайтесь на варианте A с Caddy. После подключения домена откройте его на телефоне и добавьте на главный экран: чат будет доступен откуда угодно, а вход останется прикрыт логином и HTTPS.",
+ ctaMidKicker: "AI Agent Terminal · open source",
+ ctaMidTitle: "Нужен свой агент под вашими правилами?",
+ ctaMidDesc: "Исходники, установка в 4 команды и подробный README — на GitHub. Ключи, чаты и данные остаются на вашей машине.",
+ ctaMidBtn1: "GitHub проекта →",
+ ctaMidBtn2: "README / установка",
+ ctaEndKicker: "Open source · AGPL-3.0 · self-hosted",
+ ctaEndTitle: "Попробуйте AI Agent Terminal на своей машине",
+ ctaEndDesc: "Один Docker-контейнер, 35 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.",
+ ctaEndBtn1: "GitHub проекта →",
+ ctaEndBtn2: "README.ru / установка",
+ ctaTag1: "35 инструментов",
+ ctaTag2: "MCP + Playwright",
+ ctaTag3: "cron → Telegram",
+ ctaTag4: "Docker · PWA",
+
     copyBtn: "⧉ Копировать",
   };
   const embeddedEn = {
@@ -567,7 +761,7 @@ docker compose up -d --build</code></pre>
  li24: "<strong>MCP servers.</strong> Settings → MCP supports <code>stdio</code> (command + args) and <code>streamable HTTP</code> (URL + headers). Presets: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Every MCP tool becomes <code>mcp_<server>_<tool></code>; you can toggle individual tools or whole servers, keys are masked and passed only to that server process. The agent can propose connecting or removing an MCP server — a confirmation card appears in chat.",
  li25: "<strong>Playwright MCP is preinstalled.</strong> Headless Chromium in the container provides 25 browser tools: open pages, DOM/accessibility snapshots, clicks, forms, JS evaluation, console and network logs, screenshots. Screenshots are saved to <code>workspace/uploads</code> and rendered in chat as images — no desktop browser needed.",
  li26: "<strong>Skills.</strong> Markdown files in <code>workspace/skills/*.md</code> with <code>name</code>/<code>description</code> front matter are reusable instructions (\"how to deploy to Cloudflare\", \"how to run an SEO audit\"). The agent sees the skill list in the prompt, loads one with <code>skill_view</code> and can save a new skill itself via <code>write_file</code>.",
- li27: "<strong>Scheduled tasks (cron).</strong> Settings → Tasks: standard 5-field cron (<code>0 9 * * *</code> — every day 09:00), timezone (default Europe/Minsk), task prompt. Each run saves the report to a dedicated chat (\"⏰ …\") and sends it to Telegram. Manage with UI buttons or the <code>cronjob_manage</code> tool.",
+ li27: "<strong>Scheduled tasks (cron).</strong> Settings → Tasks: standard 5-field cron (<code>0 9 * * *</code> — every day 09:00), timezone (default Europe/Moscow), task prompt. Each run saves the report to a dedicated chat (\"⏰ …\") and sends it to Telegram. Manage with UI buttons or the <code>cronjob_manage</code> tool.",
  li28: "<strong>Telegram bot.</strong> In Settings → General add your @BotFather token and chat ID — the bot starts automatically, sets its own name, description, commands and logo avatar. It works with all tools, converts Markdown to HTML, sends images (generated art, Playwright screenshots), accepts photos for vision models and voice messages (speech recognition via pydub + SpeechRecognition). Sessions appear in web History with a Telegram badge. Commands: <code>/new</code>, <code>/id</code>, <code>/help</code>.",
  h2_7: "Security by default",
  p15: "Three switches in Settings → General → Security & access:",
@@ -583,6 +777,32 @@ docker compose up -d --build</code></pre>
  li36: "Test the agent in chat: \"Show the BTC price and take a screenshot of https://example.com\" — you will see a compact tool timeline (click to expand args/result), an answer with the BTC price and the screenshot.",
  h2_9: "Who is it for?",
  p17: "AI Agent Terminal is for developers and technical users who want <strong>their own</strong> agent: local models without cloud lock-in, real tools and a browser, Telegram access and schedules, with data on their own machine. The project is open to ideas and contributions: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal#readme\">documentation</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+ h2_10: "Phone access and going online",
+ p18: "The web interface is responsive and works on a phone out of the box — Telegram is not the only option. While the phone is on the same Wi-Fi as the machine running the container, just open the local address: no domain or HTTPS needed.",
+ li37: "<strong>On your local network.</strong> Find the host IP: <code>ipconfig</code> on Windows or <code>hostname -I</code> on Linux. Open <code>http://&lt;IP&gt;:8020</code> on your phone — same chat, history, settings and tools. In the browser menu choose 'Install app' or 'Add to Home screen' to get an app-like icon.",
+ li38: "<strong>If it does not open.</strong> Allow inbound port <code>8020</code> in the Windows firewall or in <code>ufw</code> on Linux, and make sure the phone is on the same network (not a guest Wi-Fi).",
+ li39: "<strong>Telegram already works anywhere.</strong> The bot needs neither a domain nor forwarded ports — just a @BotFather token and your chat ID. For mobile use away from home this is the simplest and safest route.",
+ p19: "If you need the chat from any network and any device, there are two short ways to expose it to the internet. In both cases enable email OTP + PIN login first in Settings → General → Security &amp; access (owner email and a free Resend key required): the agent has shell and file access, so never leave it open without a password.",
+ p19b: "<strong>Option A — your own domain and a reverse proxy (Caddy).</strong> Point the domain's A record to the server IP and open ports 80 and 443. Caddy obtains and renews the Let's Encrypt certificate automatically:",
+ code2: "# DNS: chat.example.com → server IP; ports 80/443 open\ncaddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020",
+ p19c: "<strong>Option B — Cloudflare Tunnel, no open ports.</strong> Works when the container is behind NAT or on a home PC: an outbound connection publishes a public HTTPS URL. A free quick tunnel is one command:",
+ code3: "cloudflared tunnel --url http://localhost:8020",
+ p20: "For a permanent address on your own domain, configure Cloudflare Tunnel as a named tunnel in Zero Trust — or stay with Option A and Caddy. Once the domain is up, open it on your phone and add it to the home screen: the chat is reachable from anywhere, still protected by login and HTTPS.",
+ ctaMidKicker: "AI Agent Terminal · open source",
+ ctaMidTitle: "Want an agent that runs by your rules?",
+ ctaMidDesc: "Source code, a 4-command install and full docs are on GitHub. Keys, chats and data stay on your machine.",
+ ctaMidBtn1: "Project on GitHub →",
+ ctaMidBtn2: "README / install",
+ ctaEndKicker: "Open source · AGPL-3.0 · self-hosted",
+ ctaEndTitle: "Try AI Agent Terminal on your own machine",
+ ctaEndDesc: "One Docker container, 35 tools, local models via Ollama and no telemetry. Star the repo on GitHub if you find it useful.",
+ ctaEndBtn1: "Project on GitHub →",
+ ctaEndBtn2: "README / install",
+ ctaTag1: "35 tools",
+ ctaTag2: "MCP + Playwright",
+ ctaTag3: "cron → Telegram",
+ ctaTag4: "Docker · PWA",
+
     copyBtn: "⧉ Copy",
   };
   function getNested(obj, path) {
@@ -606,6 +826,10 @@ docker compose up -d --build</code></pre>
     const data = lang === 'en' ? embeddedEn : embeddedRu;
     applyTranslations(data);
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-href-ru]').forEach(el => {
+      const h = lang === 'en' ? (el.getAttribute('data-href-en') || el.getAttribute('data-href-ru')) : el.getAttribute('data-href-ru');
+      el.setAttribute('href', h);
+    });
     localStorage.setItem(LANG_KEY, lang);
     const switcher = document.querySelector('.lang-switch');
     if (switcher) {
