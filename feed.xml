@@ -5,8 +5,15 @@
     <link>https://x402-ai-agent.space/blog/</link>
     <description>Articles about x402 protocol, AI agent payments, agentic economy, and autonomous agents.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 21 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://x402-ai-agent.space/feed.xml" rel="self" type="application/rss+xml"/>
+ <item>
+ <title>AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models</title>
+ <link>https://x402-ai-agent.space/blog/ai-agent-terminal</link>
+ <guid isPermaLink="true">https://x402-ai-agent.space/blog/ai-agent-terminal</guid>
+ <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+ <description>A local AI agent in a single Docker container: 35 tools, MCP, Playwright, a Telegram bot, cron and skills. How it runs even on weak local models via Ollama, how dialog context works, sandbox security and a 4-command install — with free and local key options.</description>
+ </item>
  <item>
  <title>57% Accuracy: The Dashboard That Publicly Checks Its Own Forecasts — and What It Changes</title>
  <link>https://x402-ai-agent.space/blog/57-popadaniy-dashbord-kotoryy-publichno-sveryaet-svoi-prognozy-i-chto-eto-menyaet</link>

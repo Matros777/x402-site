@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space</title>
+  <meta name="description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <meta name="robots" content="index, follow">
+  <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:url" content="https://x402-ai-agent.space/blog/ai-agent-terminal">
+  <meta property="og:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space">
+  <meta property="og:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="x402-ai-agent.space">
+  <meta property="og:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-cover.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-cover.jpg">
+  <link rel="canonical" href="https://x402-ai-agent.space/blog/ai-agent-terminal">
+  <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://x402-ai-agent.space/blog/ai-agent-terminal">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="robots" href="/robots.txt">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="yandex-tableau-widget" content="/assets/favicon/yandex-tableau.png">
+  <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150.png">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --border: #222;
+      --border-subtle: #1a1a1a;
+      --text: #ffffff;
+      --text-secondary: #c9c9c9;
+      --muted: #8f8f8f;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    .wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: #a3a3a3; flex-shrink: 0;
+    }
+    .logo-img { height: 34px; width: auto; border-radius: 6px; }
+    .logo span span { color: #a3a3a3; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav .link {
+      padding: 8px 14px; border-radius: var(--radius-xs);
+      font-size: 0.875rem; color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    nav .link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .lang-switch {
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      padding: 6px 14px !important; font-size: 0.8rem !important;
+    }
+    .lang-switch:hover { border-color: #444; background: rgba(255,255,255,0.06) !important; }
+
+    article { padding: 48px 0 80px; }
+    article img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: 437px;
+      object-fit: cover;
+      margin: 0 auto 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    article h1 {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+    article h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 40px 0 16px;
+    }
+    article p {
+      margin-bottom: 18px;
+      color: var(--text-secondary);
+    }
+    article p strong { color: var(--text); font-weight: 600; }
+    .highlight {
+      margin: 28px 0;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(139,92,246,0.06));
+      border: 1px solid rgba(34,211,238,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .note {
+      margin: 28px 0;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .note a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .note a:hover { color: var(--text); }
+
+    footer.site {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 32px 0 56px; }
+      article h2 { margin-top: 32px; }
+      /* Mobile only: show the whole cover, no cropping (desktop unchanged).
+         !important + html body overrides the fixed 437px / object-fit:cover rule above. */
+      html body article img,
+      html body article figure img,
+      html body article img.inline {
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: contain !important;
+        margin: 14px auto !important;
+      }
+    }
+    /* --- Header: full-width like main page --- */
+    header.site .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header.site .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    header.site .logo { font-size: 1.25rem; gap: 10px; }
+    header.site .logo span span { color: #a3a3a3; }
+    header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    header.site nav .link { padding: 8px 12px; }
+    header.site .lang-switch { margin-left: 8px; }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/img/logo.png" alt="x402-ai-agent.space" class="logo-img" width="34" height="34" fetchpriority="low">
+      <span>x402<span>.ai</span></span>
+    </div>
+    <nav>
+      <a class="link" href="/blog/" data-i18n="nav.back">← Блог</a>
+      <a class="link" href="/" data-i18n="nav.home">На сайт</a>
+      <a class="link lang-switch" href="#" data-i18n="nav.lang">🇬🇧 EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap">
+ <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
+
+ <img src="/assets/img/blog/ai-agent-terminal-cover.jpg" alt="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями" loading="lazy">
+
+ <h1 data-i18n="h1">AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями</h1>
+
+ <div class="meta" data-i18n="meta">2026-12-16 · 10 мин чтения</div>
+
+<p data-i18n="p1">AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 35 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.</p>
+
+<h2 data-i18n="h2_1">Зачем ещё один ИИ-агент</h2>
+
+<p data-i18n="p2">Большинство «агентных» проектов сегодня — это либо облачные платформы, где вы платите за подписку и отдаёте переписку и ключи третьей стороне, либо конструкторы, которые начинаются с пустого чата и требуют вручную собирать инструменты, схемы и MCP-серверы. AI Agent Terminal занял другую позицию: это <strong>self-hosted агент, готовый из коробки</strong>. Один контейнер, одна команда запуска, один ключ провайдера (или локальная модель) — и у вас работающий агент с инструментами, браузером, памятью, Telegram-ботом и расписанием.</p>
+
+<p data-i18n="p3">Проект доступен на GitHub: <a href="https://github.com/Matros777/ai-agent-terminal">Matros777/ai-agent-terminal</a>, подробная документация на русском — в <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md">README.ru.md</a>. Для пользователей OpenClaw есть скилл, который сам разворачивает терминал в Docker и объясняет настройку: <a href="https://clawhub.ai/matros777">ClawHub @matros777</a>.</p>
+
+<h2 data-i18n="h2_2">Лёгкость — в архитектуре, а не в маркетинге</h2>
+
+<p data-i18n="p4">AI Agent Terminal специально спроектирован так, чтобы работать на слабом VPS, домашнем мини-ПК или ноутбуке:</p>
+
+<ul>
+ <li data-i18n="li1"><strong>Один Python-процесс и SQLite.</strong> Сервер написан на стандартной библиотеке Python 3.12, история чатов хранится в SQLite с полнотекстовым поиском FTS5. Нет Redis, Postgres, очередей, брокеров и тяжёлых фреймворков.</li>
+ <li data-i18n="li2"><strong>Фронтенд без сборки.</strong> Весь интерфейс — статические HTML/CSS/JS. Никаких npm-сборок во время работы, service worker не обязателен, PWA-манифест и иконки уже в комплекте.</li>
+ <li data-i18n="li3"><strong>Тяжёлое запускается только по требованию.</strong> Образ содержит Python, Node.js 22, Chromium, ffmpeg и ImageMagick, но headless-браузер поднимается только когда агент реально вызывает Playwright. В простое контейнер почти ничего не потребляет.</li>
+ <li data-i18n="li4"><strong>Три тома данных.</strong> <code>aat-data</code> (настройки, чаты, ключи, конфиги MCP/cron), <code>aat-workspace</code> (рабочие файлы, загрузки, скриншоты, скиллы) и <code>aat-generated</code> (сгенерированные медиа). Бэкап и перенос — это копирование томов.</li>
+ <li data-i18n="li5"><strong>Никакой телеметрии.</strong> Исходящие запросы идут только к выбранному провайдеру модели и к тем инструментам, которые вы включили.</li>
+</ul>
+
+<p data-i18n="p5">Запуск выглядит так:</p>
+
+ <div class="code-block">
+ <button class="copy-btn" type="button" onclick="copyBlock('code1', this)" data-i18n="copyBtn">⧉ Копировать</button>
+ <pre class="code"><code data-i18n="code1">git clone https://github.com/Matros777/ai-agent-terminal.git
+cd ai-agent-terminal
+cp .env.example .env
+docker compose up -d --build</code></pre>
+ </div>
+
+<p data-i18n="p6">После старта интерфейс доступен на <code>http://localhost:8020</code>. Для Windows и Linux есть установочные скрипты <code>install.ps1</code> и <code>install.sh</code>.</p>
+
+<h2 data-i18n="h2_3">Как агент работает со слабыми и локальными моделями</h2>
+
+<p data-i18n="p7">Главная ставка проекта — не только облачные API, но и <strong>локальные модели: Ollama, LM Studio, vLLM, llama.cpp server и любые OpenAI-совместимые эндпоинты</strong>. В Настройки → Провайдеры можно добавить свой base URL и ключ (или пресет Ollama/LM Studio/DeepSeek/OpenRouter/Groq/ASI1), загрузить список моделей и выбрать модель прямо в поле ввода. Рядом с каждой моделью показывается её контекстное окно — сервер парсит <code>context_length</code> из <code>/models</code> провайдера.</p>
+
+<p data-i18n="p8">Почему это работает даже на слабых моделях:</p>
+
+<ul>
+ <li data-i18n="li6"><strong>Простой JSON-цикл ReAct.</strong> Агенту не нужны нативные function calling и сложные SDK. Модель отвечает строго одним JSON-объектом: <code>{"tool": "имя", "args": {...}}</code> для вызова инструмента или <code>{"final": "ответ"}</code> для финального ответа. Цикл короткий и предсказуемый: получили JSON → вызвали инструмент → добавили результат → повторили.</li>
+ <li data-i18n="li7"><strong>Ремонт кривого JSON.</strong> Парсер умеет доставать JSON из markdown-обёрток, чинит реальные переводы строк внутри строк, вытаскивает <code>final</code> или <code>tool</code> из почти-JSON. Слабая модель может ошибаться в кавычках — агент постарается это пережить.</li>
+ <li data-i18n="li8"><strong>Лимиты под слабое железо.</strong> В Настройки → Общие задаются максимальное число шагов (1…30, по умолчанию 10), таймаут запроса и <code>max_tokens</code>. Для медленной модели достаточно 5–8 шагов и коротких ответов.</li>
+ <li data-i18n="li9"><strong>Никаких скрытых пересказов.</strong> Контекст не сжимается и не суммаризируется алгоритмически — вы сами решаете, сколько истории отправлять модели. Это предсказуемо и не съедает лишние токены.</li>
+ <li data-i18n="li10"><strong>Понятные ошибки.</strong> При 429/401 агент пишет короткое сообщение на языке интерфейса без сырого JSON провайдера и предлагает выбрать другую модель или подождать.</li>
+ <li data-i18n="li11"><strong>Отключаемые инструменты.</strong> В Настройки → Инструменты можно выключить ненужные тулы: чем короче список в промпте, тем легче слабой модели выбрать правильный инструмент.</li>
+ <li data-i18n="li12"><strong>Fallback-планировщик.</strong> Если LLM-провайдер недоступен, простые задачи обрабатываются встроенным планировщиком, а не падением сервера.</li>
+</ul>
+
+<p data-i18n="p9">Локальный Ollama подключается так: установите Ollama на хост и скачайте модель с поддержкой вызова инструментов, например <code>ollama pull qwen2.5:7b</code>. В Настройки → Провайдеры укажите base URL <code>http://host.docker.internal:11434/v1</code> (Docker Desktop на macOS/Windows; на Linux — IP хоста или <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> в <code>docker-compose.yml</code>), ключ <code>ollama</code>. Для полностью локального сценария больше никакие ключи не нужны: агент, инструменты, Playwright, cron и Telegram-бот работают внутри вашей сети.</p>
+
+<p data-i18n="p10">Практические советы для слабых моделей:</p>
+
+<ul>
+ <li data-i18n="li13">Поставьте контекст диалога <code>2</code> сообщения (или <code>0</code> для максимальной скорости) — это главный рычаг экономии токенов и времени.</li>
+ <li data-i18n="li14">Оставьте включёнными только нужные инструменты (например, файлы + поиск + BTC), остальные отключите.</li>
+ <li data-i18n="li15">Формулируйте задачу конкретно и коротко, разбивайте сложное на шаги.</li>
+ <li data-i18n="li16">Выбирайте модели с tool-calling: qwen2.5:7b+, qwen3, deepseek, llama3.1 и подобные; модели без вызова инструментов тоже работают через prompt-based формат, но ошибаются чаще.</li>
+</ul>
+
+<h2 data-i18n="h2_4">Контекст диалога: как именно он устроен</h2>
+
+<p data-i18n="p11">Контекст — самая недооценённая часть агента, и здесь всё прозрачно:</p>
+
+<ul>
+ <li data-i18n="li17"><strong>Хранилище.</strong> История лежит в <code>data/chats.db</code> (SQLite) в таблицах <code>chats</code> и <code>messages</code>; сообщения дублируются в FTS5-индекс для полнотекстового поиска. У каждого сообщения есть роль (<code>user</code>/<code>assistant</code>), текст, время и — для ответов агента — JSON-поле <code>steps</code> с шагами инструментов для красивого таймлайна в UI.</li>
+ <li data-i18n="li18"><strong>Что уходит в модель.</strong> При каждом запросе сервер собирает: системный промпт + последние N сообщений истории + текущее сообщение пользователя. Шаги инструментов и их результаты <strong>не раздувают контекст модели</strong> — они сохраняются отдельно для интерфейса.</li>
+ <li data-i18n="li19"><strong>Настройки.</strong> В Настройки → Общие → Контекст диалога: количество истории <code>0</code> (выкл), <code>1…128</code> сообщений или <code>-1</code> (полный контекст без сжатия) и источник — «Все чаты» (общая история, новый чат подхватывает хвост прошлых) или «Только текущий чат». По умолчанию — 2 последних сообщения из всех чатов.</li>
+ <li data-i18n="li20"><strong>Старое не теряется.</strong> Поиск по всем прошлым чатам доступен агенту инструментом <code>chat_history</code> (FTS5). Отдельно живёт память фактов: <code>remember</code>, <code>recall</code>, <code>forget</code> (файл <code>memory.json</code>), она не смешивается с историей чатов.</li>
+ <li data-i18n="li21"><strong>Системный промпт.</strong> Встроенный промпт (протокол JSON, правила, язык ответа) + список включённых инструментов + блоки вложений, MCP и скиллов. В Настройки → Промпт можно добавить свои строки — они <strong>дописываются поверх</strong> встроенного промпта и никогда не заменяют его, поэтому JSON-формат и инструменты продолжают работать.</li>
+ <li data-i18n="li22"><strong>Вложения.</strong> Изображения передаются vision-модели как image_url; текстовые файлы вставляются в сообщение; файлы из <code>workspace/</code> доступны через файловые инструменты.</li>
+ <li data-i18n="li23"><strong>После перезагрузки страницы</strong> сообщения, шаги инструментов и результат подтягиваются из SQLite — чат выглядит так же, как при живом ответе.</li>
+</ul>
+
+<p data-i18n="p12">Для локальной модели с окном 4K–8K токенов связка «контекст 0–2 сообщения + 5–8 шагов + короткий системный промпт» даёт комфортную работу без обрезки и тормозов. Для DeepSeek с окном 1M можно включить полный контекст и работать в длинных сессиях.</p>
+
+<h2 data-i18n="h2_5">Все 35 встроенных инструментов</h2>
+
+<p data-i18n="p13">Инструменты сгруппированы по назначению; у каждого есть описание, которое модель видит сразу.</p>
+
+ <table>
+ <thead>
+ <tr><th data-i18n="t1">Категория</th><th data-i18n="t2">Инструменты</th><th data-i18n="t3">Что делают</th></tr>
+ </thead>
+ <tbody>
+ <tr><td data-i18n="r1a">Shell и файлы</td><td data-i18n="r1b"><code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code></td><td data-i18n="r12">Команды в sandbox-пользователе, чтение/запись/точечная правка файлов, поиск по workspace</td></tr>
+ <tr><td data-i18n="r2a">Веб и поиск</td><td data-i18n="r2b"><code>web_fetch</code>, <code>http_get</code>, <code>exa_search</code>, <code>news_search</code>, <code>crypto_news</code>, <code>semantic_core</code></td><td data-i18n="r22">Чтение страниц и API, семантический поиск Exa, новости и крипто-новости, SEO-ядро из подсказок Google/Яндекс</td></tr>
+ <tr><td data-i18n="r3a">Крипта (BTC Observer)</td><td data-i18n="r3b"><code>btc_price</code>, <code>btc_report</code>, <code>btc_klines</code>, <code>btc_etf</code>, <code>btc_forecast</code></td><td data-i18n="r32">Курс, полный отчёт с индикаторами, свечи, потоки ETF, прогноз и уровни</td></tr>
+ <tr><td data-i18n="r4a">Медиа и арт</td><td data-i18n="r4b"><code>generate_image</code>, <code>art_search</code></td><td data-i18n="r42">Генерация изображений через API провайдера и поиск работ в Met Museum</td></tr>
+ <tr><td data-i18n="r5a">Память и история</td><td data-i18n="r5b"><code>remember</code>, <code>recall</code>, <code>forget</code>, <code>chat_history</code></td><td data-i18n="r52">Факты о пользователе/проекте и поиск по прошлым чатам</td></tr>
+ <tr><td data-i18n="r6a">Git и туннель</td><td data-i18n="r6b"><code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code></td><td data-i18n="r62">Работа с git в workspace и публичный SSH-туннель к локальному порту</td></tr>
+ <tr><td data-i18n="r7a">Утилиты</td><td data-i18n="r7b"><code>datetime</code>, <code>calculate</code></td><td data-i18n="r72">Текущее время и вычисления</td></tr>
+ <tr><td data-i18n="r8a">MCP, скиллы, cron</td><td data-i18n="r8b"><code>propose_mcp</code>, <code>remove_mcp</code>, <code>skills_list</code>, <code>skill_view</code>, <code>cronjob_manage</code></td><td data-i18n="r82">Установка/удаление MCP с подтверждением, список и чтение скиллов, управление задачами по расписанию</td></tr>
+ </tbody>
+ </table>
+
+<p data-i18n="p14">Что требует ключей: <code>exa_search</code> — бесплатный ключ Exa (Настройки → Общие), <code>generate_image</code> — ключ image API или ASI1-провайдера. Остальные инструменты работают без ключей: BTC Observer — публичный воркер, новости — RSS, веб — обычный HTTP.</p>
+
+<h2 data-i18n="h2_6">MCP, Playwright, скиллы, cron и Telegram</h2>
+
+<ul>
+ <li data-i18n="li24"><strong>MCP-серверы.</strong> Настройки → MCP поддерживает транспорт <code>stdio</code> (команда + аргументы) и <code>streamable HTTP</code> (URL + заголовки). Есть быстрые пресеты: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Каждый инструмент MCP становится отдельным тулом <code>mcp_<сервер>_<тул></code>; можно выключать отдельные тулы и целые серверы, ключи маскируются и передаются только процессу сервера. Агент сам может предложить подключить или удалить MCP — в чате появляется карточка подтверждения.</li>
+ <li data-i18n="li25"><strong>Playwright MCP уже в коробке.</strong> Headless Chromium внутри контейнера даёт 25 браузерных инструментов: открыть страницу, снять accessibility/DOM-снимок, кликнуть, заполнить форму, выполнить JS, прочитать консоль и сеть, сделать скриншот. Скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате картинками. Браузер не нужен на вашем рабочем столе — всё работает в контейнере.</li>
+ <li data-i18n="li26"><strong>Скиллы.</strong> Markdown-файлы в <code>workspace/skills/*.md</code> с front matter <code>name</code>/<code>description</code> — это переиспользуемые инструкции («как деплоить на Cloudflare», «как делать SEO-аудит»). Агент видит список скиллов в промпте, подгружает нужный через <code>skill_view</code> и может сам сохранить удачный рецепт через <code>write_file</code>.</li>
+ <li data-i18n="li27"><strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Minsk), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.</li>
+ <li data-i18n="li28"><strong>Telegram-бот.</strong> В Настройки → Общие достаточно вписать токен @BotFather и свой chat ID — бот сам запустится, установит имя, описание, команды и аватар-логотип. Он работает со всеми инструментами, форматирует Markdown в HTML, присылает картинки (генерация, скриншоты Playwright), принимает фото для vision-моделей и голосовые сообщения (распознавание речи через pydub + SpeechRecognition). Сессии сохраняются в веб-истории с пометкой Telegram. Команды: <code>/new</code>, <code>/id</code>, <code>/help</code>.</li>
+</ul>
+
+<h2 data-i18n="h2_7">Безопасность по умолчанию</h2>
+
+<p data-i18n="p15">Три переключателя в Настройки → Общие → Безопасность и доступ:</p>
+
+<ul>
+ <li data-i18n="li29"><strong>Только рабочая папка (ON)</strong> — файловые инструменты работают только внутри <code>workspace/</code>; <code>/etc/passwd</code> и <code>../</code> вернут ошибку.</li>
+ <li data-i18n="li30"><strong>Изоляция shell (ON)</strong> — команды выполняются от непривилегированного пользователя <code>sandbox</code>; он не видит <code>.env</code>, папку <code>data/</code> (чаты, ключи, базы) и переменные с секретами.</li>
+ <li data-i18n="li31"><strong>Полный доступ (OFF)</strong> — снимает обе защиты сразу; включайте только осознанно.</li>
+</ul>
+
+<p data-i18n="p16">Дополнительно: <code>data/</code> имеет права 700, <code>.env</code> — 600, ключи MCP передаются только процессу сервера и маскируются в UI. Вход по email OTP + PIN опционален (нужны email владельца и бесплатный ключ Resend). Если выставляете агента в интернет — включите логин и HTTPS-прокси, не оставляйте инстанс с инструментами открытым.</p>
+
+<h2 data-i18n="h2_8">Быстрый старт и первые ключи</h2>
+
+<ul>
+ <li data-i18n="li32">Установите Docker (Docker Desktop на Windows/macOS или Docker Engine на Linux).</li>
+ <li data-i18n="li33">Запустите контейнер командами выше и откройте <code>http://localhost:8020</code>.</li>
+ <li data-i18n="li34">Нажмите ⚙ в верхней панели → <strong>Провайдеры</strong> → выберите пресет (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) или вставьте свой base URL и ключ → загрузите модели → нажмите <strong>Use</strong>.</li>
+ <li data-i18n="li35">Для бесплатного старта подойдёт OpenRouter с моделью <code>:free</code>; для полностью локального — Ollama с <code>qwen2.5:7b</code>. Опционально добавьте ключ Exa для <code>exa_search</code>, image API для <code>generate_image</code> и Telegram-бота.</li>
+ <li data-i18n="li36">Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.</li>
+</ul>
+
+<h2 data-i18n="h2_9">Кому это подойдёт</h2>
+
+<p data-i18n="p17">AI Agent Terminal — для разработчиков и технических пользователей, которым нужен <strong>свой</strong> агент: с локальными моделями и без облачной зависимости, с реальными инструментами и браузером, доступом из Telegram и расписанием, с данными на собственной машине. Проект открыт для идей и вклада: <a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a>, <a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md">документация RU</a>, <a href="https://clawhub.ai/matros777">ClawHub @matros777</a>.</p>
+
+
+  </div>
+</article>
+</main>
+
+<footer class="site" style="border-top:1px solid var(--border-subtle);padding:24px 0;margin-top:16px;">
+  <div class="wrap" style="text-align:center;color:var(--muted);font-size:0.85rem;">
+    <span>© <span id="yr"></span> x402.ai</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
+  "description": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
+  "datePublished": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "x402-ai-agent.space"
+  },
+  "image": "https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-cover.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Блог x402",
+      "item": "https://x402-ai-agent.space/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
+      "item": "https://x402-ai-agent.space/blog/ai-agent-terminal"
+    }
+  ]
+}
+</script>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const DEFAULT_LANG = 'ru';
+  const LANG_KEY = 'x402_lang';
+  const embeddedRu = {
+ title: "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space",
+ metaDescription: "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
+ nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" },
+ backLink: "← Назад к блогу",
+ h1: "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
+ meta: "2026-12-16 · 10 мин чтения",
+ p1: "AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 35 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.",
+ h2_1: "Зачем ещё один ИИ-агент",
+ p2: "Большинство «агентных» проектов сегодня — это либо облачные платформы, где вы платите за подписку и отдаёте переписку и ключи третьей стороне, либо конструкторы, которые начинаются с пустого чата и требуют вручную собирать инструменты, схемы и MCP-серверы. AI Agent Terminal занял другую позицию: это <strong>self-hosted агент, готовый из коробки</strong>. Один контейнер, одна команда запуска, один ключ провайдера (или локальная модель) — и у вас работающий агент с инструментами, браузером, памятью, Telegram-ботом и расписанием.",
+ p3: "Проект доступен на GitHub: <a href=\"https://github.com/Matros777/ai-agent-terminal\">Matros777/ai-agent-terminal</a>, подробная документация на русском — в <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">README.ru.md</a>. Для пользователей OpenClaw есть скилл, который сам разворачивает терминал в Docker и объясняет настройку: <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+ h2_2: "Лёгкость — в архитектуре, а не в маркетинге",
+ p4: "AI Agent Terminal специально спроектирован так, чтобы работать на слабом VPS, домашнем мини-ПК или ноутбуке:",
+ li1: "<strong>Один Python-процесс и SQLite.</strong> Сервер написан на стандартной библиотеке Python 3.12, история чатов хранится в SQLite с полнотекстовым поиском FTS5. Нет Redis, Postgres, очередей, брокеров и тяжёлых фреймворков.",
+ li2: "<strong>Фронтенд без сборки.</strong> Весь интерфейс — статические HTML/CSS/JS. Никаких npm-сборок во время работы, service worker не обязателен, PWA-манифест и иконки уже в комплекте.",
+ li3: "<strong>Тяжёлое запускается только по требованию.</strong> Образ содержит Python, Node.js 22, Chromium, ffmpeg и ImageMagick, но headless-браузер поднимается только когда агент реально вызывает Playwright. В простое контейнер почти ничего не потребляет.",
+ li4: "<strong>Три тома данных.</strong> <code>aat-data</code> (настройки, чаты, ключи, конфиги MCP/cron), <code>aat-workspace</code> (рабочие файлы, загрузки, скриншоты, скиллы) и <code>aat-generated</code> (сгенерированные медиа). Бэкап и перенос — это копирование томов.",
+ li5: "<strong>Никакой телеметрии.</strong> Исходящие запросы идут только к выбранному провайдеру модели и к тем инструментам, которые вы включили.",
+ p5: "Запуск выглядит так:",
+ code1: "git clone https://github.com/Matros777/ai-agent-terminal.git\ncd ai-agent-terminal\ncp .env.example .env\ndocker compose up -d --build",
+ p6: "После старта интерфейс доступен на <code>http://localhost:8020</code>. Для Windows и Linux есть установочные скрипты <code>install.ps1</code> и <code>install.sh</code>.",
+ h2_3: "Как агент работает со слабыми и локальными моделями",
+ p7: "Главная ставка проекта — не только облачные API, но и <strong>локальные модели: Ollama, LM Studio, vLLM, llama.cpp server и любые OpenAI-совместимые эндпоинты</strong>. В Настройки → Провайдеры можно добавить свой base URL и ключ (или пресет Ollama/LM Studio/DeepSeek/OpenRouter/Groq/ASI1), загрузить список моделей и выбрать модель прямо в поле ввода. Рядом с каждой моделью показывается её контекстное окно — сервер парсит <code>context_length</code> из <code>/models</code> провайдера.",
+ p8: "Почему это работает даже на слабых моделях:",
+ li6: "<strong>Простой JSON-цикл ReAct.</strong> Агенту не нужны нативные function calling и сложные SDK. Модель отвечает строго одним JSON-объектом: <code>{\"tool\": \"имя\", \"args\": {...}}</code> для вызова инструмента или <code>{\"final\": \"ответ\"}</code> для финального ответа. Цикл короткий и предсказуемый: получили JSON → вызвали инструмент → добавили результат → повторили.",
+ li7: "<strong>Ремонт кривого JSON.</strong> Парсер умеет доставать JSON из markdown-обёрток, чинит реальные переводы строк внутри строк, вытаскивает <code>final</code> или <code>tool</code> из почти-JSON. Слабая модель может ошибаться в кавычках — агент постарается это пережить.",
+ li8: "<strong>Лимиты под слабое железо.</strong> В Настройки → Общие задаются максимальное число шагов (1…30, по умолчанию 10), таймаут запроса и <code>max_tokens</code>. Для медленной модели достаточно 5–8 шагов и коротких ответов.",
+ li9: "<strong>Никаких скрытых пересказов.</strong> Контекст не сжимается и не суммаризируется алгоритмически — вы сами решаете, сколько истории отправлять модели. Это предсказуемо и не съедает лишние токены.",
+ li10: "<strong>Понятные ошибки.</strong> При 429/401 агент пишет короткое сообщение на языке интерфейса без сырого JSON провайдера и предлагает выбрать другую модель или подождать.",
+ li11: "<strong>Отключаемые инструменты.</strong> В Настройки → Инструменты можно выключить ненужные тулы: чем короче список в промпте, тем легче слабой модели выбрать правильный инструмент.",
+ li12: "<strong>Fallback-планировщик.</strong> Если LLM-провайдер недоступен, простые задачи обрабатываются встроенным планировщиком, а не падением сервера.",
+ p9: "Локальный Ollama подключается так: установите Ollama на хост и скачайте модель с поддержкой вызова инструментов, например <code>ollama pull qwen2.5:7b</code>. В Настройки → Провайдеры укажите base URL <code>http://host.docker.internal:11434/v1</code> (Docker Desktop на macOS/Windows; на Linux — IP хоста или <code>extra_hosts: [\"host.docker.internal:host-gateway\"]</code> в <code>docker-compose.yml</code>), ключ <code>ollama</code>. Для полностью локального сценария больше никакие ключи не нужны: агент, инструменты, Playwright, cron и Telegram-бот работают внутри вашей сети.",
+ p10: "Практические советы для слабых моделей:",
+ li13: "Поставьте контекст диалога <code>2</code> сообщения (или <code>0</code> для максимальной скорости) — это главный рычаг экономии токенов и времени.",
+ li14: "Оставьте включёнными только нужные инструменты (например, файлы + поиск + BTC), остальные отключите.",
+ li15: "Формулируйте задачу конкретно и коротко, разбивайте сложное на шаги.",
+ li16: "Выбирайте модели с tool-calling: qwen2.5:7b+, qwen3, deepseek, llama3.1 и подобные; модели без вызова инструментов тоже работают через prompt-based формат, но ошибаются чаще.",
+ h2_4: "Контекст диалога: как именно он устроен",
+ p11: "Контекст — самая недооценённая часть агента, и здесь всё прозрачно:",
+ li17: "<strong>Хранилище.</strong> История лежит в <code>data/chats.db</code> (SQLite) в таблицах <code>chats</code> и <code>messages</code>; сообщения дублируются в FTS5-индекс для полнотекстового поиска. У каждого сообщения есть роль (<code>user</code>/<code>assistant</code>), текст, время и — для ответов агента — JSON-поле <code>steps</code> с шагами инструментов для красивого таймлайна в UI.",
+ li18: "<strong>Что уходит в модель.</strong> При каждом запросе сервер собирает: системный промпт + последние N сообщений истории + текущее сообщение пользователя. Шаги инструментов и их результаты <strong>не раздувают контекст модели</strong> — они сохраняются отдельно для интерфейса.",
+ li19: "<strong>Настройки.</strong> В Настройки → Общие → Контекст диалога: количество истории <code>0</code> (выкл), <code>1…128</code> сообщений или <code>-1</code> (полный контекст без сжатия) и источник — «Все чаты» (общая история, новый чат подхватывает хвост прошлых) или «Только текущий чат». По умолчанию — 2 последних сообщения из всех чатов.",
+ li20: "<strong>Старое не теряется.</strong> Поиск по всем прошлым чатам доступен агенту инструментом <code>chat_history</code> (FTS5). Отдельно живёт память фактов: <code>remember</code>, <code>recall</code>, <code>forget</code> (файл <code>memory.json</code>), она не смешивается с историей чатов.",
+ li21: "<strong>Системный промпт.</strong> Встроенный промпт (протокол JSON, правила, язык ответа) + список включённых инструментов + блоки вложений, MCP и скиллов. В Настройки → Промпт можно добавить свои строки — они <strong>дописываются поверх</strong> встроенного промпта и никогда не заменяют его, поэтому JSON-формат и инструменты продолжают работать.",
+ li22: "<strong>Вложения.</strong> Изображения передаются vision-модели как image_url; текстовые файлы вставляются в сообщение; файлы из <code>workspace/</code> доступны через файловые инструменты.",
+ li23: "<strong>После перезагрузки страницы</strong> сообщения, шаги инструментов и результат подтягиваются из SQLite — чат выглядит так же, как при живом ответе.",
+ p12: "Для локальной модели с окном 4K–8K токенов связка «контекст 0–2 сообщения + 5–8 шагов + короткий системный промпт» даёт комфортную работу без обрезки и тормозов. Для DeepSeek с окном 1M можно включить полный контекст и работать в длинных сессиях.",
+ h2_5: "Все 35 встроенных инструментов",
+ p13: "Инструменты сгруппированы по назначению; у каждого есть описание, которое модель видит сразу.",
+ t1: "Категория",
+ t2: "Инструменты",
+ t3: "Что делают",
+ r1a: "Shell и файлы",
+ r1b: "<code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>",
+ r12: "Команды в sandbox-пользователе, чтение/запись/точечная правка файлов, поиск по workspace",
+ r2a: "Веб и поиск",
+ r2b: "<code>web_fetch</code>, <code>http_get</code>, <code>exa_search</code>, <code>news_search</code>, <code>crypto_news</code>, <code>semantic_core</code>",
+ r22: "Чтение страниц и API, семантический поиск Exa, новости и крипто-новости, SEO-ядро из подсказок Google/Яндекс",
+ r3a: "Крипта (BTC Observer)",
+ r3b: "<code>btc_price</code>, <code>btc_report</code>, <code>btc_klines</code>, <code>btc_etf</code>, <code>btc_forecast</code>",
+ r32: "Курс, полный отчёт с индикаторами, свечи, потоки ETF, прогноз и уровни",
+ r4a: "Медиа и арт",
+ r4b: "<code>generate_image</code>, <code>art_search</code>",
+ r42: "Генерация изображений через API провайдера и поиск работ в Met Museum",
+ r5a: "Память и история",
+ r5b: "<code>remember</code>, <code>recall</code>, <code>forget</code>, <code>chat_history</code>",
+ r52: "Факты о пользователе/проекте и поиск по прошлым чатам",
+ r6a: "Git и туннель",
+ r6b: "<code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code>",
+ r62: "Работа с git в workspace и публичный SSH-туннель к локальному порту",
+ r7a: "Утилиты",
+ r7b: "<code>datetime</code>, <code>calculate</code>",
+ r72: "Текущее время и вычисления",
+ r8a: "MCP, скиллы, cron",
+ r8b: "<code>propose_mcp</code>, <code>remove_mcp</code>, <code>skills_list</code>, <code>skill_view</code>, <code>cronjob_manage</code>",
+ r82: "Установка/удаление MCP с подтверждением, список и чтение скиллов, управление задачами по расписанию",
+ p14: "Что требует ключей: <code>exa_search</code> — бесплатный ключ Exa (Настройки → Общие), <code>generate_image</code> — ключ image API или ASI1-провайдера. Остальные инструменты работают без ключей: BTC Observer — публичный воркер, новости — RSS, веб — обычный HTTP.",
+ h2_6: "MCP, Playwright, скиллы, cron и Telegram",
+ li24: "<strong>MCP-серверы.</strong> Настройки → MCP поддерживает транспорт <code>stdio</code> (команда + аргументы) и <code>streamable HTTP</code> (URL + заголовки). Есть быстрые пресеты: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Каждый инструмент MCP становится отдельным тулом <code>mcp_<сервер>_<тул></code>; можно выключать отдельные тулы и целые серверы, ключи маскируются и передаются только процессу сервера. Агент сам может предложить подключить или удалить MCP — в чате появляется карточка подтверждения.",
+ li25: "<strong>Playwright MCP уже в коробке.</strong> Headless Chromium внутри контейнера даёт 25 браузерных инструментов: открыть страницу, снять accessibility/DOM-снимок, кликнуть, заполнить форму, выполнить JS, прочитать консоль и сеть, сделать скриншот. Скриншоты сохраняются в <code>workspace/uploads</code> и показываются прямо в чате картинками. Браузер не нужен на вашем рабочем столе — всё работает в контейнере.",
+ li26: "<strong>Скиллы.</strong> Markdown-файлы в <code>workspace/skills/*.md</code> с front matter <code>name</code>/<code>description</code> — это переиспользуемые инструкции («как деплоить на Cloudflare», «как делать SEO-аудит»). Агент видит список скиллов в промпте, подгружает нужный через <code>skill_view</code> и может сам сохранить удачный рецепт через <code>write_file</code>.",
+ li27: "<strong>Задачи по расписанию (cron).</strong> Настройки → Задачи: обычный cron из 5 полей (<code>0 9 * * *</code> — каждый день в 09:00), часовой пояс (по умолчанию Europe/Minsk), текст задания. Каждый запуск сохраняет отчёт в отдельный чат «⏰ …» и отправляет его в Telegram. Управление — кнопками в UI или инструментом <code>cronjob_manage</code>.",
+ li28: "<strong>Telegram-бот.</strong> В Настройки → Общие достаточно вписать токен @BotFather и свой chat ID — бот сам запустится, установит имя, описание, команды и аватар-логотип. Он работает со всеми инструментами, форматирует Markdown в HTML, присылает картинки (генерация, скриншоты Playwright), принимает фото для vision-моделей и голосовые сообщения (распознавание речи через pydub + SpeechRecognition). Сессии сохраняются в веб-истории с пометкой Telegram. Команды: <code>/new</code>, <code>/id</code>, <code>/help</code>.",
+ h2_7: "Безопасность по умолчанию",
+ p15: "Три переключателя в Настройки → Общие → Безопасность и доступ:",
+ li29: "<strong>Только рабочая папка (ON)</strong> — файловые инструменты работают только внутри <code>workspace/</code>; <code>/etc/passwd</code> и <code>../</code> вернут ошибку.",
+ li30: "<strong>Изоляция shell (ON)</strong> — команды выполняются от непривилегированного пользователя <code>sandbox</code>; он не видит <code>.env</code>, папку <code>data/</code> (чаты, ключи, базы) и переменные с секретами.",
+ li31: "<strong>Полный доступ (OFF)</strong> — снимает обе защиты сразу; включайте только осознанно.",
+ p16: "Дополнительно: <code>data/</code> имеет права 700, <code>.env</code> — 600, ключи MCP передаются только процессу сервера и маскируются в UI. Вход по email OTP + PIN опционален (нужны email владельца и бесплатный ключ Resend). Если выставляете агента в интернет — включите логин и HTTPS-прокси, не оставляйте инстанс с инструментами открытым.",
+ h2_8: "Быстрый старт и первые ключи",
+ li32: "Установите Docker (Docker Desktop на Windows/macOS или Docker Engine на Linux).",
+ li33: "Запустите контейнер командами выше и откройте <code>http://localhost:8020</code>.",
+ li34: "Нажмите ⚙ в верхней панели → <strong>Провайдеры</strong> → выберите пресет (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) или вставьте свой base URL и ключ → загрузите модели → нажмите <strong>Use</strong>.",
+ li35: "Для бесплатного старта подойдёт OpenRouter с моделью <code>:free</code>; для полностью локального — Ollama с <code>qwen2.5:7b</code>. Опционально добавьте ключ Exa для <code>exa_search</code>, image API для <code>generate_image</code> и Telegram-бота.",
+ li36: "Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.",
+ h2_9: "Кому это подойдёт",
+ p17: "AI Agent Terminal — для разработчиков и технических пользователей, которым нужен <strong>свой</strong> агент: с локальными моделями и без облачной зависимости, с реальными инструментами и браузером, доступом из Telegram и расписанием, с данными на собственной машине. Проект открыт для идей и вклада: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">документация RU</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+    copyBtn: "⧉ Копировать",
+  };
+  const embeddedEn = {
+ title: "AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models — x402-ai-agent.space",
+ metaDescription: "A local AI agent in a single Docker container: 35 tools, MCP, Playwright, a Telegram bot, cron and skills. How it runs even on weak local models via Ollama, how dialog context works, sandbox security and a 4-command install — with free and local key options.",
+ nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" },
+ backLink: "← Back to blog",
+ h1: "AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models",
+ meta: "2026-12-16 · 10 min read",
+ p1: "AI Agent Terminal is a local AI agent that lives in one Docker container and is controlled through a clean web interface — a dark terminal-style chat that installs as a PWA on desktop and mobile. It ships with 35 built-in tools, MCP server support, a headless Playwright browser, a Telegram bot, scheduled tasks with reports, skills and memory. The project is open source (AGPL-3.0): keys, chats and data stay on your machine, with no accounts, subscriptions or telemetry.",
+ h2_1: "Why another AI agent?",
+ p2: "Most agent projects today are either cloud platforms where you pay a subscription and hand over your conversations and keys to a third party, or frameworks that start with an empty chat and make you wire tools, schemas and MCP servers by hand. AI Agent Terminal takes a different position: it is a <strong>self-hosted agent that works out of the box</strong>. One container, one start command, one provider key (or a local model) — and you get a working agent with tools, a browser, memory, a Telegram bot and schedules.",
+ p3: "Source code and docs: <a href=\"https://github.com/Matros777/ai-agent-terminal\">Matros777/ai-agent-terminal</a>, full README in English — <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.md\">README.md</a>. There is also an OpenClaw skill that installs the terminal in Docker and walks users through setup: <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+ h2_2: "Lightweight by architecture, not by marketing",
+ p4: "AI Agent Terminal is designed to run on a small VPS, a home mini-PC or a laptop:",
+ li1: "<strong>One Python process and SQLite.</strong> The server uses only the Python 3.12 standard library; chat history lives in SQLite with FTS5 full-text search. No Redis, Postgres, queues, brokers or heavy frameworks.",
+ li2: "<strong>No-build frontend.</strong> The whole UI is static HTML/CSS/JS — no runtime npm build, PWA manifest and icons included.",
+ li3: "<strong>Heavy things start only on demand.</strong> The Docker image bundles Python, Node.js 22, Chromium, ffmpeg and ImageMagick, but headless Chromium is launched only when the agent actually calls Playwright. At idle the container uses almost nothing.",
+ li4: "<strong>Three data volumes.</strong> <code>aat-data</code> (settings, chats, keys, MCP/cron configs), <code>aat-workspace</code> (agent files, uploads, screenshots, skills) and <code>aat-generated</code> (generated media). Backup and migration are just copying volumes.",
+ li5: "<strong>No telemetry.</strong> Outbound requests go only to your chosen model provider and the tools you enable.",
+ p5: "Quick start:",
+ code1: "git clone https://github.com/Matros777/ai-agent-terminal.git\ncd ai-agent-terminal\ncp .env.example .env\ndocker compose up -d --build",
+ p6: "Open <code>http://localhost:8020</code>. Windows and Linux installer scripts (<code>install.ps1</code>, <code>install.sh</code>) are included too.",
+ h2_3: "Working with local and weak models",
+ p7: "The project is built not only for cloud APIs but for <strong>local models: Ollama, LM Studio, vLLM, llama.cpp server and any OpenAI-compatible endpoint</strong>. In Settings → Providers you add a base URL and key (or pick a preset: Ollama, LM Studio, DeepSeek, OpenRouter, Groq, ASI1), fetch the model list and pick a model right in the composer. The model picker shows each model's context window — the server parses <code>context_length</code> from the provider's <code>/models</code> response.",
+ p8: "Why it works even with small models:",
+ li6: "<strong>A simple JSON ReAct loop.</strong> The agent does not require native function calling or complex SDKs. The model replies with a single JSON object: <code>{\"tool\": \"name\", \"args\": {...}}</code> to call a tool, or <code>{\"final\": \"answer\"}</code> to finish. The loop is short and predictable: parse JSON → run tool → append result → repeat.",
+ li7: "<strong>Forgiving JSON parser.</strong> It extracts JSON from markdown fences, repairs literal newlines inside strings, and rescues <code>final</code> or <code>tool</code> from almost-JSON. A weak model may get quotes wrong — the agent tries to survive it.",
+ li8: "<strong>Limits for modest hardware.</strong> Settings → General lets you set the maximum number of steps (1–30, default 10), request timeout and <code>max_tokens</code>. For a slow model, 5–8 steps and short answers are enough.",
+ li9: "<strong>No hidden summarization.</strong> Dialog context is never compressed algorithmically — you decide how much history is sent to the model. That keeps behavior predictable and saves tokens.",
+ li10: "<strong>Clear errors.</strong> On 429/401 the agent shows a short localized message instead of raw provider JSON and suggests another model or waiting.",
+ li11: "<strong>Toggleable tools.</strong> Settings → Tools lets you disable unnecessary tools; a shorter list in the prompt makes it easier for a weak model to pick the right tool.",
+ li12: "<strong>Fallback planner.</strong> If the LLM provider is unavailable, simple tasks are handled by a built-in planner instead of crashing the server.",
+ p9: "Connecting local Ollama: install Ollama on the host and pull a tool-calling model, for example <code>ollama pull qwen2.5:7b</code>. In Settings → Providers use base URL <code>http://host.docker.internal:11434/v1</code> (Docker Desktop on macOS/Windows; on Linux use the host IP or add <code>extra_hosts: [\"host.docker.internal:host-gateway\"]</code> to <code>docker-compose.yml</code>), key <code>ollama</code>. For a fully local setup no other keys are needed: the agent, tools, Playwright, cron and the Telegram bot all work inside your network.",
+ p10: "Practical tips for weak models:",
+ li13: "Set dialog context to <code>2</code> messages (or <code>0</code> for maximum speed) — the main lever for saving tokens and time.",
+ li14: "Keep only the tools you need enabled (e.g. files + search + BTC) and disable the rest.",
+ li15: "Phrase tasks clearly and briefly; split complex work into steps.",
+ li16: "Prefer tool-calling models: qwen2.5:7b+, qwen3, deepseek, llama3.1 and similar. Models without native tool calling also work through the prompt-based JSON path, but make more mistakes.",
+ h2_4: "Dialog context: how it actually works",
+ li17: "<strong>Storage.</strong> History lives in <code>data/chats.db</code> (SQLite) in <code>chats</code> and <code>messages</code> tables; messages are mirrored into an FTS5 index for full-text search. Each message has a role (<code>user</code>/<code>assistant</code>), text, timestamp and — for assistant replies — a JSON <code>steps</code> field with tool calls for the timeline in the UI.",
+ li18: "<strong>What goes to the model.</strong> Every request is built as: system prompt + the last N history messages + the current user message. Tool steps and their results <strong>do not bloat the model context</strong> — they are stored separately for the interface.",
+ li19: "<strong>Settings.</strong> Settings → General → Dialog context: history size <code>0</code> (off), <code>1…128</code> messages or <code>-1</code> (full context, no compression), and source — \"All chats\" (shared history; a new chat picks up the tail of previous ones) or \"Current chat only\". Default: last 2 messages from all chats.",
+ li20: "<strong>Nothing is lost.</strong> The agent can search all old chats with the <code>chat_history</code> tool (FTS5). A separate facts memory lives in <code>memory.json</code> via <code>remember</code>, <code>recall</code>, <code>forget</code> and is not mixed with chat history.",
+ li21: "<strong>System prompt.</strong> Built-in protocol rules + the list of enabled tools + attachments, MCP and skills blocks. Settings → Prompt lets you add your own lines — they are <strong>appended on top</strong> of the built-in prompt and never replace it, so the JSON format and tools keep working.",
+ li22: "<strong>Attachments.</strong> Images are passed to vision models as image_url; text files are inserted into the message; files in <code>workspace/</code> are reachable via file tools.",
+ li23: "<strong>After a page reload</strong>, messages, tool steps and results are loaded from SQLite — the chat looks the same as it did live.",
+ p11: "For a small local model with a 4K–8K token window, the combination \"0–2 context messages + 5–8 steps + a compact system prompt\" keeps the agent fast and within limits. For a model like DeepSeek with a 1M context you can enable full history for long sessions.",
+ h2_5: "All 35 built-in tools",
+ t1: "Category",
+ t2: "Tools",
+ t3: "Purpose",
+ r1a: "Shell & files",
+ r1b: "<code>shell</code>, <code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_dir</code>, <code>search_text</code>, <code>glob</code>",
+ r12: "Commands as the sandbox user, file read/write/precise edit, workspace search",
+ r2a: "Web & search",
+ r2b: "<code>web_fetch</code>, <code>http_get</code>, <code>exa_search</code>, <code>news_search</code>, <code>crypto_news</code>, <code>semantic_core</code>",
+ r22: "Page/API reading, Exa semantic search, news and crypto RSS, SEO keyword core from Google/Yandex suggest",
+ r3a: "Crypto (BTC Observer)",
+ r3b: "<code>btc_price</code>, <code>btc_report</code>, <code>btc_klines</code>, <code>btc_etf</code>, <code>btc_forecast</code>",
+ r32: "Price, full indicator report, candles, ETF flows, forecast and levels",
+ r4a: "Media & art",
+ r4b: "<code>generate_image</code>, <code>art_search</code>",
+ r42: "Image generation via a provider API and Met Museum art search",
+ r5a: "Memory & history",
+ r5b: "<code>remember</code>, <code>recall</code>, <code>forget</code>, <code>chat_history</code>",
+ r52: "User/project facts and searching past chats",
+ r6a: "Git & tunnel",
+ r6b: "<code>git_status</code>, <code>git_diff</code>, <code>git_commit</code>, <code>ssh_tunnel</code>",
+ r62: "Git in the workspace and a public SSH tunnel to a local port",
+ r7a: "Utilities",
+ r7b: "<code>datetime</code>, <code>calculate</code>",
+ r72: "Current time and math",
+ r8a: "MCP, skills, cron",
+ r8b: "<code>propose_mcp</code>, <code>remove_mcp</code>, <code>skills_list</code>, <code>skill_view</code>, <code>cronjob_manage</code>",
+ r82: "Approved MCP install/removal, skill browsing, scheduled task management",
+ p12: "Keys needed: <code>exa_search</code> needs a free Exa key (Settings → General), <code>generate_image</code> uses an image API/ASI1 key. Everything else works without keys: BTC Observer is a public worker, news uses RSS, web tools use plain HTTP.",
+ h2_6: "MCP, Playwright, skills, cron and Telegram",
+ li24: "<strong>MCP servers.</strong> Settings → MCP supports <code>stdio</code> (command + args) and <code>streamable HTTP</code> (URL + headers). Presets: <code>playwright</code>, <code>filesystem</code>, <code>memory</code>, <code>sequential-thinking</code>, <code>everything</code>, <code>btc-observer</code>. Every MCP tool becomes <code>mcp_<server>_<tool></code>; you can toggle individual tools or whole servers, keys are masked and passed only to that server process. The agent can propose connecting or removing an MCP server — a confirmation card appears in chat.",
+ li25: "<strong>Playwright MCP is preinstalled.</strong> Headless Chromium in the container provides 25 browser tools: open pages, DOM/accessibility snapshots, clicks, forms, JS evaluation, console and network logs, screenshots. Screenshots are saved to <code>workspace/uploads</code> and rendered in chat as images — no desktop browser needed.",
+ li26: "<strong>Skills.</strong> Markdown files in <code>workspace/skills/*.md</code> with <code>name</code>/<code>description</code> front matter are reusable instructions (\"how to deploy to Cloudflare\", \"how to run an SEO audit\"). The agent sees the skill list in the prompt, loads one with <code>skill_view</code> and can save a new skill itself via <code>write_file</code>.",
+ li27: "<strong>Scheduled tasks (cron).</strong> Settings → Tasks: standard 5-field cron (<code>0 9 * * *</code> — every day 09:00), timezone (default Europe/Minsk), task prompt. Each run saves the report to a dedicated chat (\"⏰ …\") and sends it to Telegram. Manage with UI buttons or the <code>cronjob_manage</code> tool.",
+ li28: "<strong>Telegram bot.</strong> In Settings → General add your @BotFather token and chat ID — the bot starts automatically, sets its own name, description, commands and logo avatar. It works with all tools, converts Markdown to HTML, sends images (generated art, Playwright screenshots), accepts photos for vision models and voice messages (speech recognition via pydub + SpeechRecognition). Sessions appear in web History with a Telegram badge. Commands: <code>/new</code>, <code>/id</code>, <code>/help</code>.",
+ h2_7: "Security by default",
+ p13: "Three switches in Settings → General → Security & access:",
+ li29: "<strong>Workspace only (ON)</strong> — file tools work only inside <code>workspace/</code>; <code>/etc/passwd</code> or <code>../</code> return an error.",
+ li30: "<strong>Shell isolation (ON)</strong> — commands run as the unprivileged <code>sandbox</code> user, which cannot read <code>.env</code>, the <code>data/</code> folder (chats, keys, DBs) or secret env vars.",
+ li31: "<strong>Full access (OFF)</strong> — removes both protections; enable only deliberately.",
+ p14: "Additionally, <code>data/</code> is chmod 700, <code>.env</code> is 600, and MCP keys are passed only to the server process and masked in the UI. Optional email OTP + PIN login is available (owner email + free Resend key). If exposing the agent to the internet, enable login and put it behind HTTPS.",
+ h2_8: "Quick start and first keys",
+ li32: "Install Docker (Docker Desktop on Windows/macOS or Docker Engine on Linux).",
+ li33: "Start the container with the commands above and open <code>http://localhost:8020</code>.",
+ li34: "Click ⚙ → <strong>Providers</strong> → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter a custom base URL + key → fetch models → press <strong>Use</strong>.",
+ li35: "For a free cloud start use OpenRouter with a <code>:free</code> model; for fully local use Ollama with <code>qwen2.5:7b</code>. Optionally add an Exa key for <code>exa_search</code>, image API for <code>generate_image</code>, and a Telegram bot.",
+ li36: "Test the agent in chat: \"Show the BTC price and take a screenshot of https://example.com\" — you will see a compact tool timeline (click to expand args/result), an answer with the BTC price and the screenshot.",
+ h2_9: "Who is it for?",
+ p15: "AI Agent Terminal is for developers and technical users who want <strong>their own</strong> agent: local models without cloud lock-in, real tools and a browser, Telegram access and schedules, with data on their own machine. The project is open to ideas and contributions: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal#readme\">documentation</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
+    copyBtn: "⧉ Copy",
+  };
+  function getNested(obj, path) {
+    return path.split('.').reduce((o, p) => (o && o[p] !== undefined) ? o[p] : undefined, obj);
+  }
+  function applyTranslations(data) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = getNested(data, key);
+      if (value !== undefined) {
+        el.innerHTML = value;
+        if (key === 'title') document.title = value;
+        if (key === 'metaDescription') {
+          const meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', value);
+        }
+      }
+    });
+  }
+  function setLanguage(lang) {
+    const data = lang === 'en' ? embeddedEn : embeddedRu;
+    applyTranslations(data);
+    document.documentElement.lang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.textContent = lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+      switcher.href = lang === 'ru' ? '?lang=en' : '?lang=ru';
+    }
+  }
+  function copyBlock(id, btn) {
+    const pre = document.querySelector('[data-i18n="' + id + '"]');
+    if (!pre) return;
+    const text = pre.textContent;
+    const done = () => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ Copied';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(pre, done); });
+    } else {
+      fallbackCopy(pre, done);
+    }
+  }
+  function fallbackCopy(pre, done) {
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges();
+    done();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') === 'en' ? 'en' : (localStorage.getItem(LANG_KEY) || DEFAULT_LANG);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        e.preventDefault();
+        const next = (document.documentElement.lang || 'ru') === 'ru' ? 'en' : 'ru';
+        setLanguage(next);
+        history.replaceState({}, '', `?lang=${next}`);
+      });
+    }
+    setLanguage(lang);
+  });
+</script>
+</body>
+</html>
