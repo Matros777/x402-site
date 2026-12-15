@@ -1133,6 +1133,47 @@
       color: #22c55e;
       opacity: 1;
     }
+  
+    /* ─── AI AGENT TERMINAL TEASER ─── */
+    .agent-teaser {
+      display: flex; align-items: center; gap: 26px;
+      padding: 26px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .agent-teaser:hover { border-color: #2f2f2f; background: var(--bg-card-hover); }
+    .agent-teaser-media { flex: 0 0 124px; }
+    .agent-teaser-media img {
+      display: block; width: 124px; height: 124px; object-fit: cover;
+      border-radius: 18px; border: 1px solid var(--border); background: #050505;
+    }
+    .agent-teaser-body { min-width: 0; flex: 1 1 auto; }
+    .agent-teaser .kicker { margin-bottom: 8px; }
+    .agent-teaser h2 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600;
+      letter-spacing: -0.025em; margin-bottom: 10px; color: var(--text);
+    }
+    .agent-teaser p {
+      color: var(--text-secondary); font-size: 0.98rem; line-height: 1.62;
+      margin-bottom: 14px; max-width: 720px;
+    }
+    .agent-teaser-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .agent-teaser-tags span {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: var(--radius-full);
+    }
+    .agent-teaser-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .agent-teaser-actions .cta { padding: 10px 18px; font-size: 0.9rem; }
+    @media (max-width: 700px) {
+      .agent-teaser { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+      .agent-teaser-media { flex: 0 0 auto; }
+      .agent-teaser-media img { width: 76px; height: 76px; border-radius: 14px; }
+      .agent-teaser h2 { font-size: 1.2rem; }
+      .agent-teaser p { font-size: 0.92rem; }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async></script>
 </head>
@@ -1177,6 +1218,31 @@
     </div>
     <div class="hero-art">
       <img src="/assets/img/logo.png" alt="x402-ai-agent.space логотип" class="hero-logo" width="640" height="640" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+<!-- AI AGENT TERMINAL TEASER -->
+<section class="block" id="ai-agent-terminal">
+  <div class="wrap">
+    <div class="agent-teaser">
+      <div class="agent-teaser-media">
+        <img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="124" height="124" loading="lazy" decoding="async">
+      </div>
+      <div class="agent-teaser-body">
+        <div class="kicker" data-i18n="agentTeaser.kicker">Параллельный продукт · self-hosted</div>
+        <h2 data-i18n="agentTeaser.title">AI Agent Terminal — локальный ИИ-агент в одном Docker</h2>
+        <p data-i18n="agentTeaser.desc">Локальный ИИ-агент в одном контейнере: 35 встроенных инструментов, MCP-серверы, headless-браузер Playwright, задачи по расписанию с отчётами в Telegram и скиллы. Любой провайдер — Ollama, DeepSeek, OpenRouter, OpenAI-совместимые; ключи и данные остаются у тебя. Open source.</p>
+        <div class="agent-teaser-tags">
+          <span data-i18n="agentTeaser.tag1">35 инструментов</span>
+          <span data-i18n="agentTeaser.tag2">MCP + Playwright</span>
+          <span data-i18n="agentTeaser.tag3">cron → Telegram</span>
+          <span data-i18n="agentTeaser.tag4">Docker · PWA</span>
+        </div>
+        <div class="agent-teaser-actions">
+          <a class="cta" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="agentTeaser.cta">GitHub проекта →</a>
+          <a class="cta ghost" href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md" target="_blank" rel="noopener" data-i18n="agentTeaser.cta2">README / установка</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1897,6 +1963,17 @@ npx awal send 10 usdc 0x...</pre>
       "cta2": "Читать о ИИ-агентах",
       "cta3": "Проверить кошелёк"
     },
+    "agentTeaser": {
+      "kicker": "Параллельный продукт · self-hosted",
+      "title": "AI Agent Terminal — локальный ИИ-агент в одном Docker",
+      "desc": "Локальный ИИ-агент в одном контейнере: 35 встроенных инструментов, MCP-серверы, headless-браузер Playwright, задачи по расписанию с отчётами в Telegram и скиллы. Любой провайдер — Ollama, DeepSeek, OpenRouter, OpenAI-совместимые; ключи и данные остаются у тебя. Open source.",
+      "tag1": "35 инструментов",
+      "tag2": "MCP + Playwright",
+      "tag3": "cron → Telegram",
+      "tag4": "Docker · PWA",
+      "cta": "GitHub проекта →",
+      "cta2": "README / установка"
+    },
     "what": {
       "kicker": "Концепт",
       "title": "Что такое x402",
@@ -2113,6 +2190,17 @@ npx awal send 10 usdc 0x...</pre>
       "cta": "How it works →",
       "cta2": "Read about AI agents",
       "cta3": "Check a wallet"
+    },
+    "agentTeaser": {
+      "kicker": "Parallel product · self-hosted",
+      "title": "AI Agent Terminal — a local AI agent in one Docker container",
+      "desc": "A local AI agent in a single container: 35 built-in tools, MCP servers, a headless Playwright browser, scheduled tasks with Telegram reports and skills. Any provider — Ollama, DeepSeek, OpenRouter, OpenAI-compatible; keys and data stay with you. Open source.",
+      "tag1": "35 tools",
+      "tag2": "MCP + Playwright",
+      "tag3": "cron → Telegram",
+      "tag4": "Docker · PWA",
+      "cta": "Project GitHub →",
+      "cta2": "README / install"
     },
     "what": {
       "kicker": "Concept",
