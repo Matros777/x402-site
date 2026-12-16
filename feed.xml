@@ -8,48 +8,6 @@
     <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://x402-ai-agent.space/feed.xml" rel="self" type="application/rss+xml"/>
  <item>
- <title>How to monetize an AI agent: x402 in practice</title>
- <link>https://x402-ai-agent.space/blog/kak-monetizirovat-ii-agenta-x402</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/kak-monetizirovat-ii-agenta-x402</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>A step-by-step plan to turn an AI agent or a Python function into a paid service with USDC on Base via x402 — server, wallet, pricing, listing and metrics.</description>
- </item>
- <item>
- <title>Agent wallet for x402: how AI agents pay for APIs (x402-wallet, agent wallet x402)</title>
- <link>https://x402-ai-agent.space/blog/x402-wallet-dlya-ii-agenta</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/x402-wallet-dlya-ii-agenta</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>What an agent wallet is and how it differs from hardware wallets: x402-wallet and Coinbase Wallet CLI (awal), installation, USDC on Base, security.</description>
- </item>
- <item>
- <title>x402 vs MPP: how AI agent payments differ</title>
- <link>https://x402-ai-agent.space/blog/x402-vs-mpp</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/x402-vs-mpp</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>x402 (Coinbase, x402 Foundation at the Linux Foundation) vs Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC on Base, sessions and what to choose for a paid agent API.</description>
- </item>
- <item>
- <title>x402 vs Stripe, AP2 and L402: payments for AI agents compared</title>
- <link>https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>x402 vs Stripe, AP2 (Google / FIDO Alliance) and L402 (Lightning): fees, rails and use cases — cards, stablecoins, Bitcoin and agent mandates.</description>
- </item>
- <item>
- <title>MCP vs x402: how agents discover tools and pay for them</title>
- <link>https://x402-ai-agent.space/blog/mcp-vs-x402</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/mcp-vs-x402</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>MCP (Model Context Protocol) and x402 are not rivals but two layers: MCP gives an agent tools, x402 lets it pay for them. How they work together and what to choose.</description>
- </item>
- <item>
- <title>ACP and x401 vs x402: the agent payment protocol landscape</title>
- <link>https://x402-ai-agent.space/blog/acp-x401-vs-x402</link>
- <guid isPermaLink="true">https://x402-ai-agent.space/blog/acp-x401-vs-x402</guid>
- <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
- <description>ACP (Agentic Commerce Protocol), x401 (agent identity by Proof) and x402 (HTTP 402 payments) compared: layers, tasks and how to combine them.</description>
- </item>
- <item>
  <title>AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models</title>
  <link>https://x402-ai-agent.space/blog/ai-agent-terminal</link>
  <guid isPermaLink="true">https://x402-ai-agent.space/blog/ai-agent-terminal</guid>
