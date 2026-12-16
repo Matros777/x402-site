@@ -823,4 +823,46 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://x402-ai-agent.space/blog/kak-monetizirovat-ii-agenta-x402</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://x402-ai-agent.space/blog/x402-wallet-dlya-ii-agenta</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://x402-ai-agent.space/blog/x402-vs-mpp</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://x402-ai-agent.space/blog/mcp-vs-x402</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://x402-ai-agent.space/blog/acp-x401-vs-x402</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>

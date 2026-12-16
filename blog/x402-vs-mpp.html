@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">x402 vs MPP: чем отличаются платежи для ИИ-агентов</title>
+  <meta name="description" data-i18n="metaDescription" content="Сравниваем x402 (Coinbase, x402 Foundation при Linux Foundation) и Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC на Base, сессии и что выбрать для платного API агента.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:url" content="https://x402-ai-agent.space/blog/x402-vs-mpp">
+  <meta property="og:title" data-i18n="title" content="x402 vs MPP: чем отличаются платежи для ИИ-агентов">
+  <meta property="og:description" data-i18n="metaDescription" content="Сравниваем x402 (Coinbase, x402 Foundation при Linux Foundation) и Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC на Base, сессии и что выбрать для платного API агента.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="x402-ai-agent.space">
+  <meta property="og:image" content="https://x402-ai-agent.space/assets/img/og-blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n="title" content="x402 vs MPP: чем отличаются платежи для ИИ-агентов">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Сравниваем x402 (Coinbase, x402 Foundation при Linux Foundation) и Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC на Base, сессии и что выбрать для платного API агента.">
+  <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/og-blog.jpg">
+  <link rel="robots" href="/robots.txt">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="canonical" href="https://x402-ai-agent.space/blog/x402-vs-mpp">
+  <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/x402-vs-mpp?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://x402-ai-agent.space/blog/x402-vs-mpp?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://x402-ai-agent.space/blog/x402-vs-mpp">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="yandex-tableau-widget" content="/assets/favicon/yandex-tableau.png">
+  <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150.png">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --border: #222;
+      --border-subtle: #1a1a1a;
+      --text: #ffffff;
+      --text-secondary: #c9c9c9;
+      --muted: #8f8f8f;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    .wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: #a3a3a3; flex-shrink: 0;
+    }
+    .logo-img { height: 34px; width: auto; border-radius: 6px; }
+    .logo span span { color: var(--muted); }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav .link {
+      padding: 8px 14px; border-radius: var(--radius-xs);
+      font-size: 0.875rem; color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    nav .link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .lang-switch {
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      padding: 6px 14px !important; font-size: 0.8rem !important;
+    }
+    .lang-switch:hover { border-color: #444; background: rgba(255,255,255,0.06) !important; }
+
+    article { padding: 48px 0 64px; }
+    article .wrap { max-width: 740px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text-secondary); font-size: 0.9rem;
+      margin-bottom: 32px; transition: color var(--transition);
+    }
+    .back-link:hover { color: var(--text); }
+    .post-date { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    h1 {
+      font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.3; margin-bottom: 24px;
+    }
+    .cover-img {
+      width: 100%; max-width: 640px; height: 437px;
+      border-radius: var(--radius); margin: 24px 0 32px;
+      border: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.5rem; font-weight: 600; margin: 40px 0 16px;
+      letter-spacing: -0.01em;
+    }
+    p { margin-bottom: 20px; color: var(--text-secondary); }
+    p strong { color: var(--text); }
+    ul { margin: 0 0 20px 24px; color: var(--text-secondary); }
+    li { margin-bottom: 10px; }
+    li strong { color: var(--text); }
+    .highlight {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 24px;
+      margin: 24px 0; font-size: 0.95rem;
+    }
+    .highlight strong { color: var(--text); }
+    hr {
+      border: none; border-top: 1px solid var(--border);
+      margin: 40px 0; opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.25rem; }
+      article { padding: 24px 0 40px; }
+    }
+      /* --- Header: full-width like main page --- */
+    header.site .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header.site .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    header.site .logo { font-size: 1.25rem; gap: 10px; }
+    header.site .logo span span { color: var(--muted); }
+    header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    header.site nav .link { padding: 8px 12px; }
+    header.site .lang-switch { margin-left: 8px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/img/logo.png" alt="x402-ai-agent.space" class="logo-img" width="34" height="34" fetchpriority="low">
+      <span>x402<span>.ai</span></span>
+    </div>
+    <nav>
+      <a class="link" href="/blog/" data-i18n="nav.back">← Блог</a>
+      <a class="link" href="/" data-i18n="nav.home">На сайт</a>
+      <a class="link lang-switch" href="#" data-i18n="nav.lang">🇬🇧 EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap">
+    <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
+    <div class="post-date" data-i18n="postDate">16 декабря 2026 · 5 мин чтения</div>
+    <h1 data-i18n="title">x402 vs MPP: чем отличаются платежи для ИИ-агентов</h1>
+
+    <p data-i18n="p1">x402 и MPP (Machine Payments Protocol) оба используют статус <code>402 Payment Required</code>, чтобы ИИ-агент мог платить за API без аккаунтов и подписок. Но за похожим фасадом — разные философия, рельсы и сценарии. Разбираем, чем они отличаются и что выбрать для платного сервиса.</p>
+
+    <h2 data-i18n="h2_1">Что такое x402</h2>
+
+    <p data-i18n="p2">x402 создан Coinbase и передан открытому <strong>x402 Foundation при Linux Foundation</strong> (операционный запуск — апрель 2026). На платный запрос сервер отвечает <code>402</code> с ценой и условиями, клиент подписывает платёж и повторяет запрос — доступ выдаётся в том же HTTP-цикле. Основной актив — стейблкоины, прежде всего <strong>USDC на Base</strong> (поддерживаются и другие сети). Аккаунты, API-ключи и счета не нужны. В декабре 2025 вышла спецификация x402 v2, а в феврале 2026 Stripe подключил x402 на Base.</p>
+
+    <h2 data-i18n="h2_2">Что такое MPP</h2>
+
+    <p data-i18n="p3">MPP — открытый стандарт <strong>Stripe и Tempo</strong>, запущенный 18 марта 2026 вместе с мейннетом Tempo. Он тоже использует HTTP 402, но делает ставку на <strong>сессии</strong>: агент один раз авторизует лимит, а затем стримит микроплатежи за каждый вызов без отдельной on-chain транзакции. MPP рельс-агностичен: стейблкоины на Tempo, карты через Stripe Shared Payment Tokens, Bitcoin Lightning через Lightspark.</p>
+
+    <h2 data-i18n="h2_3">x402 vs MPP: ключевые отличия</h2>
+
+    <ul>
+      <li data-i18n="li_1">Модель оплаты: x402 — платёж за запрос (exact, upto и batch-settlement в EVM); MPP — сессии и поток микроплатежей с офчейн-ваучерами.</li>
+      <li data-i18n="li_2">Рельсы: x402 — on-chain стейблкоины (Base, Ethereum, Polygon, Solana и другие сети); MPP — стейблкоины, карты и Lightning в одном HTTP-фреймворке.</li>
+      <li data-i18n="li_3">Кто ведёт протокол: x402 — x402 Foundation при Linux Foundation (40+ участников, включая Coinbase, Stripe, Cloudflare, Google, Visa); MPP — Stripe и Tempo.</li>
+      <li data-i18n="li_4">Экосистема: у x402 — фасилитаторы, Bazaar, интеграции Cloudflare и Stripe, 100+ млн транзакций на Base (Chainalysis, 2026); у MPP — платёжный шлюз Stripe и каталог сервисов.</li>
+    </ul>
+
+    <p data-i18n="p4">Протоколы не конкурируют насмерть: оба бесплатны на уровне спецификации (платятся только сеть и процессинг), оба работают поверх HTTP 402, а <code>mppx</code> позволяет держать оба на одном эндпоинте.</p>
+
+    <h2 data-i18n="h2_4">Что выбрать для платного API агента</h2>
+
+    <p data-i18n="p5">Если нужен платный API для ИИ-агента с оплатой в USDC на Base и минимальной интеграцией — берите <strong>x402</strong>: готовые SDK для Python и Node, фасилитаторы (xpay, CDP), понятный flow и живая аудитория агентов. Если важны карты и фиат, несколько рельсов и сессионная тарификация — смотрите в сторону <strong>MPP</strong>. На практике зрелые сервисы поддерживают оба варианта.</p>
+
+    <div class="highlight">
+      <p data-i18n="highlight1">Коротко: x402 — это «HTTP-402 + USDC on-chain», MPP — «HTTP-402 для любых рельсов с сессиями». Для машинных микроплатежей за API сегодня проще стартовать с x402.</p>
+    </div>
+
+    <hr>
+
+    <p data-i18n="footer">Нужен платный API для ИИ-агента? <a href="/generator">Собери x402-сервер за минуту в генераторе</a> · <a href="/">Как работает x402</a> · <a href="/blog/x402-vs-stripe-ap2-l402">x402 vs Stripe, AP2 и L402</a></p>
+
+  </div>
+</article>
+</main>
+
+<footer class="site" style="border-top:1px solid var(--border-subtle);padding:24px 0;margin-top:16px;">
+  <div class="wrap" style="text-align:center;color:var(--muted);font-size:0.85rem;">
+    <span>© <span id="yr"></span> x402.ai</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "x402 vs MPP: чем отличаются платежи для ИИ-агентов",
+  "description": "Сравниваем x402 (Coinbase, x402 Foundation при Linux Foundation) и Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC на Base, сессии и что выбрать для платного API агента.",
+  "datePublished": "2026-12-16",
+  "inLanguage": "ru",
+  "author": { "@type": "Organization", "name": "x402-ai-agent.space" },
+  "publisher": { "@type": "Organization", "name": "x402-ai-agent.space", "logo": { "@type": "ImageObject", "url": "https://x402-ai-agent.space/assets/img/logo.png" } },
+  "mainEntityOfPage": "https://x402-ai-agent.space/blog/x402-vs-mpp",
+  "image": "https://x402-ai-agent.space/assets/img/og-blog.jpg"
+}
+</script>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const DEFAULT_LANG = 'ru';
+  const LANG_KEY = 'x402_lang';
+
+  const embeddedRu =   {
+    title: "x402 vs MPP: чем отличаются платежи для ИИ-агентов — x402-ai-agent.space",
+    metaDescription: "Сравниваем x402 (Coinbase, x402 Foundation при Linux Foundation) и Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC на Base, сессии и что выбрать для платного API агента.",
+    backLink: "← Назад к блогу",
+    postDate: "16 декабря 2026 · 5 мин чтения",
+    p1: "x402 и MPP (Machine Payments Protocol) оба используют статус <code>402 Payment Required</code>, чтобы ИИ-агент мог платить за API без аккаунтов и подписок. Но за похожим фасадом — разные философия, рельсы и сценарии. Разбираем, чем они отличаются и что выбрать для платного сервиса.",
+    h2_1: "Что такое x402",
+    p2: "x402 создан Coinbase и передан открытому <strong>x402 Foundation при Linux Foundation</strong> (операционный запуск — апрель 2026). На платный запрос сервер отвечает <code>402</code> с ценой и условиями, клиент подписывает платёж и повторяет запрос — доступ выдаётся в том же HTTP-цикле. Основной актив — стейблкоины, прежде всего <strong>USDC на Base</strong> (поддерживаются и другие сети). Аккаунты, API-ключи и счета не нужны. В декабре 2025 вышла спецификация x402 v2, а в феврале 2026 Stripe подключил x402 на Base.",
+    h2_2: "Что такое MPP",
+    p3: "MPP — открытый стандарт <strong>Stripe и Tempo</strong>, запущенный 18 марта 2026 вместе с мейннетом Tempo. Он тоже использует HTTP 402, но делает ставку на <strong>сессии</strong>: агент один раз авторизует лимит, а затем стримит микроплатежи за каждый вызов без отдельной on-chain транзакции. MPP рельс-агностичен: стейблкоины на Tempo, карты через Stripe Shared Payment Tokens, Bitcoin Lightning через Lightspark.",
+    h2_3: "x402 vs MPP: ключевые отличия",
+    li_1: "Модель оплаты: x402 — платёж за запрос (exact, upto и batch-settlement в EVM); MPP — сессии и поток микроплатежей с офчейн-ваучерами.",
+    li_2: "Рельсы: x402 — on-chain стейблкоины (Base, Ethereum, Polygon, Solana и другие сети); MPP — стейблкоины, карты и Lightning в одном HTTP-фреймворке.",
+    li_3: "Кто ведёт протокол: x402 — x402 Foundation при Linux Foundation (40+ участников, включая Coinbase, Stripe, Cloudflare, Google, Visa); MPP — Stripe и Tempo.",
+    li_4: "Экосистема: у x402 — фасилитаторы, Bazaar, интеграции Cloudflare и Stripe, 100+ млн транзакций на Base (Chainalysis, 2026); у MPP — платёжный шлюз Stripe и каталог сервисов.",
+    p4: "Протоколы не конкурируют насмерть: оба бесплатны на уровне спецификации (платятся только сеть и процессинг), оба работают поверх HTTP 402, а <code>mppx</code> позволяет держать оба на одном эндпоинте.",
+    h2_4: "Что выбрать для платного API агента",
+    p5: "Если нужен платный API для ИИ-агента с оплатой в USDC на Base и минимальной интеграцией — берите <strong>x402</strong>: готовые SDK для Python и Node, фасилитаторы (xpay, CDP), понятный flow и живая аудитория агентов. Если важны карты и фиат, несколько рельсов и сессионная тарификация — смотрите в сторону <strong>MPP</strong>. На практике зрелые сервисы поддерживают оба варианта.",
+    highlight1: "Коротко: x402 — это «HTTP-402 + USDC on-chain», MPP — «HTTP-402 для любых рельсов с сессиями». Для машинных микроплатежей за API сегодня проще стартовать с x402.",
+    footer: "Нужен платный API для ИИ-агента? <a href=\"/generator\">Собери x402-сервер за минуту в генераторе</a> · <a href=\"/\">Как работает x402</a> · <a href=\"/blog/x402-vs-stripe-ap2-l402\">x402 vs Stripe, AP2 и L402</a>",
+    nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" }
+  };
+
+  const embeddedEn =   {
+    title: "x402 vs MPP: how AI agent payments differ — x402-ai-agent.space",
+    metaDescription: "x402 (Coinbase, x402 Foundation at the Linux Foundation) vs Machine Payments Protocol (Stripe + Tempo): HTTP 402, USDC on Base, sessions and what to choose for a paid agent API.",
+    backLink: "← Back to blog",
+    postDate: "December 16, 2026 · 5 min read",
+    p1: "x402 and MPP (Machine Payments Protocol) both use HTTP <code>402 Payment Required</code> so an AI agent can pay for an API without accounts or subscriptions. Behind the similar facade are different philosophies, rails and scenarios. Let’s compare them and see which one to pick for a paid service.",
+    h2_1: "What is x402",
+    p2: "x402 was created by Coinbase and contributed to the open <strong>x402 Foundation at the Linux Foundation</strong> (operational launch in April 2026). For a paid request the server replies with <code>402</code> plus price and terms; the client signs a payment and retries the request — access is granted in the same HTTP cycle. The primary asset is stablecoins, first of all <strong>USDC on Base</strong> (other networks are supported too). No accounts, API keys or invoices required. The x402 v2 spec shipped in December 2025, and in February 2026 Stripe integrated x402 on Base.",
+    h2_2: "What is MPP",
+    p3: "MPP is an open standard from <strong>Stripe and Tempo</strong>, launched on March 18, 2026 alongside Tempo’s mainnet. It also uses HTTP 402 but bets on <strong>sessions</strong>: an agent pre-authorizes a spending limit once and then streams micropayments per call without a separate on-chain transaction. MPP is rail-agnostic: stablecoins on Tempo, cards via Stripe Shared Payment Tokens, Bitcoin Lightning via Lightspark.",
+    h2_3: "x402 vs MPP: key differences",
+    li_1: "Payment model: x402 pays per request (exact, upto and batch-settlement on EVM); MPP uses sessions and streams micropayments via off-chain vouchers.",
+    li_2: "Rails: x402 is on-chain stablecoins (Base, Ethereum, Polygon, Solana and other networks); MPP puts stablecoins, cards and Lightning into one HTTP framework.",
+    li_3: "Stewardship: x402 — the x402 Foundation at the Linux Foundation (40+ members including Coinbase, Stripe, Cloudflare, Google, Visa); MPP — Stripe and Tempo.",
+    li_4: "Ecosystem: x402 has facilitators, Bazaar, Cloudflare and Stripe integrations, 100M+ transactions on Base (Chainalysis, 2026); MPP has Stripe’s payment gateway and a service directory.",
+    p4: "The protocols are not mutually exclusive: both are free at the spec level (you only pay network and processing fees), both run over HTTP 402, and the <code>mppx</code> library lets one endpoint serve both.",
+    h2_4: "Which to choose for a paid agent API",
+    p5: "If you need a paid AI agent API with USDC on Base and minimal integration, choose <strong>x402</strong>: ready Python and Node SDKs, facilitators (xpay, CDP), a clear flow and a live audience of agents. If cards, fiat, multiple rails and session billing matter, look at <strong>MPP</strong>. In practice mature services support both.",
+    highlight1: "In short: x402 is “HTTP 402 + on-chain USDC”, MPP is “HTTP 402 for any rail with sessions”. For machine micropayments on APIs, x402 is the simpler starting point today.",
+    footer: "Need a paid API for AI agents? <a href=\"/generator\">Generate an x402 server in a minute</a> · <a href=\"/\">How x402 works</a> · <a href=\"/blog/x402-vs-stripe-ap2-l402\">x402 vs Stripe, AP2 and L402</a>",
+    nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" }
+  };
+
+  function getNested(obj, path) {
+    return path.split('.').reduce((o, p) => (o && o[p] !== undefined) ? o[p] : undefined, obj);
+  }
+
+  function applyTranslations(data) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = getNested(data, key);
+      if (value !== undefined) {
+        if (el.tagName === 'A' && el.classList.contains('lang-switch')) {
+          el.textContent = value;
+        } else {
+          el.innerHTML = value;
+        }
+        if (key === 'title') document.title = value;
+        if (key === 'metaDescription') {
+          document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(m => m.setAttribute('content', value));
+        }
+      }
+    });
+  }
+
+  function setLanguage(lang) {
+    const data = lang === 'en' ? embeddedEn : embeddedRu;
+    applyTranslations(data);
+    document.documentElement.lang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.textContent = lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+      switcher.href = lang === 'ru' ? '?lang=en' : '?lang=ru';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') === 'en' ? 'en' : (localStorage.getItem(LANG_KEY) || DEFAULT_LANG);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        e.preventDefault();
+        const next = (document.documentElement.lang || 'ru') === 'ru' ? 'en' : 'ru';
+        setLanguage(next);
+        history.replaceState({}, '', `?lang=${next}`);
+      });
+    }
+    setLanguage(lang);
+  });
+</script>
+</body>
+</html>

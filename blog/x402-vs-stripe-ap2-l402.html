@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов</title>
+  <meta name="description" data-i18n="metaDescription" content="Сравнение x402, Stripe, AP2 (Google / FIDO Alliance) и L402 (Lightning): комиссии, рельсы и сценарии — карты, стейблкоины, биткоин и агентные мандаты.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:url" content="https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402">
+  <meta property="og:title" data-i18n="title" content="x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов">
+  <meta property="og:description" data-i18n="metaDescription" content="Сравнение x402, Stripe, AP2 (Google / FIDO Alliance) и L402 (Lightning): комиссии, рельсы и сценарии — карты, стейблкоины, биткоин и агентные мандаты.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="x402-ai-agent.space">
+  <meta property="og:image" content="https://x402-ai-agent.space/assets/img/og-blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n="title" content="x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Сравнение x402, Stripe, AP2 (Google / FIDO Alliance) и L402 (Lightning): комиссии, рельсы и сценарии — карты, стейблкоины, биткоин и агентные мандаты.">
+  <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/og-blog.jpg">
+  <link rel="robots" href="/robots.txt">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="canonical" href="https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402">
+  <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="yandex-tableau-widget" content="/assets/favicon/yandex-tableau.png">
+  <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150.png">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --border: #222;
+      --border-subtle: #1a1a1a;
+      --text: #ffffff;
+      --text-secondary: #c9c9c9;
+      --muted: #8f8f8f;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    .wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: #a3a3a3; flex-shrink: 0;
+    }
+    .logo-img { height: 34px; width: auto; border-radius: 6px; }
+    .logo span span { color: var(--muted); }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav .link {
+      padding: 8px 14px; border-radius: var(--radius-xs);
+      font-size: 0.875rem; color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    nav .link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .lang-switch {
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      padding: 6px 14px !important; font-size: 0.8rem !important;
+    }
+    .lang-switch:hover { border-color: #444; background: rgba(255,255,255,0.06) !important; }
+
+    article { padding: 48px 0 64px; }
+    article .wrap { max-width: 740px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text-secondary); font-size: 0.9rem;
+      margin-bottom: 32px; transition: color var(--transition);
+    }
+    .back-link:hover { color: var(--text); }
+    .post-date { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    h1 {
+      font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.3; margin-bottom: 24px;
+    }
+    .cover-img {
+      width: 100%; max-width: 640px; height: 437px;
+      border-radius: var(--radius); margin: 24px 0 32px;
+      border: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.5rem; font-weight: 600; margin: 40px 0 16px;
+      letter-spacing: -0.01em;
+    }
+    p { margin-bottom: 20px; color: var(--text-secondary); }
+    p strong { color: var(--text); }
+    ul { margin: 0 0 20px 24px; color: var(--text-secondary); }
+    li { margin-bottom: 10px; }
+    li strong { color: var(--text); }
+    .highlight {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 24px;
+      margin: 24px 0; font-size: 0.95rem;
+    }
+    .highlight strong { color: var(--text); }
+    hr {
+      border: none; border-top: 1px solid var(--border);
+      margin: 40px 0; opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1.25rem; }
+      article { padding: 24px 0 40px; }
+    }
+      /* --- Header: full-width like main page --- */
+    header.site .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header.site .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    header.site .logo { font-size: 1.25rem; gap: 10px; }
+    header.site .logo span span { color: var(--muted); }
+    header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    header.site nav .link { padding: 8px 12px; }
+    header.site .lang-switch { margin-left: 8px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/img/logo.png" alt="x402-ai-agent.space" class="logo-img" width="34" height="34" fetchpriority="low">
+      <span>x402<span>.ai</span></span>
+    </div>
+    <nav>
+      <a class="link" href="/blog/" data-i18n="nav.back">← Блог</a>
+      <a class="link" href="/" data-i18n="nav.home">На сайт</a>
+      <a class="link lang-switch" href="#" data-i18n="nav.lang">🇬🇧 EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap">
+    <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
+    <div class="post-date" data-i18n="postDate">16 декабря 2026 · 6 мин чтения</div>
+    <h1 data-i18n="title">x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов</h1>
+
+    <p data-i18n="p1">Когда агенту нужно заплатить, выбор не сводится к «x402 или Stripe»: это разные слои платёжного стека. Ниже — короткое сравнение x402, классического Stripe, AP2 и L402 для платежей ИИ-агентов.</p>
+
+    <h2 data-i18n="h2_1">x402 — HTTP 402 и USDC на Base</h2>
+
+    <p data-i18n="p2">x402 (Coinbase → x402 Foundation при Linux Foundation) встраивает платёж в HTTP: сервер отвечает 402 с условиями, агент платит стейблкоином (обычно USDC на Base) и повторяет запрос. Нет аккаунтов, подписок и минимальных чеков — подходит для вызовов по $0.001–$0.10. Протокол бесплатный, расходы — только газ L2 (центы и меньше). В 2026 году Stripe подключил x402 на Base, Cloudflare поддерживает x402-транзакции, а версия v2 вышла в декабре 2025.</p>
+
+    <h2 data-i18n="h2_2">Stripe — карты, подписки, биллинг</h2>
+
+    <p data-i18n="p3">Классический Stripe — это карточный процессинг, checkout и подписки. Комиссия порядка 2.9% + фикс съедает микроплатежи: на платеже $0.01 комиссия больше суммы. Stripe силён там, где платит человек или нужен привычный биллинг, возвраты и чарджбэки. Для платежей агентов по API он тяжёл, хотя компания и интегрировала x402 для стейблкоинов на Base.</p>
+
+    <h2 data-i18n="h2_3">AP2 — агентные мандаты и доверие</h2>
+
+    <p data-i18n="p4">Agent Payments Protocol (AP2) представила Google в 2025 году, в апреле 2026 протокол передан FIDO Alliance. AP2 описывает, что именно разрешил человек: подписанные Intent, Cart и Payment Mandate, которые проверяют сети и процессинг. Он рельс-агностичен (карты, банк, стейблкоины через A2A x402 extension) и отвечает на вопрос «имел ли агент право платить», а не «как быстро провести микроплатёж». AP2 часто используют вместе с x402.</p>
+
+    <h2 data-i18n="h2_4">L402 — Lightning и биткоин</h2>
+
+    <p data-i18n="p5">L402 (ранее LSAT) от Lightning Labs строит платёжный доступ на HTTP 402 + Lightning-инвойс + макарун. Агент платит молниеносным биткоин-платежом и получает токен доступа. Решение отличное для BTC-нативной аудитории и микроплатежей в Lightning, но требует каналов/ноды или сервиса-провайдера — для EVM-мира x402 проще.</p>
+
+    <h2 data-i18n="h2_5">Ключевые отличия</h2>
+
+    <ul>
+      <li data-i18n="li_1">Рельс: Stripe — карты и фиат; x402 — стейблкоины (USDC на Base и др.); L402 — биткоин Lightning; AP2 — мандаты поверх любых рельсов.</li>
+      <li data-i18n="li_2">Кто платит: Stripe — человек или агент с привязанной картой; x402 и L402 — сам агент своим кошельком; AP2 — агент в пределах подписанного мандата.</li>
+      <li data-i18n="li_3">Комиссии: карты — проценты + фикс; x402 — газ L2 (центы); Lightning — небольшие комиссии маршрута; AP2 — зависит от рельса.</li>
+      <li data-i18n="li_4">Что решает: Stripe — биллинг и чекаут; x402 — платный API и машинные микроплатежи; AP2 — доверие и полномочия; L402 — оплата в биткоине.</li>
+    </ul>
+
+    <h2 data-i18n="h2_6">Что выбрать</h2>
+
+    <p data-i18n="p6">Для платного API, MCP-инструментов и данных нужен <strong>x402</strong> — это самый короткий путь от «есть Python-функция» до «агенты платят». Для покупок в интернет-магазинах и карточных сценариев остаётся Stripe (и ACP). Для строгих лимитов и подтверждений действий человека — AP2. Для биткоин-сервисов — L402. Протоколы спокойно сосуществуют: один сервис может принимать и x402, и карты.</p>
+
+    <div class="highlight">
+      <p data-i18n="highlight1">Если платят агенты за вызовы API, начните с x402; карты и AP2 добавьте позже, когда появятся корпоративные покупатели.</p>
+    </div>
+
+    <hr>
+
+    <p data-i18n="footer">Хочешь принимать платежи агентов в USDC на Base? <a href="/generator">Собери x402-сервер в генераторе</a> · <a href="/">Установка x402-wallet</a> · <a href="/blog/x402-vs-mpp">x402 vs MPP</a></p>
+
+  </div>
+</article>
+</main>
+
+<footer class="site" style="border-top:1px solid var(--border-subtle);padding:24px 0;margin-top:16px;">
+  <div class="wrap" style="text-align:center;color:var(--muted);font-size:0.85rem;">
+    <span>© <span id="yr"></span> x402.ai</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов",
+  "description": "Сравнение x402, Stripe, AP2 (Google / FIDO Alliance) и L402 (Lightning): комиссии, рельсы и сценарии — карты, стейблкоины, биткоин и агентные мандаты.",
+  "datePublished": "2026-12-16",
+  "inLanguage": "ru",
+  "author": { "@type": "Organization", "name": "x402-ai-agent.space" },
+  "publisher": { "@type": "Organization", "name": "x402-ai-agent.space", "logo": { "@type": "ImageObject", "url": "https://x402-ai-agent.space/assets/img/logo.png" } },
+  "mainEntityOfPage": "https://x402-ai-agent.space/blog/x402-vs-stripe-ap2-l402",
+  "image": "https://x402-ai-agent.space/assets/img/og-blog.jpg"
+}
+</script>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const DEFAULT_LANG = 'ru';
+  const LANG_KEY = 'x402_lang';
+
+  const embeddedRu =   {
+    title: "x402 vs Stripe, AP2 и L402: что выбрать для платежей ИИ-агентов — x402-ai-agent.space",
+    metaDescription: "Сравнение x402, Stripe, AP2 (Google / FIDO Alliance) и L402 (Lightning): комиссии, рельсы и сценарии — карты, стейблкоины, биткоин и агентные мандаты.",
+    backLink: "← Назад к блогу",
+    postDate: "16 декабря 2026 · 6 мин чтения",
+    p1: "Когда агенту нужно заплатить, выбор не сводится к «x402 или Stripe»: это разные слои платёжного стека. Ниже — короткое сравнение x402, классического Stripe, AP2 и L402 для платежей ИИ-агентов.",
+    h2_1: "x402 — HTTP 402 и USDC на Base",
+    p2: "x402 (Coinbase → x402 Foundation при Linux Foundation) встраивает платёж в HTTP: сервер отвечает 402 с условиями, агент платит стейблкоином (обычно USDC на Base) и повторяет запрос. Нет аккаунтов, подписок и минимальных чеков — подходит для вызовов по $0.001–$0.10. Протокол бесплатный, расходы — только газ L2 (центы и меньше). В 2026 году Stripe подключил x402 на Base, Cloudflare поддерживает x402-транзакции, а версия v2 вышла в декабре 2025.",
+    h2_2: "Stripe — карты, подписки, биллинг",
+    p3: "Классический Stripe — это карточный процессинг, checkout и подписки. Комиссия порядка 2.9% + фикс съедает микроплатежи: на платеже $0.01 комиссия больше суммы. Stripe силён там, где платит человек или нужен привычный биллинг, возвраты и чарджбэки. Для платежей агентов по API он тяжёл, хотя компания и интегрировала x402 для стейблкоинов на Base.",
+    h2_3: "AP2 — агентные мандаты и доверие",
+    p4: "Agent Payments Protocol (AP2) представила Google в 2025 году, в апреле 2026 протокол передан FIDO Alliance. AP2 описывает, что именно разрешил человек: подписанные Intent, Cart и Payment Mandate, которые проверяют сети и процессинг. Он рельс-агностичен (карты, банк, стейблкоины через A2A x402 extension) и отвечает на вопрос «имел ли агент право платить», а не «как быстро провести микроплатёж». AP2 часто используют вместе с x402.",
+    h2_4: "L402 — Lightning и биткоин",
+    p5: "L402 (ранее LSAT) от Lightning Labs строит платёжный доступ на HTTP 402 + Lightning-инвойс + макарун. Агент платит молниеносным биткоин-платежом и получает токен доступа. Решение отличное для BTC-нативной аудитории и микроплатежей в Lightning, но требует каналов/ноды или сервиса-провайдера — для EVM-мира x402 проще.",
+    h2_5: "Ключевые отличия",
+    li_1: "Рельс: Stripe — карты и фиат; x402 — стейблкоины (USDC на Base и др.); L402 — биткоин Lightning; AP2 — мандаты поверх любых рельсов.",
+    li_2: "Кто платит: Stripe — человек или агент с привязанной картой; x402 и L402 — сам агент своим кошельком; AP2 — агент в пределах подписанного мандата.",
+    li_3: "Комиссии: карты — проценты + фикс; x402 — газ L2 (центы); Lightning — небольшие комиссии маршрута; AP2 — зависит от рельса.",
+    li_4: "Что решает: Stripe — биллинг и чекаут; x402 — платный API и машинные микроплатежи; AP2 — доверие и полномочия; L402 — оплата в биткоине.",
+    h2_6: "Что выбрать",
+    p6: "Для платного API, MCP-инструментов и данных нужен <strong>x402</strong> — это самый короткий путь от «есть Python-функция» до «агенты платят». Для покупок в интернет-магазинах и карточных сценариев остаётся Stripe (и ACP). Для строгих лимитов и подтверждений действий человека — AP2. Для биткоин-сервисов — L402. Протоколы спокойно сосуществуют: один сервис может принимать и x402, и карты.",
+    highlight1: "Если платят агенты за вызовы API, начните с x402; карты и AP2 добавьте позже, когда появятся корпоративные покупатели.",
+    footer: "Хочешь принимать платежи агентов в USDC на Base? <a href=\"/generator\">Собери x402-сервер в генераторе</a> · <a href=\"/\">Установка x402-wallet</a> · <a href=\"/blog/x402-vs-mpp\">x402 vs MPP</a>",
+    nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" }
+  };
+
+  const embeddedEn =   {
+    title: "x402 vs Stripe, AP2 and L402: payments for AI agents compared — x402-ai-agent.space",
+    metaDescription: "x402 vs Stripe, AP2 (Google / FIDO Alliance) and L402 (Lightning): fees, rails and use cases — cards, stablecoins, Bitcoin and agent mandates.",
+    backLink: "← Back to blog",
+    postDate: "December 16, 2026 · 6 min read",
+    p1: "When an agent needs to pay, the choice is not just “x402 or Stripe”: these are different layers of the payment stack. Below is a concise comparison of x402, classic Stripe, AP2 and L402 for AI agent payments.",
+    h2_1: "x402 — HTTP 402 and USDC on Base",
+    p2: "x402 (Coinbase → x402 Foundation at the Linux Foundation) embeds payment into HTTP: the server returns 402 with terms, the agent pays in a stablecoin (usually USDC on Base) and retries the request. No accounts, subscriptions or minimum ticket — suitable for $0.001–$0.10 calls. The protocol is free; costs are only L2 gas (cents or less). In 2026 Stripe integrated x402 on Base, Cloudflare supports x402 transactions, and v2 shipped in December 2025.",
+    h2_2: "Stripe — cards, subscriptions, billing",
+    p3: "Classic Stripe is card processing, checkout and subscriptions. Fees around 2.9% + fixed eat micropayments: on a $0.01 payment the fee is larger than the payment. Stripe shines where a human pays or where you need conventional billing, refunds and chargebacks. For agent API payments it is heavy, although the company integrated x402 for stablecoins on Base.",
+    h2_3: "AP2 — agent mandates and trust",
+    p4: "The Agent Payments Protocol (AP2) was introduced by Google in 2025; in April 2026 it was donated to the FIDO Alliance. AP2 describes what the human actually authorized: signed Intent, Cart and Payment mandates verified by networks and processors. It is rail-agnostic (cards, bank, stablecoins via the A2A x402 extension) and answers “was the agent allowed to pay”, not “how to move a micropayment”. AP2 is often used together with x402.",
+    h2_4: "L402 — Lightning and Bitcoin",
+    p5: "L402 (formerly LSAT) from Lightning Labs builds paid access on HTTP 402 + a Lightning invoice + a macaroon. The agent pays with an instant Bitcoin payment and gets an access token. It is great for the BTC-native audience and Lightning micropayments, but requires channels/a node or a provider service — x402 is simpler in the EVM world.",
+    h2_5: "Key differences",
+    li_1: "Rail: Stripe — cards and fiat; x402 — stablecoins (USDC on Base etc.); L402 — Bitcoin Lightning; AP2 — mandates on top of any rail.",
+    li_2: "Who pays: Stripe — a human or an agent with a linked card; x402 and L402 — the agent itself with its own wallet; AP2 — the agent within a signed mandate.",
+    li_3: "Fees: cards — percentage + fixed; x402 — L2 gas (cents); Lightning — small routing fees; AP2 — depends on the rail.",
+    li_4: "Problem solved: Stripe — billing and checkout; x402 — paid APIs and machine micropayments; AP2 — trust and permissions; L402 — Bitcoin payments.",
+    h2_6: "What to choose",
+    p6: "For paid APIs, MCP tools and data you want <strong>x402</strong> — the shortest path from “I have a Python function” to “agents pay for it”. For online-store purchases and card scenarios Stripe (and ACP) stays. For strict limits and human approvals there is AP2. For Bitcoin services — L402. The protocols coexist peacefully: one service can accept both x402 and cards.",
+    highlight1: "If agents pay per API call, start with x402; add cards and AP2 later, when enterprise buyers arrive.",
+    footer: "Want to accept agent payments in USDC on Base? <a href=\"/generator\">Generate an x402 server</a> · <a href=\"/\">x402-wallet setup</a> · <a href=\"/blog/x402-vs-mpp\">x402 vs MPP</a>",
+    nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" }
+  };
+
+  function getNested(obj, path) {
+    return path.split('.').reduce((o, p) => (o && o[p] !== undefined) ? o[p] : undefined, obj);
+  }
+
+  function applyTranslations(data) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = getNested(data, key);
+      if (value !== undefined) {
+        if (el.tagName === 'A' && el.classList.contains('lang-switch')) {
+          el.textContent = value;
+        } else {
+          el.innerHTML = value;
+        }
+        if (key === 'title') document.title = value;
+        if (key === 'metaDescription') {
+          document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(m => m.setAttribute('content', value));
+        }
+      }
+    });
+  }
+
+  function setLanguage(lang) {
+    const data = lang === 'en' ? embeddedEn : embeddedRu;
+    applyTranslations(data);
+    document.documentElement.lang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.textContent = lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+      switcher.href = lang === 'ru' ? '?lang=en' : '?lang=ru';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') === 'en' ? 'en' : (localStorage.getItem(LANG_KEY) || DEFAULT_LANG);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        e.preventDefault();
+        const next = (document.documentElement.lang || 'ru') === 'ru' ? 'en' : 'ru';
+        setLanguage(next);
+        history.replaceState({}, '', `?lang=${next}`);
+      });
+    }
+    setLanguage(lang);
+  });
+</script>
+</body>
+</html>

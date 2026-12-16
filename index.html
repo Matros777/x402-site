@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="title">x402 — платежи для ИИ-агентов | Одним HTTP-запросом</title>
   <meta name="description" data-i18n="metaDescription" content="Протокол x402: ИИ-агенты платят за API в одном HTTP-запросе. Установка x402-wallet и запуск агента. Минимализм, без воды.">
-  <meta name="keywords" data-i18n="keywords" content="x402, x402 протокол, x402 что это, x402 платежи, x402-wallet, x402 кошелек, x402 агент, платежи для ИИ-агентов, ИИ-агенты, агентные платежи, агентские платежи, микроплатежи, машинные платежи, USDC, USDC на Base, криптоплатежи, оплата API агентом, API для ИИ-агентов, x402 coinbase, x402 cloudflare, x402 протокол простыми словами, x402 на русском, генератор x402 агента, установка x402-wallet, как принимать платежи x402">
+  <meta name="keywords" data-i18n="keywords" content="x402, x402 протокол, x402 что это, x402 платежи, x402-wallet, x402-wallet для ИИ-агента, кошелёк ИИ-агента для оплаты API, x402 агент, платежи для ИИ-агентов, ИИ-агенты, агентные платежи, агентские платежи, микроплатежи, машинные платежи, USDC, USDC на Base, криптоплатежи, оплата API агентом, API для ИИ-агентов, x402 coinbase, x402 cloudflare, x402 протокол простыми словами, x402 на русском, генератор x402 агента, установка x402-wallet, как принимать платежи x402, x402 vs mpp, x402 vs stripe, x402 vs l402, x402 vs ap2, mcp vs x402, x402 альтернатива">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:url" content="https://x402-ai-agent.space/">
   <meta property="og:title" content="x402 — платежи для ИИ-агентов | Одним HTTP-запросом">
@@ -1817,6 +1817,20 @@ npx awal send 10 usdc 0x...</pre>
           <p data-i18n="faq.q7.text"><strong>x402-wallet</strong> — лёгкий CLI-кошелёк, заточенный только под x402-платежи агентов. <strong>Coinbase Wallet (awal)</strong> — официальный CLI от Coinbase с полным набором команд: статус, баланс во всех сетях, отправка, swap, auth и поддержка x402. Выбирайте x402-wallet для минимализма, awal — для расширенного функционала.</p>
         </div>
       </div>
+      <div class="step">
+        <div class="idx">?</div>
+        <div class="body">
+          <h3 data-i18n="faq.q8.title">Чем x402 отличается от MPP, Stripe и L402?</h3>
+          <p data-i18n="faq.q8.text"><strong>x402</strong> — HTTP-нативный протокол платежей (статус <code class="inl">402</code> + USDC на Base): платит сам агент, без аккаунтов и подписок. <strong>MPP</strong> (Stripe + Tempo) тоже работает через HTTP 402, но строится вокруг сессий и поддерживает карты, стейблкоины и Lightning. <strong>Stripe</strong> — классический карточный процессинг с комиссией и чекаутом (для микроплатежей в центы дорог). <strong>L402</strong> — предшественник на Lightning (биткоин): 402 + инвойс + макарун. Для платных API и MCP-инструментов x402 — самый простой и дешёвый вариант.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="idx">?</div>
+        <div class="body">
+          <h3 data-i18n="faq.q9.title">Как x402 связан с MCP и AP2?</h3>
+          <p data-i18n="faq.q9.text"><strong>MCP</strong> (Model Context Protocol) отвечает за доступ к инструментам: какие инструменты есть и как их вызвать. <strong>x402</strong> отвечает за оплату: сколько стоит вызов и как заплатить. Вместе они дают платные MCP-инструменты — агент находит инструмент по MCP и платит за вызов по x402. <strong>AP2</strong> (Agent Payments Protocol, Google → FIDO Alliance) — про доверие и подписанные мандаты («что разрешил человек»), а не про микроплатёж; его часто комбинируют с x402.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1907,6 +1921,22 @@ npx awal send 10 usdc 0x...</pre>
         "@type": "Answer",
         "text": "x402-wallet — лёгкий CLI-кошелёк, заточенный только под x402-платежи агентов. Coinbase Wallet (awal) — официальный CLI от Coinbase с полным набором команд: статус, баланс во всех сетях, отправка, swap, auth и поддержка x402."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Чем x402 отличается от MPP, Stripe и L402?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "x402 — HTTP-нативный протокол платежей (статус 402 + USDC на Base): платит сам агент, без аккаунтов и подписок. MPP (Stripe + Tempo) тоже работает через HTTP 402, но строится вокруг сессий и поддерживает карты, стейблкоины и Lightning. Stripe — классический карточный процессинг с комиссией и чекаутом (для микроплатежей в центы дорог). L402 — предшественник на Lightning (биткоин): 402 + инвойс + макарун. Для платных API и MCP-инструментов x402 — самый простой и дешёвый вариант."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как x402 связан с MCP и AP2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MCP (Model Context Protocol) отвечает за доступ к инструментам: какие инструменты есть и как их вызвать. x402 отвечает за оплату: сколько стоит вызов и как заплатить. Вместе они дают платные MCP-инструменты — агент находит инструмент по MCP и платит за вызов по x402. AP2 (Agent Payments Protocol, Google → FIDO Alliance) — про доверие и подписанные мандаты («что разрешил человек»), а не про микроплатёж; его часто комбинируют с x402."
+      }
     }
   ]
 }
@@ -1940,7 +1970,7 @@ npx awal send 10 usdc 0x...</pre>
     "title": "x402 — платежи для ИИ-агентов | Одним HTTP-запросом",
     "metaDescription": "Протокол x402: ИИ-агенты платят за API в одном HTTP-запросе. Установка x402-wallet и запуск агента. Минимализм, без воды.",
     "ogTitle": "x402 — платежи для ИИ-агентов | Одним HTTP-запросом",
-    "keywords": "x402, x402 протокол, x402 что это, x402 платежи, x402-wallet, x402 кошелек, x402 агент, платежи для ИИ-агентов, ИИ-агенты, агентные платежи, агентские платежи, микроплатежи, машинные платежи, USDC, USDC на Base, криптоплатежи, оплата API агентом, API для ИИ-агентов, x402 coinbase, x402 cloudflare, x402 протокол простыми словами, x402 на русском, генератор x402 агента, установка x402-wallet, как принимать платежи x402",
+    "keywords": "x402, x402 протокол, x402 что это, x402 платежи, x402-wallet, x402-wallet для ИИ-агента, кошелёк ИИ-агента для оплаты API, x402 агент, платежи для ИИ-агентов, ИИ-агенты, агентные платежи, агентские платежи, микроплатежи, машинные платежи, USDC, USDC на Base, криптоплатежи, оплата API агентом, API для ИИ-агентов, x402 coinbase, x402 cloudflare, x402 протокол простыми словами, x402 на русском, генератор x402 агента, установка x402-wallet, как принимать платежи x402, x402 vs mpp, x402 vs stripe, x402 vs l402, x402 vs ap2, mcp vs x402, x402 альтернатива",
     "ogDescription": "Как ИИ-агенты платят за API через протокол x402 и кошелёк x402-wallet. Гайд без воды.",
     "nav": {
       "what": "Что это",
@@ -2087,7 +2117,9 @@ npx awal send 10 usdc 0x...</pre>
       "q4": { "title": "Нужен ли отдельный сервер?", "text": "Нет. Агент и кошелёк работают на той же машине, где запущен ваш скрипт. Достаточно Node.js или Python и баланса USDC." },
       "q5": { "title": "Где документация?", "text": "Официально: <a href=\"https://x402.org\" target=\"_blank\" rel=\"noopener\">x402.org</a> и <a href=\"https://docs.x402.org\" target=\"_blank\" rel=\"noopener\">docs.x402.org</a>. По x402-wallet — репозиторий на GitHub (0xKoda/x402-wallet) и сайт x402-wallet.com." },
       "q6": { "title": "Что если баланс кончится?", "text": "Сервер вернёт <code class=\"inl\">402</code> с той же инструкцией. Агент просто не получит данные, пока вы не пополните USDC. Ничего не ломается." },
-      "q7": { "title": "Чем отличается x402-wallet от Coinbase Wallet (awal)?", "text": "<strong>x402-wallet</strong> — лёгкий CLI-кошелёк, заточенный только под x402-платежи агентов. <strong>Coinbase Wallet (awal)</strong> — официальный CLI от Coinbase с полным набором команд: статус, баланс во всех сетях, отправка, swap, auth и поддержка x402. Выбирайте x402-wallet для минимализма, awal — для расширенного функционала." }
+      "q7": { "title": "Чем отличается x402-wallet от Coinbase Wallet (awal)?", "text": "<strong>x402-wallet</strong> — лёгкий CLI-кошелёк, заточенный только под x402-платежи агентов. <strong>Coinbase Wallet (awal)</strong> — официальный CLI от Coinbase с полным набором команд: статус, баланс во всех сетях, отправка, swap, auth и поддержка x402. Выбирайте x402-wallet для минимализма, awal — для расширенного функционала." },
+      "q8": { "title": "Чем x402 отличается от MPP, Stripe и L402?", "text": "<strong>x402</strong> — HTTP-нативный протокол платежей (статус <code class=\"inl\">402</code> + USDC на Base): платит сам агент, без аккаунтов и подписок. <strong>MPP</strong> (Stripe + Tempo) тоже работает через HTTP 402, но строится вокруг сессий и поддерживает карты, стейблкоины и Lightning. <strong>Stripe</strong> — классический карточный процессинг с комиссией и чекаутом (для микроплатежей в центы дорог). <strong>L402</strong> — предшественник на Lightning (биткоин): 402 + инвойс + макарун. Для платных API и MCP-инструментов x402 — самый простой и дешёвый вариант." },
+      "q9": { "title": "Как x402 связан с MCP и AP2?", "text": "<strong>MCP</strong> (Model Context Protocol) отвечает за доступ к инструментам: какие инструменты есть и как их вызвать. <strong>x402</strong> отвечает за оплату: сколько стоит вызов и как заплатить. Вместе они дают платные MCP-инструменты — агент находит инструмент по MCP и платит за вызов по x402. <strong>AP2</strong> (Agent Payments Protocol, Google → FIDO Alliance) — про доверие и подписанные мандаты («что разрешил человек»), а не про микроплатёж; его часто комбинируют с x402." },
     },
     "bankr": {
       "kicker": "Без кошелька",
@@ -2168,7 +2200,7 @@ npx awal send 10 usdc 0x...</pre>
     "title": "x402 — payments for AI agents | One HTTP request",
     "metaDescription": "x402 protocol: how AI agents pay for APIs in a single HTTP request. Install x402-wallet and run your own agent. Minimal, factual, no fluff.",
     "ogTitle": "x402 — payments for AI agents | One HTTP request",
-    "keywords": "x402, x402 protocol, x402 payments, x402 payment protocol, x402 crypto, x402 coinbase, x402 cloudflare, x402 facilitator, x402 bazaar, x402scan, x402-wallet, x402 wallet, x402 agent, x402 ai agents, x402 agentic payments, agentic payments, agentic payments protocol, ai agent payments, ai agent payment protocol, ai agent payment system, machine payments protocol, machine-to-machine payments, micropayments, USDC payments, USDC on Base, crypto payments, pay per API call, x402 tutorial, x402 generator",
+    "keywords": "x402, x402 protocol, x402 payments, x402 payment protocol, x402 crypto, x402 coinbase, x402 cloudflare, x402 facilitator, x402 bazaar, x402scan, x402-wallet, x402 agent wallet, agent wallet x402, x402 wallet for AI agents, x402 agent, x402 ai agents, x402 agentic payments, agentic payments, agentic payments protocol, ai agent payments, ai agent payment protocol, ai agent payment system, machine payments protocol, machine-to-machine payments, micropayments, USDC payments, USDC on Base, crypto payments, pay per API call, x402 tutorial, x402 generator, x402 vs mpp, x402 vs stripe, x402 vs l402, x402 vs ap2, mcp vs x402, x402 alternative",
     "ogDescription": "How AI agents pay for APIs via the x402 protocol and x402-wallet. A no-fluff guide.",
     "nav": {
       "what": "What is it",
@@ -2315,7 +2347,9 @@ npx awal send 10 usdc 0x...</pre>
       "q4": { "title": "Is a separate server needed?", "text": "No. The agent and wallet run on the same machine as your script. Node.js or Python and a USDC balance is enough." },
       "q5": { "title": "Where is the documentation?", "text": "Official: <a href=\"https://x402.org\" target=\"_blank\" rel=\"noopener\">x402.org</a> and <a href=\"https://docs.x402.org\" target=\"_blank\" rel=\"noopener\">docs.x402.org</a>. For x402-wallet — GitHub repo (0xKoda/x402-wallet) and x402-wallet.com." },
       "q6": { "title": "What if the balance runs out?", "text": "The server returns <code class=\"inl\">402</code> with the same instruction. The agent simply won’t get the data until you top up USDC. Nothing breaks." },
-      "q7": { "title": "What\u2019s the difference between x402-wallet and Coinbase Wallet (awal)?", "text": "<strong>x402-wallet</strong> is a lightweight CLI wallet designed specifically for agent x402 payments. <strong>Coinbase Wallet (awal)</strong> is the official Coinbase CLI with a full command set: status, multi-chain balance, send, swap, auth, and x402 support. Choose x402-wallet for minimalism, awal for extended features." }
+      "q7": { "title": "What\u2019s the difference between x402-wallet and Coinbase Wallet (awal)?", "text": "<strong>x402-wallet</strong> is a lightweight CLI wallet designed specifically for agent x402 payments. <strong>Coinbase Wallet (awal)</strong> is the official Coinbase CLI with a full command set: status, multi-chain balance, send, swap, auth, and x402 support. Choose x402-wallet for minimalism, awal for extended features." },
+      "q8": { "title": "How does x402 differ from MPP, Stripe and L402?", "text": "<strong>x402</strong> is an HTTP-native payment protocol (<code class=\"inl\">402</code> status + USDC on Base): the agent pays by itself with no accounts or subscriptions. <strong>MPP</strong> (Stripe + Tempo) also uses HTTP 402 but is built around sessions and supports cards, stablecoins and Lightning. <strong>Stripe</strong> is classic card processing with fees and checkout (too expensive for cent-level micropayments). <strong>L402</strong> is the Lightning (Bitcoin) predecessor: 402 + invoice + macaroon. For paid APIs and MCP tools x402 is the simplest and cheapest option." },
+      "q9": { "title": "How is x402 related to MCP and AP2?", "text": "<strong>MCP</strong> (Model Context Protocol) defines tool access: which tools exist and how to call them. <strong>x402</strong> handles payment: how much a call costs and how to pay. Together they enable paid MCP tools — the agent discovers a tool via MCP and pays per call via x402. <strong>AP2</strong> (Agent Payments Protocol, Google → FIDO Alliance) is about trust and signed mandates (“what did the human authorize”), not about the micropayment itself; it is often combined with x402." },
     },
     "bankr": {
       "kicker": "No wallet needed",
