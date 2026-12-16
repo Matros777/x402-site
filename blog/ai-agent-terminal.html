@@ -453,6 +453,8 @@ docker compose up -d --build</code></pre>
  <li data-i18n="li36">Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.</li>
 </ul>
 
+<p data-i18n="pChat"><strong>Чат и файлы.</strong> У своего сообщения есть кнопки <strong>✎</strong> (изменить и отправить заново — сообщение и ответ после него удаляются) и <strong>↩</strong> (вернуть в поле ввода). Любой файл из панели «Файлы» или «Память → Файлы» открывается во встроенном просмотрщике: подсветка синтаксиса, номера строк, горизонтальный и вертикальный скролл, высота окна по размеру файла, картинки в лайтбоксе, PDF, аудио и видео, бинарные — карточкой со скачиванием.</p>
+
 <h2 data-i18n="h2_10">С телефона и выход в интернет</h2>
 
 <p data-i18n="p18">Веб-интерфейс адаптивный и работает с телефона из коробки — Telegram не единственный вариант. Пока телефон в одной Wi-Fi-сети с машиной, где запущен контейнер, чат открывается по локальному адресу: ни домен, ни HTTPS для этого не нужны.</p>
@@ -650,6 +652,7 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  li34: "Нажмите ⚙ в верхней панели → <strong>Провайдеры</strong> → выберите пресет (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) или вставьте свой base URL и ключ → загрузите модели → нажмите <strong>Use</strong>.",
  li35: "Для бесплатного старта подойдёт OpenRouter с моделью <code>:free</code>; для полностью локального — Ollama с <code>qwen2.5:7b</code>. Опционально добавьте ключ Exa для <code>exa_search</code>, image API для <code>generate_image</code> и Telegram-бота.",
  li36: "Проверьте агента в чате: «Покажи курс BTC и сделай скриншот https://example.com» — вы увидите компактный таймлайн вызовов инструментов (с раскрытием args/result по клику), ответ с ценой BTC и скриншот.",
+ pChat: "<strong>Чат и файлы.</strong> У своего сообщения есть кнопки <strong>✎</strong> (изменить и отправить заново — сообщение и ответ после него удаляются) и <strong>↩</strong> (вернуть в поле ввода). Любой файл из панели «Файлы» или «Память → Файлы» открывается во встроенном просмотрщике: подсветка синтаксиса, номера строк, горизонтальный и вертикальный скролл, высота окна по размеру файла, картинки в лайтбоксе, PDF, аудио и видео, бинарные — карточкой со скачиванием.",
  h2_9: "Кому это подойдёт",
  p17: "AI Agent Terminal — для разработчиков и технических пользователей, которым нужен <strong>свой</strong> агент: с локальными моделями и без облачной зависимости, с реальными инструментами и браузером, доступом из Telegram и расписанием, с данными на собственной машине. Проект открыт для идей и вклада: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">документация RU</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
  h2_10: "С телефона и выход в интернет",
@@ -775,6 +778,7 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  li34: "Click ⚙ → <strong>Providers</strong> → pick a preset (Ollama, OpenRouter, DeepSeek, Groq, LM Studio, ASI1) or enter a custom base URL + key → fetch models → press <strong>Use</strong>.",
  li35: "For a free cloud start use OpenRouter with a <code>:free</code> model; for fully local use Ollama with <code>qwen2.5:7b</code>. Optionally add an Exa key for <code>exa_search</code>, image API for <code>generate_image</code>, and a Telegram bot.",
  li36: "Test the agent in chat: \"Show the BTC price and take a screenshot of https://example.com\" — you will see a compact tool timeline (click to expand args/result), an answer with the BTC price and the screenshot.",
+ pChat: "<strong>Chat and files.</strong> Your own message has <strong>✎</strong> (edit and resend — the message and the reply after it are removed) and <strong>↩</strong> (return to the input). Any file from the Files panel or Memory → Files opens in the built-in viewer: syntax highlighting, line numbers, horizontal and vertical scroll, window height follows the file size, images in the lightbox, PDF, audio and video, binary files as a card with Download.",
  h2_9: "Who is it for?",
  p17: "AI Agent Terminal is for developers and technical users who want <strong>their own</strong> agent: local models without cloud lock-in, real tools and a browser, Telegram access and schedules, with data on their own machine. The project is open to ideas and contributions: <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, <a href=\"https://github.com/Matros777/ai-agent-terminal#readme\">documentation</a>, <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
  h2_10: "Phone access and going online",
