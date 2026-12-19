@@ -1217,8 +1217,10 @@
         margin-left: calc(50% - 50vw);
         margin-right: calc(50% - 50vw);
         margin-top: 18px;
-        height: 100dvh;
-        min-height: 100dvh;
+        /* below the sticky header: full viewport height minus header height (--mob-hdr set by JS) */
+        height: calc(100dvh - var(--mob-hdr, 0px));
+        min-height: calc(100dvh - var(--mob-hdr, 0px));
+        scroll-margin-top: var(--mob-hdr, 0px);
         border-radius: 0;
         border-left: 0;
         border-right: 0;
@@ -1245,6 +1247,23 @@
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async></script>
+  <script>
+  /* mobile: terminal height = viewport minus sticky header height (keeps it exactly on one screen) */
+  (function () {
+    function syncMobHdr() {
+      var h = document.querySelector('header.site');
+      if (!h) return;
+      var hh = Math.round(h.getBoundingClientRect().height || h.offsetHeight || 0);
+      document.documentElement.style.setProperty('--mob-hdr', hh + 'px');
+    }
+    syncMobHdr();
+    window.addEventListener('resize', syncMobHdr);
+    window.addEventListener('orientationchange', syncMobHdr);
+    window.addEventListener('load', function () { syncMobHdr(); setTimeout(syncMobHdr, 400); });
+    setTimeout(syncMobHdr, 600);
+    try { if (window.ResizeObserver) { var h = document.querySelector('header.site'); if (h) new ResizeObserver(syncMobHdr).observe(h); } } catch (e) {}
+  })();
+  </script>
 </head>
 <body>
 
