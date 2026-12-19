@@ -1017,15 +1017,16 @@
       letter-spacing: 0.02em;
     }
     .chat-markdown pre {
-      background: #1a1a2e;
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 36px 14px 14px;
+      font-family: inherit;
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 26px 12px 10px;
       overflow-x: auto;
-      margin: 10px 0;
-      font-size: 13px;
+      margin: 6px 0;
+      font-size: 0.95em;
       position: relative;
-      scrollbar-color: #444 #1a1a2e;
+      scrollbar-color: #444 #141414;
       scrollbar-width: thin;
     }
     .chat-markdown pre::-webkit-scrollbar {
@@ -1043,15 +1044,19 @@
       background: #555;
     }
     .chat-markdown code {
-      background: #1a1a2e;
-      padding: 2px 6px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      padding: 1px 5px;
       border-radius: 4px;
-      font-size: 13px;
+      font-family: inherit;
+      font-size: 0.95em;
       color: #e2e8f0;
     }
     .chat-markdown pre code {
       background: none;
+      border: 0;
       padding: 0;
+      font-size: inherit;
     }
     .chat-markdown a {
       color: #4f8cff;
@@ -1061,25 +1066,30 @@
       color: #80b3ff;
     }
     .chat-markdown p {
-      margin: 6px 0;
-      line-height: 1.35;
+      margin: 4px 0;
+      line-height: 1.5;
     }
     .chat-markdown h1, .chat-markdown h2, .chat-markdown h3,
     .chat-markdown h4, .chat-markdown h5, .chat-markdown h6 {
-      margin: 12px 0 6px;
-      color: #e2e8f0;
-      font-weight: 600;
+      margin: 10px 0 4px;
+      font-family: inherit;
+      font-size: 1.02em;
+      line-height: 1.3;
+      color: #f0f0f0;
+      font-weight: 700;
     }
+    .chat-markdown strong { font-weight: 700; color: #f5f5f5; }
+    .chat-markdown em { color: #c8c8c8; }
     .chat-markdown ul, .chat-markdown ol {
-      margin: 6px 0;
-      padding-left: 22px;
+      margin: 4px 0;
+      padding-left: 20px;
     }
     .chat-markdown li {
-      margin: 3px 0;
+      margin: 1px 0;
     }
     .chat-markdown blockquote {
       border-left: 3px solid #4f8cff;
-      margin: 8px 0;
+      margin: 6px 0;
       padding: 4px 12px;
       color: #94a3b8;
       background: rgba(79,140,255,0.06);
@@ -1087,12 +1097,12 @@
     }
     .chat-markdown table {
       border-collapse: collapse;
-      margin: 8px 0;
-      font-size: 13px;
+      margin: 6px 0;
+      font-size: 0.95em;
     }
     .chat-markdown th, .chat-markdown td {
       border: 1px solid #333;
-      padding: 6px 10px;
+      padding: 4px 8px;
       text-align: left;
     }
     .chat-markdown th {
@@ -1102,8 +1112,19 @@
     .chat-markdown hr {
       border: none;
       border-top: 1px solid #333;
-      margin: 12px 0;
+      margin: 8px 0;
     }
+    /* AI markdown inside terminal: keep terminal mono font, no pre-wrap gaps */
+    .terminal-line.agent-result .chat-markdown {
+      display: block;
+      white-space: normal;
+      font-family: inherit;
+      line-height: 1.5;
+      margin: 2px 2px 6px;
+    }
+    .terminal-line.agent-result .chat-markdown > :first-child { margin-top: 0; }
+    .terminal-line.agent-result .chat-markdown > :last-child { margin-bottom: 0; }
+    .terminal-line.agent-result .chat-markdown .ai-tag { color: #4f8cff; }
     .copy-btn {
       position: absolute;
       top: 4px;
@@ -2841,7 +2862,9 @@ npx awal send 10 usdc 0x...</pre>
           chatHistory.push({ role: 'assistant', content: reply });
           const displayText = translateTerminal(reply, lang);
           const html = marked.parse(displayText);
-          terminalLog('<span style="color:#4f8cff;">ai&gt;</span> <span class="chat-markdown">' + html + '</span>', 'agent-result', reply);
+          const aiTag = '<span class="ai-tag">ai&gt;</span>';
+          const mdBody = /^<p>/.test(html) ? '<p>' + aiTag + ' ' + html.slice(3) : '<p>' + aiTag + '</p>' + html;
+          terminalLog('<div class="chat-markdown">' + mdBody + '</div>', 'agent-result', reply);
           addCopyButtons();
         } else {
           terminalLog('<span style="color:#ef4444;">❌ no reply</span>', 'agent-error');
