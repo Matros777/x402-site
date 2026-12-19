@@ -311,6 +311,7 @@
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
+    .grid.grid-2 { grid-template-columns: 1fr 1fr; }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -1207,6 +1208,40 @@
       .agent-teaser-media img { width: 76px; height: 76px; border-radius: 14px; }
       .agent-teaser h2 { font-size: 1.2rem; }
       .agent-teaser p { font-size: 0.92rem; }
+      /* agent cards: single column on phones */
+      .grid.grid-2 { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 18px; }
+      /* terminal: full-screen on mobile (100vw wide, full viewport height) */
+      #demo-terminal {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        margin-top: 18px;
+        height: 100dvh;
+        min-height: 100dvh;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #demo-terminal .terminal-body {
+        height: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 12px;
+        font-size: 0.82rem;
+      }
+      #demo-terminal .terminal-chat {
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      }
+      #demo-terminal .terminal-chat-input { font-size: 0.85rem; }
+    }
+    @media (max-width: 420px) {
+      .demo-controls { flex-direction: column; gap: 8px; }
+      .demo-controls .demo-input,
+      .demo-controls .demo-btn { width: 100%; }
+      .demo-controls .demo-btn { text-align: center; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async></script>
@@ -1572,7 +1607,7 @@ node agent.js</pre>
       <p data-i18n="demos.desc">Попробуй x402-агентов без пополнения кошелька. Все запросы проходят через протокол с <code class="inl">amount: "0"</code> — реальный 402 handshake, списания нет.</p>
     </div>
 
-    <div class="grid" style="grid-template-columns:1fr 1fr;">
+    <div class="grid grid-2">
 
       <div class="card" data-agent="free-signal">
         <div class="card-head">
@@ -1727,7 +1762,7 @@ npx awal send 10 usdc 0x...</pre>
       <p data-i18n="bankr.desc">x402 принимает оплату в <strong>USDC на сети Base</strong>.<br>Кошелёк ставить не обязательно: пополнение через биржу → Bankr → оплата агента из чата.</p>
     </div>
 
-    <div class="grid" style="grid-template-columns:1fr 1fr;">
+    <div class="grid grid-2">
 
       <div class="card">
         <h3><span class="step-badge">1</span> <span data-i18n="bankr.step1.title">На Pionex обменяй что угодно на ETH</span></h3>
