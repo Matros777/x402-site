@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="title">AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space</title>
-  <meta name="description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <title data-i18n="title">AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями — x402-ai-agent.space</title>
+  <meta name="description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
   <meta name="robots" content="index, follow">
   <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:url" content="https://x402-ai-agent.space/blog/ai-agent-terminal">
-  <meta property="og:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space">
-  <meta property="og:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <meta property="og:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями — x402-ai-agent.space">
+  <meta property="og:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="x402-ai-agent.space">
   <meta property="og:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-cover.jpg">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space">
-  <meta name="twitter:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
+  <meta name="twitter:title" data-i18n="title" content="AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями — x402-ai-agent.space">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.">
   <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-cover.jpg">
   <link rel="canonical" href="https://x402-ai-agent.space/blog/ai-agent-terminal">
   <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/ai-agent-terminal?lang=ru">
@@ -305,13 +305,13 @@
   <div class="wrap">
  <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
 
- <img src="/assets/img/blog/ai-agent-terminal-cover.jpg" alt="AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями" loading="lazy">
+ <img src="/assets/img/blog/ai-agent-terminal-cover.jpg" alt="AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями" loading="lazy">
 
- <h1 data-i18n="h1">AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями</h1>
+ <h1 data-i18n="h1">AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями</h1>
 
  <div class="meta" data-i18n="meta">2026-12-16 · 10 мин чтения</div>
 
-<p data-i18n="p1">AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 35 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.</p>
+<p data-i18n="p1">AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 36 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.</p>
 
 <h2 data-i18n="h2_1">Зачем ещё один ИИ-агент</h2>
 
@@ -386,7 +386,7 @@ docker compose up -d --build</code></pre>
 
 <p data-i18n="p12">Для локальной модели с окном 4K–8K токенов связка «контекст 0–2 сообщения + 5–8 шагов + короткий системный промпт» даёт комфортную работу без обрезки и тормозов. Для DeepSeek с окном 1M можно включить полный контекст и работать в длинных сессиях.</p>
 
-<h2 data-i18n="h2_5">Все 35 встроенных инструментов</h2>
+<h2 data-i18n="h2_5">Все 36 встроенных инструментов</h2>
 
 <p data-i18n="p13">Инструменты сгруппированы по назначению; у каждого есть описание, которое модель видит сразу.</p>
 
@@ -493,9 +493,9 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  <div class="gh-cta-body">
   <div class="gh-cta-kicker" data-i18n="ctaEndKicker">Open source · AGPL-3.0 · self-hosted</div>
   <h3 data-i18n="ctaEndTitle">Попробуйте AI Agent Terminal на своей машине</h3>
-  <p data-i18n="ctaEndDesc">Один Docker-контейнер, 35 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.</p>
+  <p data-i18n="ctaEndDesc">Один Docker-контейнер, 36 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.</p>
   <div class="gh-cta-tags">
-   <span data-i18n="ctaTag1">35 инструментов</span>
+   <span data-i18n="ctaTag1">36 инструментов</span>
    <span data-i18n="ctaTag2">MCP + Playwright</span>
    <span data-i18n="ctaTag3">cron → Telegram</span>
    <span data-i18n="ctaTag4">Docker · PWA</span>
@@ -522,8 +522,8 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
-  "description": "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
+  "headline": "AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями",
+  "description": "Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
   "datePublished": "2026-12-16",
   "author": {
     "@type": "Organization",
@@ -546,7 +546,7 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
+      "name": "AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями",
       "item": "https://x402-ai-agent.space/blog/ai-agent-terminal"
     }
   ]
@@ -558,13 +558,13 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
   const DEFAULT_LANG = 'ru';
   const LANG_KEY = 'x402_lang';
   const embeddedRu = {
- title: "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями — x402-ai-agent.space",
- metaDescription: "Локальный ИИ-агент в одном Docker-контейнере: 35 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
+ title: "AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями — x402-ai-agent.space",
+ metaDescription: "Локальный ИИ-агент в одном Docker-контейнере: 36 инструментов, MCP, Playwright, Telegram-бот, cron и скиллы. Разбираем, как он работает даже со слабыми локальными моделями через Ollama, как устроен контекст диалога, sandbox-безопасность и установка за 4 команды.",
  nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" },
  backLink: "← Назад к блогу",
- h1: "AI Agent Terminal: свой ИИ-агент в Docker с 35 инструментами и локальными моделями",
+ h1: "AI Agent Terminal: свой ИИ-агент в Docker с 36 инструментами и локальными моделями",
  meta: "2026-12-16 · 10 мин чтения",
- p1: "AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 35 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.",
+ p1: "AI Agent Terminal — это локальный ИИ-агент, который живёт в одном Docker-контейнере и управляется через обычный веб-интерфейс: тёмный терминальный чат, устанавливаемый как PWA на компьютер и телефон. В коробке уже есть 36 инструментов, MCP-серверы, headless-браузер Playwright, Telegram-бот, задачи по расписанию с отчётами, скиллы и память. Проект распространяется как open source (AGPL-3.0): ключи, чаты и данные остаются на вашей машине, без аккаунтов, подписок и телеметрии.",
  h2_1: "Зачем ещё один ИИ-агент",
  p2: "Большинство «агентных» проектов сегодня — это либо облачные платформы, где вы платите за подписку и отдаёте переписку и ключи третьей стороне, либо конструкторы, которые начинаются с пустого чата и требуют вручную собирать инструменты, схемы и MCP-серверы. AI Agent Terminal занял другую позицию: это <strong>self-hosted агент, готовый из коробки</strong>. Один контейнер, одна команда запуска, один ключ провайдера (или локальная модель) — и у вас работающий агент с инструментами, браузером, памятью, Telegram-ботом и расписанием.",
  p3: "Проект доступен на GitHub: <a href=\"https://github.com/Matros777/ai-agent-terminal\">Matros777/ai-agent-terminal</a>, подробная документация на русском — в <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">README.ru.md</a>. Для пользователей OpenClaw есть скилл, который сам разворачивает терминал в Docker и объясняет настройку: <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
@@ -604,7 +604,7 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  li22: "<strong>Вложения.</strong> Изображения передаются vision-модели как image_url; текстовые файлы вставляются в сообщение; файлы из <code>workspace/</code> доступны через файловые инструменты.",
  li23: "<strong>После перезагрузки страницы</strong> сообщения, шаги инструментов и результат подтягиваются из SQLite — чат выглядит так же, как при живом ответе.",
  p12: "Для локальной модели с окном 4K–8K токенов связка «контекст 0–2 сообщения + 5–8 шагов + короткий системный промпт» даёт комфортную работу без обрезки и тормозов. Для DeepSeek с окном 1M можно включить полный контекст и работать в длинных сессиях.",
- h2_5: "Все 35 встроенных инструментов",
+ h2_5: "Все 36 встроенных инструментов",
  p13: "Инструменты сгруппированы по назначению; у каждого есть описание, которое модель видит сразу.",
  t1: "Категория",
  t2: "Инструменты",
@@ -673,10 +673,10 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  ctaMidBtn2: "README / установка",
  ctaEndKicker: "Open source · AGPL-3.0 · self-hosted",
  ctaEndTitle: "Попробуйте AI Agent Terminal на своей машине",
- ctaEndDesc: "Один Docker-контейнер, 35 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.",
+ ctaEndDesc: "Один Docker-контейнер, 36 инструментов, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.",
  ctaEndBtn1: "GitHub проекта →",
  ctaEndBtn2: "README.ru / установка",
- ctaTag1: "35 инструментов",
+ ctaTag1: "36 инструментов",
  ctaTag2: "MCP + Playwright",
  ctaTag3: "cron → Telegram",
  ctaTag4: "Docker · PWA",
@@ -684,13 +684,13 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
     copyBtn: "⧉ Копировать",
   };
   const embeddedEn = {
- title: "AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models — x402-ai-agent.space",
- metaDescription: "A local AI agent in a single Docker container: 35 tools, MCP, Playwright, a Telegram bot, cron and skills. How it runs even on weak local models via Ollama, how dialog context works, sandbox security and a 4-command install — with free and local key options.",
+ title: "AI Agent Terminal: a self-hosted AI agent with 36 tools that runs on local models — x402-ai-agent.space",
+ metaDescription: "A local AI agent in a single Docker container: 36 tools, MCP, Playwright, a Telegram bot, cron and skills. How it runs even on weak local models via Ollama, how dialog context works, sandbox security and a 4-command install — with free and local key options.",
  nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" },
  backLink: "← Back to blog",
- h1: "AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models",
+ h1: "AI Agent Terminal: a self-hosted AI agent with 36 tools that runs on local models",
  meta: "2026-12-16 · 10 min read",
- p1: "AI Agent Terminal is a local AI agent that lives in one Docker container and is controlled through a clean web interface — a dark terminal-style chat that installs as a PWA on desktop and mobile. It ships with 35 built-in tools, MCP server support, a headless Playwright browser, a Telegram bot, scheduled tasks with reports, skills and memory. The project is open source (AGPL-3.0): keys, chats and data stay on your machine, with no accounts, subscriptions or telemetry.",
+ p1: "AI Agent Terminal is a local AI agent that lives in one Docker container and is controlled through a clean web interface — a dark terminal-style chat that installs as a PWA on desktop and mobile. It ships with 36 built-in tools, MCP server support, a headless Playwright browser, a Telegram bot, scheduled tasks with reports, skills and memory. The project is open source (AGPL-3.0): keys, chats and data stay on your machine, with no accounts, subscriptions or telemetry.",
  h2_1: "Why another AI agent?",
  p2: "Most agent projects today are either cloud platforms where you pay a subscription and hand over your conversations and keys to a third party, or frameworks that start with an empty chat and make you wire tools, schemas and MCP servers by hand. AI Agent Terminal takes a different position: it is a <strong>self-hosted agent that works out of the box</strong>. One container, one start command, one provider key (or a local model) — and you get a working agent with tools, a browser, memory, a Telegram bot and schedules.",
  p3: "Source code and docs: <a href=\"https://github.com/Matros777/ai-agent-terminal\">Matros777/ai-agent-terminal</a>, full README in English — <a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.md\">README.md</a>. There is also an OpenClaw skill that installs the terminal in Docker and walks users through setup: <a href=\"https://clawhub.ai/matros777\">ClawHub @matros777</a>.",
@@ -730,7 +730,7 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  li22: "<strong>Attachments.</strong> Images are passed to vision models as image_url; text files are inserted into the message; files in <code>workspace/</code> are reachable via file tools.",
  li23: "<strong>After a page reload</strong>, messages, tool steps and results are loaded from SQLite — the chat looks the same as it did live.",
  p12: "For a small local model with a 4K–8K token window, the combination \"0–2 context messages + 5–8 steps + a compact system prompt\" keeps the agent fast and within limits. For a model like DeepSeek with a 1M context you can enable full history for long sessions.",
- h2_5: "All 35 built-in tools",
+ h2_5: "All 36 built-in tools",
  p13: "Tools are grouped by purpose; each one has a description the model sees right away.",
  t1: "Category",
  t2: "Tools",
@@ -799,10 +799,10 @@ caddy reverse-proxy --from chat.example.com --to 127.0.0.1:8020</code></pre>
  ctaMidBtn2: "README / install",
  ctaEndKicker: "Open source · AGPL-3.0 · self-hosted",
  ctaEndTitle: "Try AI Agent Terminal on your own machine",
- ctaEndDesc: "One Docker container, 35 tools, local models via Ollama and no telemetry. Star the repo on GitHub if you find it useful.",
+ ctaEndDesc: "One Docker container, 36 tools, local models via Ollama and no telemetry. Star the repo on GitHub if you find it useful.",
  ctaEndBtn1: "Project on GitHub →",
  ctaEndBtn2: "README / install",
- ctaTag1: "35 tools",
+ ctaTag1: "36 tools",
  ctaTag2: "MCP + Playwright",
  ctaTag3: "cron → Telegram",
  ctaTag4: "Docker · PWA",
