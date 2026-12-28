@@ -5,8 +5,15 @@
     <link>https://x402-ai-agent.space/blog/</link>
     <description>Articles about x402 protocol, AI agent payments, agentic economy, and autonomous agents.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://x402-ai-agent.space/feed.xml" rel="self" type="application/rss+xml"/>
+ <item>
+ <title>AI Agent Terminal 0.1.121: an About page, two themes, 12 indicators and tool icons</title>
+ <link>https://x402-ai-agent.space/blog/ai-agent-terminal-v0121</link>
+ <guid isPermaLink="true">https://x402-ai-agent.space/blog/ai-agent-terminal-v0121</guid>
+ <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+ <description>What's new in AI Agent Terminal this December: an About tab with the version and one-click updates, new Gold and Metallic themes, 12 working indicators, 43 tool icons with MCP auto-pick, plus fixed chat auto-scroll and an honest step limit.</description>
+ </item>
  <item>
  <title>AI Agent Terminal: a self-hosted AI agent with 35 tools that runs on local models</title>
  <link>https://x402-ai-agent.space/blog/ai-agent-terminal</link>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов — x402-ai-agent.space</title>
+  <meta name="description" data-i18n="metaDescription" content="Что нового в AI Agent Terminal за декабрь: вкладка «О программе» с версией и обновлением в один клик, две темы Gold и Metallic, 12 индикаторов ожидания, 43 значка инструментов и автоподбор для MCP, плюс исправленный автоскролл и честный лимит шагов.">
+  <meta name="robots" content="index, follow">
+  <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:url" content="https://x402-ai-agent.space/blog/ai-agent-terminal-v0121">
+  <meta property="og:title" data-i18n="title" content="AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов — x402-ai-agent.space">
+  <meta property="og:description" data-i18n="metaDescription" content="Что нового в AI Agent Terminal за декабрь: вкладка «О программе» с версией и обновлением в один клик, две темы Gold и Metallic, 12 индикаторов ожидания, 43 значка инструментов и автоподбор для MCP, плюс исправленный автоскролл и честный лимит шагов.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="x402-ai-agent.space">
+  <meta property="og:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-v0121-cover.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n="title" content="AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов — x402-ai-agent.space">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Что нового в AI Agent Terminal за декабрь: вкладка «О программе» с версией и обновлением в один клик, две темы Gold и Metallic, 12 индикаторов ожидания, 43 значка инструментов и автоподбор для MCP, плюс исправленный автоскролл и честный лимит шагов.">
+  <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-v0121-cover.jpg">
+  <link rel="canonical" href="https://x402-ai-agent.space/blog/ai-agent-terminal-v0121">
+  <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/ai-agent-terminal-v0121?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://x402-ai-agent.space/blog/ai-agent-terminal-v0121?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://x402-ai-agent.space/blog/ai-agent-terminal-v0121">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="robots" href="/robots.txt">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="yandex-tableau-widget" content="/assets/favicon/yandex-tableau.png">
+  <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150.png">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --border: #222;
+      --border-subtle: #1a1a1a;
+      --text: #ffffff;
+      --text-secondary: #c9c9c9;
+      --muted: #8f8f8f;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    .wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: #a3a3a3; flex-shrink: 0;
+    }
+    .logo-img { height: 34px; width: auto; border-radius: 6px; }
+    .logo span span { color: #a3a3a3; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav .link {
+      padding: 8px 14px; border-radius: var(--radius-xs);
+      font-size: 0.875rem; color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    nav .link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .lang-switch {
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      padding: 6px 14px !important; font-size: 0.8rem !important;
+    }
+    .lang-switch:hover { border-color: #444; background: rgba(255,255,255,0.06) !important; }
+
+    article { padding: 48px 0 80px; }
+    article img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: 437px;
+      object-fit: cover;
+      margin: 0 auto 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    article h1 {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+    article h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 40px 0 16px;
+    }
+    article p {
+      margin-bottom: 18px;
+      color: var(--text-secondary);
+    }
+    article p strong { color: var(--text); font-weight: 600; }
+    .highlight {
+      margin: 28px 0;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(139,92,246,0.06));
+      border: 1px solid rgba(34,211,238,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .note {
+      margin: 28px 0;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .note a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .note a:hover { color: var(--text); }
+
+    footer.site {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 32px 0 56px; }
+      article h2 { margin-top: 32px; }
+      /* Mobile only: show the whole cover, no cropping (desktop unchanged).
+         !important + html body overrides the fixed 437px / object-fit:cover rule above. */
+      html body article img,
+      html body article figure img,
+      html body article img.inline {
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: contain !important;
+        margin: 14px auto !important;
+      }
+    }
+    /* --- Header: full-width like main page --- */
+    header.site .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header.site .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    header.site .logo { font-size: 1.25rem; gap: 10px; }
+    header.site .logo span span { color: #a3a3a3; }
+    header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    header.site nav .link { padding: 8px 12px; }
+    header.site .lang-switch { margin-left: 8px; }
+/* --- GitHub CTA cards (same style as the homepage teaser) --- */
+    .gh-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; font-size: 0.9rem; font-weight: 500;
+      border-radius: var(--radius-sm); background: #2a2a2a; color: #d4d4d4 !important;
+      border: 1px solid #333; cursor: pointer; text-align: center;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .gh-btn:hover {
+      background: #3a3a3a; color: #f5f5f5 !important; border-color: #555;
+      transform: translateY(-1px);
+    }
+    .gh-btn.ghost { background: transparent; color: #8f8f8f !important; border-color: #2a2a2a; }
+    .gh-btn.ghost:hover { background: rgba(255,255,255,0.06); color: #cfcfcf !important; border-color: #444; transform: translateY(-1px); }
+    .gh-cta {
+      display: flex; align-items: center; gap: 22px;
+      margin: 32px 0; padding: 24px 26px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition);
+    }
+    .gh-cta:hover { border-color: #2f2f2f; }
+    .gh-cta-media { flex: 0 0 auto; }
+    article .gh-cta-media img {
+      display: block; width: 96px; height: 96px; max-width: none; margin: 0;
+      border-radius: 18px; border: 1px solid var(--border); background: #050505;
+      object-fit: cover;
+    }
+    .gh-cta-end .gh-cta-media img { width: 112px; height: 112px; }
+    .gh-cta-mid .gh-cta-media img { width: 84px; height: 84px; }
+    .gh-cta-body { min-width: 0; flex: 1 1 auto; }
+    .gh-cta-kicker {
+      font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #3b82f6; margin-bottom: 8px;
+    }
+    .gh-cta h3 {
+      font-size: 1.18rem; font-weight: 600; letter-spacing: -0.02em;
+      line-height: 1.3; margin: 0 0 8px; color: var(--text);
+    }
+    .gh-cta p { font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); margin: 0 0 14px; }
+    .gh-cta-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+    .gh-cta-tags span {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--muted); background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: var(--radius-full); white-space: nowrap;
+    }
+    .gh-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gh-cta-mid { padding: 20px 22px; gap: 18px; }
+    @media (max-width: 640px) {
+      .gh-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 18px; margin: 26px 0; }
+      .gh-cta-media { flex: 0 0 auto; }
+      html body article .gh-cta .gh-cta-media img {
+        width: 72px !important; height: 72px !important; max-width: none !important;
+        max-height: none !important; margin: 0 !important; border-radius: 14px !important;
+        object-fit: cover !important;
+      }
+      .gh-cta h3 { font-size: 1.12rem; }
+      .gh-cta p { font-size: 0.92rem; }
+      .gh-cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+      .gh-cta-actions .gh-btn { width: 100%; white-space: normal; }
+      .gh-cta-tags span { font-size: 0.66rem; }
+    }
+  
+/* --- Content basics: lists, inline code, code blocks, tables --- */
+    article ul { margin: 16px 0 22px 22px; color: var(--text-secondary); }
+    article li { margin-bottom: 8px; }
+    article code {
+      font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      background: #161616; border: 1px solid var(--border-subtle);
+      padding: 1px 6px; border-radius: 6px; font-size: 0.88em; color: #d6d6d6;
+    }
+    article table {
+      display: block; width: 100%; max-width: 100%; overflow-x: auto;
+      border-collapse: collapse; margin: 20px 0 26px; font-size: 0.92rem;
+    }
+    article th, article td {
+      text-align: left; vertical-align: top; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); color: var(--text-secondary);
+    }
+    article th { color: var(--text); font-weight: 600; border-bottom-color: #2e2e2e; white-space: nowrap; }
+    article table code { white-space: nowrap; }
+    article pre.code {
+      background: #141414; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 46px 18px 18px;
+      overflow-x: auto; margin: 0;
+      scrollbar-color: #2a2a2a transparent; scrollbar-width: thin;
+    }
+    article pre.code code {
+      background: none; border: 0; padding: 0; border-radius: 0;
+      font-size: 0.86rem; line-height: 1.6; color: #e5e5e5;
+      white-space: pre; font-family: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    article pre.code::-webkit-scrollbar { width: 5px; height: 5px; }
+    article pre.code::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+    article pre.code::-webkit-scrollbar-track { background: transparent; }
+    .code-block { position: relative; margin: 20px 0 28px; }
+    .code-block pre.code { margin-top: 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      background: #222; color: #ddd; border: 1px solid #333;
+      border-radius: 6px; padding: 6px 12px; font-size: 0.78rem;
+      cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s, color .2s;
+    }
+    .copy-btn:hover { background: #333; border-color: #555; color: #fff; }
+    .copy-btn.copied { border-color: #22c55e; color: #22c55e; }
+
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/img/logo.png" alt="x402-ai-agent.space" class="logo-img" width="34" height="34" fetchpriority="low">
+      <span>x402<span>.ai</span></span>
+    </div>
+    <nav>
+      <a class="link" href="/blog/" data-i18n="nav.back">← Блог</a>
+      <a class="link" href="/" data-i18n="nav.home">На сайт</a>
+      <a class="link lang-switch" href="#" data-i18n="nav.lang">🇬🇧 EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap">
+ <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
+
+ <img src="/assets/img/blog/ai-agent-terminal-v0121-cover.jpg" alt="AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов" loading="lazy">
+
+ <h1 data-i18n="h1">AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов</h1>
+
+ <div class="meta" data-i18n="meta">2026-12-29 · 4 мин чтения</div>
+
+<p data-i18n="p1">За две недели после декабрьского обзора AI Agent Terminal вышел 18 релизов — с 0.1.104 по 0.1.121. Ничего не переписывали с нуля: проект стал заметно опрятнее и приятнее в ежедневной работе. Ниже — самое заметное из того, что появилось и починилось.</p>
+
+ <div class="highlight" data-i18n="p2">AI Agent Terminal — self-hosted ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram, cron и обновление в один клик.</div>
+
+<div class="gh-cta gh-cta-mid">
+ <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="84" height="84" loading="lazy" decoding="async"></div>
+ <div class="gh-cta-body">
+  <div class="gh-cta-kicker" data-i18n="ctaA_kicker">AI Agent Terminal · open source</div>
+  <h3 data-i18n="ctaA_title">Свой ИИ-агент в одном Docker-контейнере</h3>
+  <p data-i18n="ctaA_desc">37 инструментов, MCP, Playwright, Telegram и cron. Исходники и установка в 4 команды — на GitHub, обзор — на сайте проекта.</p>
+  <div class="gh-cta-actions">
+   <a class="gh-btn" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="ctaA_btn1">GitHub проекта →</a>
+   <a class="gh-btn ghost" href="https://aiagentterminal.space" target="_blank" rel="noopener" data-i18n="ctaA_btn2">Сайт проекта →</a>
+  </div>
+ </div>
+</div>
+
+<h2 data-i18n="h2_1">Коротко: что нового</h2>
+
+<ul>
+ <li data-i18n="li1"><strong>Страница «О программе»</strong> в Настройках: баннер, описание, установленная версия, проверка обновлений и ссылки на GitHub.</li>
+ <li data-i18n="li2"><strong>Две темы</strong> — Gold (тёплая кремово-золотая, по умолчанию) и Metallic (сдержанный металл). Акцент меняется во всём интерфейсе и в индикаторе ожидания.</li>
+ <li data-i18n="li3"><strong>12 индикаторов ожидания</strong> в переключателе «Индикатор чата» — от терминального лица V14 до Death Star D4 TALK (по умолчанию) и Actor Terminal.</li>
+ <li data-i18n="li4"><strong>Значки инструментов</strong>: 43 SVG-иконки, свои значки у MCP-серверов, значки в строке шагов и в «Арсенале инструментов».</li>
+ <li data-i18n="li5"><strong>Обновление в один клик</strong> прямо из приложения: подписанные релизы, полоса прогресса и автоперезапуск.</li>
+ <li data-i18n="li6"><strong>Фиксы поведения</strong>: чат больше не уводит индикатор «Working…» под поле ввода при появлении инструментов; лимит шагов считается по выполненным инструментам, а не по итерациям.</li>
+</ul>
+
+<h2 data-i18n="h2_2">«О программе»: версия, обновления и ссылки в одном месте</h2>
+
+<p data-i18n="p3">В Настройках появилась вкладка <strong>About / «О программе»</strong>. В ней:</p>
+
+<ul>
+ <li data-i18n="li7">баннер проекта (тот же, что на лендинге);</li>
+ <li data-i18n="li8">установленная версия — читается из приложения живьём;</li>
+ <li data-i18n="li9">статус обновлений: «Установлена последняя версия» или «Доступна новая версия: vX»;</li>
+ <li data-i18n="li10">кнопка «Проверить обновления», а если апдейт есть — кнопка «Обновить до vX» (тот же подписанный сценарий обновления, что и по кнопке в шапке);</li>
+ <li data-i18n="li11">ссылки: GitHub-репозиторий, релизы, Issues, сайт и лицензия AGPL-3.0.</li>
+</ul>
+
+<p data-i18n="p4">Раньше версию приходилось искать в «Общих» настройках, а ссылки на проект — в README. Теперь всё в одном окне, и его можно открыть с телефона.</p>
+
+<h2 data-i18n="h2_3">Две темы: Gold и Metallic</h2>
+
+<p data-i18n="p5">В «Общих» появился переключатель темы. <strong>Gold</strong> — тёплые кремово-золотые акценты (она включена по умолчанию), <strong>Metallic</strong> — холодный металл. Меняются не только кнопки: цвет берут из темы индикатор (включая canvas-анимации), ссылки, кнопки подтверждения и даже градиент приветственной надписи в пустом чате.</p>
+
+<div class="gh-cta gh-cta-mid">
+ <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="84" height="84" loading="lazy" decoding="async"></div>
+ <div class="gh-cta-body">
+  <div class="gh-cta-kicker" data-i18n="ctaB_kicker">AI Agent Terminal · v0.1.121</div>
+  <h3 data-i18n="ctaB_title">Хотите увидеть 12 индикаторов вживую?</h3>
+  <p data-i18n="ctaB_desc">Поставьте AI Agent Terminal за 4 команды — git clone, docker compose up — и откройте http://localhost:8020. Обновление — кнопкой в шапке.</p>
+  <div class="gh-cta-actions">
+   <a class="gh-btn" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="ctaB_btn1">GitHub проекта →</a>
+   <a class="gh-btn ghost" href="https://aiagentterminal.space" target="_blank" rel="noopener" data-i18n="ctaB_btn2">Сайт проекта →</a>
+  </div>
+ </div>
+</div>
+
+<h2 data-i18n="h2_4">12 индикаторов ожидания</h2>
+
+<p data-i18n="p6">Пока агент думает и вызывает инструменты, в пузыре и в строке шагов крутится один из 12 индикаторов:</p>
+
+<ul>
+ <li data-i18n="li12"><code>SCAN</code> — точки и терминал (32 px);</li>
+ <li data-i18n="li13"><code>Terminal face (V14)</code> и <code>Terminal face + code</code> (32 px);</li>
+ <li data-i18n="li14"><code>Metal grid</code> — сфера из квадратов;</li>
+ <li data-i18n="li15"><code>Classic</code> — глянцевый шар;</li>
+ <li data-i18n="li16"><code>Cortex</code> (V7) — рой квадратов;</li>
+ <li data-i18n="li17"><code>Quantum</code> (V8) — орбиты;</li>
+ <li data-i18n="li18"><code>Globe 3D</code> (V9) — каркасный глобус;</li>
+ <li data-i18n="li19"><code>Gold orb</code> (V19) — металл и искры;</li>
+ <li data-i18n="li20"><code>Death Star D4</code> — пульс и искры;</li>
+ <li data-i18n="li21"><code>Death Star D4 TALK</code> — «живые глаза», <strong>по умолчанию</strong>;</li>
+ <li data-i18n="li22"><code>Actor terminal</code> — лицо и код (34×24).</li>
+</ul>
+
+<p data-i18n="p7">Все круглые индикаторы — 24 px, чтобы не ломать высоту строки. Выбор применяется к новым сообщениям, перезапуск не нужен.</p>
+
+<h2 data-i18n="h2_5">Значки инструментов: 43 иконки и автоподбор для MCP</h2>
+
+<p data-i18n="p8">У инструментов появились иконки: shell, файлы, веб-поиск, BTC Observer, медиа, память, git, SSH-туннель, cron, MCP и другие — всего 43 значка. Для MCP-серверов значок задаётся в карточке сервера; если своего нет — он подбирается по имени и описанию. Значки видны в строке шагов (последний вызванный инструмент), в «Арсенале инструментов» и в карточках инструментов.</p>
+
+<h2 data-i18n="h2_6">Исправления, которые заметны каждый день</h2>
+
+<ul>
+ <li data-i18n="li23"><strong>Автоскролл.</strong> Когда появлялись первые инструменты, область с «Working…» на полсекунды уезжала под поле ввода, а потом прыгала наверх. Теперь позиция выравнивается мгновенно и на каждом шаге.</li>
+ <li data-i18n="li24"><strong>Лимит шагов.</strong> Бюджет считается по выполненным инструментам, а не по числу итераций: модель не тратит шаги на повторы, а реальный лимит честно написан в промпте.</li>
+ <li data-i18n="li25"><strong>Ссылки в чате</strong> больше не подчёркиваются.</li>
+ <li data-i18n="li26"><strong>«Request stopped.»</strong> теперь с металлическим квадратом вместо эмодзи.</li>
+ <li data-i18n="li27"><strong>Кнопка подтверждения обновления</strong> — в стиле активной кнопки: кремово-золотой градиент и тёмный жирный текст, который не пропадает при наведении.</li>
+</ul>
+
+<h2 data-i18n="h2_7">Как обновиться</h2>
+
+<p data-i18n="p9">Если приложение уже установлено — нажмите кнопку обновления в шапке (или «Обновить до vX» в «О программе»). Вручную — так:</p>
+
+ <div class="code-block">
+ <button class="copy-btn" type="button" onclick="copyBlock('code1', this)" data-i18n="copyBtn">⧉ Копировать</button>
+ <pre class="code"><code data-i18n="code1">git pull
+docker compose up -d --build</code></pre>
+ </div>
+
+<p data-i18n="p10">На Windows — <code>Setup.exe</code> или <code>.\update.ps1</code>. Настройки, чаты, ключи, задачи и тома <code>aat-data</code> / <code>aat-workspace</code> / <code>aat-generated</code> сохраняются. Подлинность релиза можно проверить руками: в релизе лежат <code>SHA256SUMS.txt</code> и <code>SHA256SUMS.txt.sig</code> — подпись проверяется SSH-ключом через <code>ssh-keygen -Y verify</code>.</p>
+
+<h2 data-i18n="h2_8">Ссылки</h2>
+
+<ul>
+ <li data-i18n="li28"><a href="https://github.com/Matros777/ai-agent-terminal">GitHub — Matros777/ai-agent-terminal</a></li>
+ <li data-i18n="li29"><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы и установщики</a></li>
+ <li data-i18n="li30"><a href="https://aiagentterminal.space">Сайт проекта</a> — <a href="https://aiagentterminal.space/how-it-works/">как работает</a>, <a href="https://aiagentterminal.space/mcp/">MCP</a>, <a href="https://aiagentterminal.space/cron/">cron</a>, <a href="https://aiagentterminal.space/telegram/">Telegram</a>, <a href="https://aiagentterminal.space/coding/">code mode</a>, <a href="https://aiagentterminal.space/ollama/">Ollama</a>, <a href="https://aiagentterminal.space/local-llm/">локальные LLM</a>, <a href="https://aiagentterminal.space/windows/">Windows</a>, <a href="https://aiagentterminal.space/vs-cloud/">vs cloud</a></li>
+ <li data-i18n="li31"><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md">README на русском</a></li>
+</ul>
+
+
+<div class="gh-cta gh-cta-end">
+ <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="112" height="112" loading="lazy" decoding="async"></div>
+ <div class="gh-cta-body">
+  <div class="gh-cta-kicker" data-i18n="ctaC_kicker">Open source · AGPL-3.0 · self-hosted</div>
+  <h3 data-i18n="ctaC_title">Попробуйте AI Agent Terminal на своей машине</h3>
+  <p data-i18n="ctaC_desc">Один Docker-контейнер, 37 инструментов, темы Gold и Metallic, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.</p>
+  <div class="gh-cta-tags">
+   <span data-i18n="ctaC_tag1">37 инструментов</span>
+   <span data-i18n="ctaC_tag2">2 темы</span>
+   <span data-i18n="ctaC_tag3">12 индикаторов</span>
+   <span data-i18n="ctaC_tag4">Docker · PWA</span>
+  </div>
+  <div class="gh-cta-actions">
+   <a class="gh-btn" href="https://github.com/Matros777/ai-agent-terminal" target="_blank" rel="noopener" data-i18n="ctaC_btn1">GitHub проекта →</a>
+   <a class="gh-btn ghost" href="https://aiagentterminal.space" target="_blank" rel="noopener" data-i18n="ctaC_btn2">Сайт проекта →</a>
+  </div>
+ </div>
+</div>
+
+  </div>
+</article>
+</main>
+
+<footer class="site" style="border-top:1px solid var(--border-subtle);padding:24px 0;margin-top:16px;">
+  <div class="wrap" style="text-align:center;color:var(--muted);font-size:0.85rem;">
+    <span>© <span id="yr"></span> x402.ai</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов",
+  "description": "Что нового в AI Agent Terminal за декабрь: вкладка «О программе» с версией и обновлением в один клик, две темы Gold и Metallic, 12 индикаторов ожидания, 43 значка инструментов и автоподбор для MCP, плюс исправленный автоскролл и честный лимит шагов.",
+  "datePublished": "2026-12-29",
+  "author": {
+    "@type": "Organization",
+    "name": "x402-ai-agent.space"
+  },
+  "image": "https://x402-ai-agent.space/assets/img/blog/ai-agent-terminal-v0121-cover.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Блог x402",
+      "item": "https://x402-ai-agent.space/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов",
+      "item": "https://x402-ai-agent.space/blog/ai-agent-terminal-v0121"
+    }
+  ]
+}
+</script>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const DEFAULT_LANG = 'ru';
+  const LANG_KEY = 'x402_lang';
+  const embeddedRu = {
+ title: "AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов — x402-ai-agent.space",
+ metaDescription: "Что нового в AI Agent Terminal за декабрь: вкладка «О программе» с версией и обновлением в один клик, две темы Gold и Metallic, 12 индикаторов ожидания, 43 значка инструментов и автоподбор для MCP, плюс исправленный автоскролл и честный лимит шагов.",
+ nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" },
+ backLink: "← Назад к блогу",
+ h1: "AI Agent Terminal 0.1.121: «О программе», две темы, 12 индикаторов и значки инструментов",
+ meta: "2026-12-29 · 4 мин чтения",
+ p1: "За две недели после декабрьского обзора AI Agent Terminal вышел 18 релизов — с 0.1.104 по 0.1.121. Ничего не переписывали с нуля: проект стал заметно опрятнее и приятнее в ежедневной работе. Ниже — самое заметное из того, что появилось и починилось.",
+ p2: "AI Agent Terminal — self-hosted ИИ-агент в одном Docker-контейнере: 37 инструментов, MCP, Playwright, Telegram, cron и обновление в один клик.",
+ h2_1: "Коротко: что нового",
+ li1: "<strong>Страница «О программе»</strong> в Настройках: баннер, описание, установленная версия, проверка обновлений и ссылки на GitHub.",
+ li2: "<strong>Две темы</strong> — Gold (тёплая кремово-золотая, по умолчанию) и Metallic (сдержанный металл). Акцент меняется во всём интерфейсе и в индикаторе ожидания.",
+ li3: "<strong>12 индикаторов ожидания</strong> в переключателе «Индикатор чата» — от терминального лица V14 до Death Star D4 TALK (по умолчанию) и Actor Terminal.",
+ li4: "<strong>Значки инструментов</strong>: 43 SVG-иконки, свои значки у MCP-серверов, значки в строке шагов и в «Арсенале инструментов».",
+ li5: "<strong>Обновление в один клик</strong> прямо из приложения: подписанные релизы, полоса прогресса и автоперезапуск.",
+ li6: "<strong>Фиксы поведения</strong>: чат больше не уводит индикатор «Working…» под поле ввода при появлении инструментов; лимит шагов считается по выполненным инструментам, а не по итерациям.",
+ h2_2: "«О программе»: версия, обновления и ссылки в одном месте",
+ p3: "В Настройках появилась вкладка <strong>About / «О программе»</strong>. В ней:",
+ li7: "баннер проекта (тот же, что на лендинге);",
+ li8: "установленная версия — читается из приложения живьём;",
+ li9: "статус обновлений: «Установлена последняя версия» или «Доступна новая версия: vX»;",
+ li10: "кнопка «Проверить обновления», а если апдейт есть — кнопка «Обновить до vX» (тот же подписанный сценарий обновления, что и по кнопке в шапке);",
+ li11: "ссылки: GitHub-репозиторий, релизы, Issues, сайт и лицензия AGPL-3.0.",
+ p4: "Раньше версию приходилось искать в «Общих» настройках, а ссылки на проект — в README. Теперь всё в одном окне, и его можно открыть с телефона.",
+ h2_3: "Две темы: Gold и Metallic",
+ p5: "В «Общих» появился переключатель темы. <strong>Gold</strong> — тёплые кремово-золотые акценты (она включена по умолчанию), <strong>Metallic</strong> — холодный металл. Меняются не только кнопки: цвет берут из темы индикатор (включая canvas-анимации), ссылки, кнопки подтверждения и даже градиент приветственной надписи в пустом чате.",
+ h2_4: "12 индикаторов ожидания",
+ p6: "Пока агент думает и вызывает инструменты, в пузыре и в строке шагов крутится один из 12 индикаторов:",
+ li12: "<code>SCAN</code> — точки и терминал (32 px);",
+ li13: "<code>Terminal face (V14)</code> и <code>Terminal face + code</code> (32 px);",
+ li14: "<code>Metal grid</code> — сфера из квадратов;",
+ li15: "<code>Classic</code> — глянцевый шар;",
+ li16: "<code>Cortex</code> (V7) — рой квадратов;",
+ li17: "<code>Quantum</code> (V8) — орбиты;",
+ li18: "<code>Globe 3D</code> (V9) — каркасный глобус;",
+ li19: "<code>Gold orb</code> (V19) — металл и искры;",
+ li20: "<code>Death Star D4</code> — пульс и искры;",
+ li21: "<code>Death Star D4 TALK</code> — «живые глаза», <strong>по умолчанию</strong>;",
+ li22: "<code>Actor terminal</code> — лицо и код (34×24).",
+ p7: "Все круглые индикаторы — 24 px, чтобы не ломать высоту строки. Выбор применяется к новым сообщениям, перезапуск не нужен.",
+ h2_5: "Значки инструментов: 43 иконки и автоподбор для MCP",
+ p8: "У инструментов появились иконки: shell, файлы, веб-поиск, BTC Observer, медиа, память, git, SSH-туннель, cron, MCP и другие — всего 43 значка. Для MCP-серверов значок задаётся в карточке сервера; если своего нет — он подбирается по имени и описанию. Значки видны в строке шагов (последний вызванный инструмент), в «Арсенале инструментов» и в карточках инструментов.",
+ h2_6: "Исправления, которые заметны каждый день",
+ li23: "<strong>Автоскролл.</strong> Когда появлялись первые инструменты, область с «Working…» на полсекунды уезжала под поле ввода, а потом прыгала наверх. Теперь позиция выравнивается мгновенно и на каждом шаге.",
+ li24: "<strong>Лимит шагов.</strong> Бюджет считается по выполненным инструментам, а не по числу итераций: модель не тратит шаги на повторы, а реальный лимит честно написан в промпте.",
+ li25: "<strong>Ссылки в чате</strong> больше не подчёркиваются.",
+ li26: "<strong>«Request stopped.»</strong> теперь с металлическим квадратом вместо эмодзи.",
+ li27: "<strong>Кнопка подтверждения обновления</strong> — в стиле активной кнопки: кремово-золотой градиент и тёмный жирный текст, который не пропадает при наведении.",
+ h2_7: "Как обновиться",
+ p9: "Если приложение уже установлено — нажмите кнопку обновления в шапке (или «Обновить до vX» в «О программе»). Вручную — так:",
+ code1: "git pull\ndocker compose up -d --build",
+ p10: "На Windows — <code>Setup.exe</code> или <code>.\\update.ps1</code>. Настройки, чаты, ключи, задачи и тома <code>aat-data</code> / <code>aat-workspace</code> / <code>aat-generated</code> сохраняются. Подлинность релиза можно проверить руками: в релизе лежат <code>SHA256SUMS.txt</code> и <code>SHA256SUMS.txt.sig</code> — подпись проверяется SSH-ключом через <code>ssh-keygen -Y verify</code>.",
+ h2_8: "Ссылки",
+ li28: "<a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub — Matros777/ai-agent-terminal</a>",
+ li29: "<a href=\"https://github.com/Matros777/ai-agent-terminal/releases\">Релизы и установщики</a>",
+ li30: "<a href=\"https://aiagentterminal.space\">Сайт проекта</a> — <a href=\"https://aiagentterminal.space/how-it-works/\">как работает</a>, <a href=\"https://aiagentterminal.space/mcp/\">MCP</a>, <a href=\"https://aiagentterminal.space/cron/\">cron</a>, <a href=\"https://aiagentterminal.space/telegram/\">Telegram</a>, <a href=\"https://aiagentterminal.space/coding/\">code mode</a>, <a href=\"https://aiagentterminal.space/ollama/\">Ollama</a>, <a href=\"https://aiagentterminal.space/local-llm/\">локальные LLM</a>, <a href=\"https://aiagentterminal.space/windows/\">Windows</a>, <a href=\"https://aiagentterminal.space/vs-cloud/\">vs cloud</a>",
+ li31: "<a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">README на русском</a>",
+    ctaA_kicker: "AI Agent Terminal · open source",
+    ctaA_title: "Свой ИИ-агент в одном Docker-контейнере",
+    ctaA_desc: "37 инструментов, MCP, Playwright, Telegram и cron. Исходники и установка в 4 команды — на GitHub, обзор — на сайте проекта.",
+    ctaA_btn1: "GitHub проекта →",
+    ctaA_btn2: "Сайт проекта →",
+    ctaB_kicker: "AI Agent Terminal · v0.1.121",
+    ctaB_title: "Хотите увидеть 12 индикаторов вживую?",
+    ctaB_desc: "Поставьте AI Agent Terminal за 4 команды — git clone, docker compose up — и откройте http://localhost:8020. Обновление — кнопкой в шапке.",
+    ctaB_btn1: "GitHub проекта →",
+    ctaB_btn2: "Сайт проекта →",
+    ctaC_kicker: "Open source · AGPL-3.0 · self-hosted",
+    ctaC_title: "Попробуйте AI Agent Terminal на своей машине",
+    ctaC_desc: "Один Docker-контейнер, 37 инструментов, темы Gold и Metallic, локальные модели через Ollama и никакой телеметрии. Поставьте звезду на GitHub, если проект полезен.",
+    ctaC_tag1: "37 инструментов",
+    ctaC_tag2: "2 темы",
+    ctaC_tag3: "12 индикаторов",
+    ctaC_tag4: "Docker · PWA",
+    ctaC_btn1: "GitHub проекта →",
+    ctaC_btn2: "Сайт проекта →",
+    copyBtn: "⧉ Копировать",
+  };
+  const embeddedEn = {
+ title: "AI Agent Terminal 0.1.121: an About page, two themes, 12 indicators and tool icons — x402-ai-agent.space",
+ metaDescription: "What's new in AI Agent Terminal this December: an About tab with the version and one-click updates, new Gold and Metallic themes, 12 working indicators, 43 tool icons with MCP auto-pick, plus fixed chat auto-scroll and an honest step limit.",
+ nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" },
+ backLink: "← Back to blog",
+ h1: "AI Agent Terminal 0.1.121: an About page, two themes, 12 indicators and tool icons",
+ meta: "2026-12-29 · 4 min read",
+ p1: "In the two weeks since our December overview, AI Agent Terminal shipped 18 releases — from 0.1.104 to 0.1.121. Nothing was rewritten from scratch: the project just became noticeably cleaner and nicer to use every day. Below are the most visible changes and fixes.",
+ p2: "AI Agent Terminal is a self-hosted AI agent in a single Docker container: 37 tools, MCP, Playwright, Telegram, cron — and one-click updates.",
+ h2_1: "In short: what's new",
+ li1: "<strong>An About page</strong> in Settings: the banner, what the app is for, the installed version, an update check and GitHub links.",
+ li2: "<strong>Two themes</strong> — Gold (warm cream-and-gold, the default) and Metallic (a cooler metal look). The accent changes across the whole UI and in the working indicator.",
+ li3: "<strong>12 working indicators</strong> in the \"Chat indicator\" switcher — from the V14 terminal face to Death Star D4 TALK (the default) and Actor Terminal.",
+ li4: "<strong>Tool icons</strong>: 43 SVG icons, custom icons for MCP servers, icons in the tool-flow row and in the Tool Arsenal.",
+ li5: "<strong>One-click updates</strong> right inside the app: signed releases, a progress bar and a restart.",
+ li6: "<strong>Behaviour fixes</strong>: the chat no longer pulls the \"Working…\" indicator under the input field when tools appear; the step limit counts executed tools instead of loop iterations.",
+ h2_2: "About: version, updates and links in one place",
+ p3: "Settings now has an <strong>About</strong> tab. It shows:",
+ li7: "the project banner (the same as on the landing page);",
+ li8: "the installed version, read live from the app;",
+ li9: "the update status: \"You are on the latest version\" or \"New version available: vX\";",
+ li10: "a <strong>Check for updates</strong> button and, when an update exists, an <strong>Update to vX</strong> button (the same signed update flow as the header button);",
+ li11: "links: GitHub repository, releases, issues, the website and the AGPL-3.0 license.",
+ p4: "Previously you had to look for the version under General and for the project links in the README. Now it is all in one window — and it works on a phone too.",
+ h2_3: "Two themes: Gold and Metallic",
+ p5: "General now has a theme switcher. <strong>Gold</strong> gives warm cream-and-gold accents (it is the default), <strong>Metallic</strong> is a cool metal look. It is not just buttons: the working indicator takes its colour from the theme (canvas animations included), as do links, confirmation buttons and even the gradient of the welcome headline in an empty chat.",
+ h2_4: "12 working indicators",
+ p6: "While the agent thinks and calls tools, one of 12 indicators spins in the bubble and in the tool-flow row:",
+ li12: "<code>SCAN</code> — dots and a terminal (32 px);",
+ li13: "<code>Terminal face (V14)</code> and <code>Terminal face + code</code> (32 px);",
+ li14: "<code>Metal grid</code> — a sphere of squares;",
+ li15: "<code>Classic</code> — a glossy ball;",
+ li16: "<code>Cortex</code> (V7) — a swarm of squares;",
+ li17: "<code>Quantum</code> (V8) — orbits;",
+ li18: "<code>Globe 3D</code> (V9) — a wireframe globe;",
+ li19: "<code>Gold orb</code> (V19) — metal and sparks;",
+ li20: "<code>Death Star D4</code> — pulse and sparks;",
+ li21: "<code>Death Star D4 TALK</code> — living eyes, <strong>the default</strong>;",
+ li22: "<code>Actor terminal</code> — face and code (34×24).",
+ p7: "All round indicators are 24 px so they never break the line height. The choice applies to new messages; no restart needed.",
+ h2_5: "Tool icons: 43 icons and MCP auto-pick",
+ p8: "Tools now have icons: shell, files, web search, BTC Observer, media, memory, git, SSH tunnel, cron, MCP and more — 43 icons in total. For MCP servers the icon is set in the server card; if there is none, it is picked by name and description. The icons are visible in the tool-flow row (the last tool called), in the Tool Arsenal and on tool chips.",
+ h2_6: "Fixes you notice every day",
+ li23: "<strong>Auto-scroll.</strong> When the first tools appeared, the \"Working…\" block slid under the input field for half a second and then jumped back up. Now the answer top is aligned instantly, on every step.",
+ li24: "<strong>Step limit.</strong> The budget counts executed tools, not loop iterations: the model no longer wastes steps on retries, and the real limit is stated in the prompt.",
+ li25: "<strong>Links in chat</strong> are no longer underlined.",
+ li26: "<strong>\"Request stopped.\"</strong> now shows a metallic square instead of an emoji.",
+ li27: "<strong>The update confirmation button</strong> follows the active-button style: a cream-to-gold gradient with dark bold text that stays readable on hover.",
+ h2_7: "How to update",
+ p9: "If the app is already installed, press the update button in the header (or \"Update to vX\" in About). Manually:",
+ code1: "git pull\ndocker compose up -d --build",
+ p10: "On Windows use <code>Setup.exe</code> or <code>.\\update.ps1</code>. Settings, chats, keys, tasks and the <code>aat-data</code> / <code>aat-workspace</code> / <code>aat-generated</code> volumes are preserved. You can verify a release by hand: it ships <code>SHA256SUMS.txt</code> and <code>SHA256SUMS.txt.sig</code>, and the signature is checked with an SSH key via <code>ssh-keygen -Y verify</code>.",
+ h2_8: "Links",
+ li28: "<a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub — Matros777/ai-agent-terminal</a>",
+ li29: "<a href=\"https://github.com/Matros777/ai-agent-terminal/releases\">Releases and installers</a>",
+ li30: "<a href=\"https://aiagentterminal.space\">Website</a> — <a href=\"https://aiagentterminal.space/how-it-works/\">how it works</a>, <a href=\"https://aiagentterminal.space/mcp/\">MCP</a>, <a href=\"https://aiagentterminal.space/cron/\">cron</a>, <a href=\"https://aiagentterminal.space/telegram/\">Telegram</a>, <a href=\"https://aiagentterminal.space/coding/\">code mode</a>, <a href=\"https://aiagentterminal.space/ollama/\">Ollama</a>, <a href=\"https://aiagentterminal.space/local-llm/\">local LLMs</a>, <a href=\"https://aiagentterminal.space/windows/\">Windows</a>, <a href=\"https://aiagentterminal.space/vs-cloud/\">vs cloud</a>",
+ li31: "<a href=\"https://github.com/Matros777/ai-agent-terminal/blob/main/README.ru.md\">README (Russian)</a>",
+    ctaA_kicker: "AI Agent Terminal · open source",
+    ctaA_title: "Your own AI agent in a single Docker container",
+    ctaA_desc: "37 tools, MCP, Playwright, Telegram and cron. Source code and a 4-command install are on GitHub; the overview is on the project website.",
+    ctaA_btn1: "GitHub repo →",
+    ctaA_btn2: "Project website →",
+    ctaB_kicker: "AI Agent Terminal · v0.1.121",
+    ctaB_title: "Want to see the 12 indicators live?",
+    ctaB_desc: "Install AI Agent Terminal with 4 commands — git clone, docker compose up — and open http://localhost:8020. Updates come from the button in the header.",
+    ctaB_btn1: "GitHub repo →",
+    ctaB_btn2: "Project website →",
+    ctaC_kicker: "Open source · AGPL-3.0 · self-hosted",
+    ctaC_title: "Try AI Agent Terminal on your own machine",
+    ctaC_desc: "One Docker container, 37 tools, Gold and Metallic themes, local models via Ollama, zero telemetry. Star it on GitHub if the project is useful.",
+    ctaC_tag1: "37 tools",
+    ctaC_tag2: "2 themes",
+    ctaC_tag3: "12 indicators",
+    ctaC_tag4: "Docker · PWA",
+    ctaC_btn1: "GitHub repo →",
+    ctaC_btn2: "Project website →",
+    copyBtn: "⧉ Copy",
+  };
+  function getNested(obj, path) {
+    return path.split('.').reduce((o, p) => (o && o[p] !== undefined) ? o[p] : undefined, obj);
+  }
+  function applyTranslations(data) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = getNested(data, key);
+      if (value !== undefined) {
+        el.innerHTML = value;
+        if (key === 'title') document.title = value;
+        if (key === 'metaDescription') {
+          const meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', value);
+        }
+      }
+    });
+  }
+  function setLanguage(lang) {
+    const data = lang === 'en' ? embeddedEn : embeddedRu;
+    applyTranslations(data);
+    document.documentElement.lang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.textContent = lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+      switcher.href = lang === 'ru' ? '?lang=en' : '?lang=ru';
+    }
+  }
+  function copyBlock(id, btn) {
+    const pre = document.querySelector('[data-i18n="' + id + '"]');
+    if (!pre) return;
+    const text = pre.textContent;
+    const done = () => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ Copied';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(pre, done); });
+    } else {
+      fallbackCopy(pre, done);
+    }
+  }
+  function fallbackCopy(pre, done) {
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges();
+    done();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') === 'en' ? 'en' : (localStorage.getItem(LANG_KEY) || DEFAULT_LANG);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        e.preventDefault();
+        const next = (document.documentElement.lang || 'ru') === 'ru' ? 'en' : 'ru';
+        setLanguage(next);
+        history.replaceState({}, '', `?lang=${next}`);
+      });
+    }
+    setLanguage(lang);
+  });
+</script>
+</body>
+</html>
