@@ -330,7 +330,7 @@
  <li data-i18n="li5"><strong>Модели</strong> — локальная Ollama / llama.cpp или любой OpenAI-совместимый API.</li>
  <li data-i18n="li6"><strong>Каналы</strong> — веб-интерфейс, Telegram-бот, отчёты по расписанию.</li>
  <li data-i18n="li7"><strong>Безопасность</strong> — sandbox, подтверждения, ограниченный доступ к файлам, ключи не в облаке.</li>
- <li data-i18n="li8"><strong>Железо</strong> — идёт ли на 16 ГБ RAM без видеокарты и на Windows, Linux и macOS.</li>
+ <li data-i18n="li8"><strong>Железо</strong> — есть ли видеокарта (4 ГБ VRAM — под qwen3.5:4b, 8+ ГБ — под модели побольше); без неё Ollama на CPU работает, но сложные задачи ей не по зубам. Видеокарты нет — берите провайдера по API.</li>
 </ul>
 
 <h2 data-i18n="h2_3">Четыре категории локальных ИИ-агентов</h2>
@@ -341,7 +341,7 @@
  </thead>
  <tbody>
  <tr><td data-i18n="r1a">Закрытые десктоп-агенты</td><td data-i18n="r1b">Простой старт и красивый интерфейс, но подписка или аккаунт, облачная синхронизация, закрытый код и только Windows/macOS</td></tr>
- <tr><td data-i18n="r2a">Облачные сервисы-агенты</td><td data-i18n="r2b">Ничего не ставить, но это не локально: контекст, ключи и файлы у провайдера, платить ежемесячно</td></tr>
+ <tr><td data-i18n="r2a">Облачные сервисы-агенты</td><td data-i18n="r2b">Ничего не ставить, но это не локально: контекст, ключи и файлы у провайдера, платить ежемесячно. «Облако» здесь — это модель по API: бесплатный ASI1 для несложных задач или платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант; если есть мощная видеокарта, модель можно держать локально в Ollama</td></tr>
  <tr><td data-i18n="r3a">Фреймворки (своя сборка)</td><td data-i18n="r3b">LangGraph, CrewAI, OpenAI Agents SDK: максимум гибкости, но код-связку, инструменты и деплой пишете сами</td></tr>
  <tr><td data-i18n="r4a">Self-hosted open-source агенты</td><td data-i18n="r4b">Один Docker-контейнер на вашем железе, код на GitHub, данные у вас — сюда входит AI Agent Terminal</td></tr>
  </tbody>
@@ -376,8 +376,8 @@
  <li data-i18n="li15"><strong>Открытый код, AGPL-3.0</strong> — исходники на <a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a>, без телеметрии и аккаунта.</li>
  <li data-i18n="li16"><strong>Один Docker-контейнер</strong> — веб-интерфейс на <code>http://localhost:8020</code>, три тома под данные, workspace и сгенерированные медиа.</li>
  <li data-i18n="li17"><strong>37 инструментов из коробки</strong> — shell и файлы, веб-поиск, браузер Playwright, Telegram-бот, cron, память и скиллы, MCP-серверы, крипто-данные (BTC Observer), картинки.</li>
- <li data-i18n="li18"><strong>Ваша модель</strong> — Ollama на той же машине (qwen3.5:4b влезает в 4 ГБ VRAM, qwen2.5:7b идёт на 16 ГБ RAM на CPU) или любой облачный ключ.</li>
- <li data-i18n="li19"><strong>Windows, Linux, macOS</strong> — Setup.exe для Windows или четыре команды Docker; работает даже на старом ноутбуке с 2 ГБ RAM с бесплатным облачным ключом (на нашем тестовом железе: AMD A4-3300M — сборка образа ~14 минут; мини-ПК Intel N97 — полная установка ~314 секунд).</li>
+ <li data-i18n="li18"><strong>Ваша модель</strong> — настраивается ровно один провайдер, и агент работает из коробки. ASI1 — бесплатный ключ, хватает для несложных задач; платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант для серьёзной работы; мощная видеокарта — Ollama локально (qwen3.5:4b влезает в 4 ГБ VRAM).</li>
+ <li data-i18n="li19"><strong>Windows, Linux, macOS</strong> — Setup.exe для Windows или четыре команды Docker; работает даже на старом ноутбуке с 2 ГБ RAM с бесплатным API-ключом ASI1 (на нашем тестовом железе: AMD A4-3300M — сборка образа ~14 минут; мини-ПК Intel N97 — полная установка ~314 секунд).</li>
  <li data-i18n="li20"><strong>Безопасность по умолчанию</strong> — файлы ограничены workspace, shell работает от непривилегированного пользователя sandbox, опасные команды спрашивают подтверждение.</li>
  <li data-i18n="li21"><strong>Подписанные обновления</strong> — стрелка рядом с ONLINE проверяет SHA-256 и SSH-подпись офлайн перед перезапуском контейнера.</li>
 </ul>
@@ -387,7 +387,7 @@
 <h2 data-i18n="h2_6">Как выбрать под себя</h2>
 
 <ul>
- <li data-i18n="li22"><strong>Ноль обслуживания</strong> — облачный сервис или закрытое десктоп-приложение проще; примите подписку и облако вендора.</li>
+ <li data-i18n="li22"><strong>Ноль обслуживания</strong> — облачный сервис или закрытое десктоп-приложение проще; примите подписку и облако вендора. Но модель всё равно нужна: бесплатный ASI1 — для простых задач, платный провайдер (OpenRouter, DeepSeek, Groq) — для серьёзных, Ollama — если есть мощная видеокарта.</li>
  <li data-i18n="li23"><strong>Данные и ключи на своём железе</strong> — self-hosted open-source агент; начните со <a href="https://aiagentterminal.space/ru/download/">скачивания</a> и <a href="https://aiagentterminal.space/ru/install/">установки</a>.</li>
  <li data-i18n="li24"><strong>Строите свой продукт</strong> — фреймворк вроде LangGraph или CrewAI; сравнение — в статье <a href="https://aiagentterminal.space/ru/ai-agent-vs-framework/">«ИИ-агент или фреймворк»</a>.</li>
  <li data-i18n="li25"><strong>Нужен приватный ассистент с shell, браузером, Telegram и cron сегодня</strong> — AI Agent Terminal: 4 команды и один ключ модели.</li>
@@ -395,14 +395,14 @@
 
 <h2 data-i18n="h2_7">Честно: когда AI Agent Terminal не подойдёт</h2>
 
-<p data-i18n="p6">AI Agent Terminal — однопользовательский агент, а не мультиарендная платформа, и модель уровня 70B ноутбук не потянет. Если не хотите обслуживать машину — берите облако. Подробнее — в разделе <a href="https://aiagentterminal.space/ru/docker/#limits">«Когда self-hosted агент не лучший выбор»</a> и в сравнении <a href="https://aiagentterminal.space/ru/vs-cloud/">«локальный агент или облако»</a>.</p>
+<p data-i18n="p6">AI Agent Terminal — однопользовательский агент, а не мультиарендная платформа, и модель уровня 70B ноутбук не потянет. Если не хотите обслуживать машину — берите облачный сервис; провайдер модели всё равно нужен: ASI1 — бесплатно для несложных задач, платный API (OpenRouter, DeepSeek, Groq) — лучший вариант, Ollama — при мощной видеокарте. Подробнее — в разделе <a href="https://aiagentterminal.space/ru/docker/#limits">«Когда self-hosted агент не лучший выбор»</a> и в сравнении <a href="https://aiagentterminal.space/ru/vs-cloud/">«локальный агент или облако»</a>.</p>
 
 <div class="gh-cta gh-cta-mid">
  <div class="gh-cta-media"><img src="/assets/img/agent-terminal.png" alt="AI Agent Terminal" width="84" height="84" loading="lazy" decoding="async"></div>
  <div class="gh-cta-body">
   <div class="gh-cta-kicker" data-i18n="x2_kicker">AI Agent Terminal · 4 команды</div>
   <h3 data-i18n="x2_title">Запуск за 15 минут на своём железе</h3>
-  <p data-i18n="x2_desc">git clone → docker compose up → один ключ модели. Ollama или облачный ключ; 37 инструментов и Telegram-бот работают сразу.</p>
+  <p data-i18n="x2_desc">git clone → docker compose up → один ключ провайдера (ASI1 бесплатно, OpenRouter, DeepSeek) или Ollama — и агент работает из коробки: 37 инструментов и Telegram-бот сразу.</p>
   <div class="gh-cta-actions" data-i18n="x2_actions"><a class="gh-btn" href="https://aiagentterminal.space/ru/download/" target="_blank" rel="noopener">Скачать бесплатно →</a><a class="gh-btn ghost" href="https://aiagentterminal.space/ru/install/" target="_blank" rel="noopener">Установка ИИ-агента на ПК →</a><a class="gh-btn ghost" href="https://aiagentterminal.space/ru/docker/" target="_blank" rel="noopener">ИИ-агент в Docker →</a></div>
  </div>
 </div>
@@ -437,9 +437,9 @@ docker compose up -d --build</code></pre>
 <h2 data-i18n="h2_10">Частые вопросы</h2>
 
 <ul>
- <li data-i18n="li36"><strong>Какой локальный ИИ-агент лучший?</strong> — Зависит от задачи: для приватного однопользовательского агента с реальными инструментами и без подписки сильный выбор — AI Agent Terminal; для «без обслуживания» проще облако; для своей сборки — фреймворк.</li>
- <li data-i18n="li37"><strong>Нужна ли подписка?</strong> — У AI Agent Terminal — нет: AGPL-3.0, бесплатно; платить нужно только за API модели, если выберете платную; Ollama бесплатна.</li>
- <li data-i18n="li38"><strong>Нужна ли видеокарта?</strong> — Нет: 7–8B модели идут на 16 ГБ RAM на CPU, в 4 ГБ VRAM помещается qwen3.5:4b.</li>
+ <li data-i18n="li36"><strong>Какой локальный ИИ-агент лучший?</strong> — Зависит от задачи: для приватного однопользовательского агента с реальными инструментами и без подписки сильный выбор — AI Agent Terminal (добавляется один провайдер — ASI1 бесплатно для несложных задач, платный API — для серьёзных); для «без обслуживания» проще облачный сервис; для своей сборки — фреймворк.</li>
+ <li data-i18n="li37"><strong>Нужна ли подписка?</strong> — У AI Agent Terminal — нет: AGPL-3.0, бесплатно. Из коробки агент не работает, пока не добавите провайдера модели: ASI1 — бесплатный ключ для несложных задач, платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант; Ollama на своём железе — бесплатно, если есть видеокарта.</li>
+ <li data-i18n="li38"><strong>Нужна ли видеокарта?</strong> — Для комфортной работы — да: 4 ГБ VRAM хватит под qwen3.5:4b, 8+ ГБ — под модели побольше. Ollama на CPU работает, но сложные задачи ей вряд ли по силам — для них лучше платный провайдер по API.</li>
  <li data-i18n="li39"><strong>Где данные?</strong> — В трёх томах Docker (aat-data, aat-workspace, aat-generated) на вашем диске, без телеметрии.</li>
 </ul>
 
@@ -525,14 +525,14 @@ docker compose up -d --build</code></pre>
  li5: "<strong>Модели</strong> — локальная Ollama / llama.cpp или любой OpenAI-совместимый API.",
  li6: "<strong>Каналы</strong> — веб-интерфейс, Telegram-бот, отчёты по расписанию.",
  li7: "<strong>Безопасность</strong> — sandbox, подтверждения, ограниченный доступ к файлам, ключи не в облаке.",
- li8: "<strong>Железо</strong> — идёт ли на 16 ГБ RAM без видеокарты и на Windows, Linux и macOS.",
+ li8: "<strong>Железо</strong> — есть ли видеокарта (4 ГБ VRAM — под qwen3.5:4b, 8+ ГБ — под модели побольше); без неё Ollama на CPU работает, но сложные задачи ей не по зубам. Видеокарты нет — берите провайдера по API.",
  h2_3: "Четыре категории локальных ИИ-агентов",
  t1: "Категория",
  t2: "Что ожидать",
  r1a: "Закрытые десктоп-агенты",
  r1b: "Простой старт и красивый интерфейс, но подписка или аккаунт, облачная синхронизация, закрытый код и только Windows/macOS",
  r2a: "Облачные сервисы-агенты",
- r2b: "Ничего не ставить, но это не локально: контекст, ключи и файлы у провайдера, платить ежемесячно",
+ r2b: "Ничего не ставить, но это не локально: контекст, ключи и файлы у провайдера, платить ежемесячно. «Облако» здесь — это модель по API: бесплатный ASI1 для несложных задач или платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант; если есть мощная видеокарта, модель можно держать локально в Ollama",
  r3a: "Фреймворки (своя сборка)",
  r3b: "LangGraph, CrewAI, OpenAI Agents SDK: максимум гибкости, но код-связку, инструменты и деплой пишете сами",
  r4a: "Self-hosted open-source агенты",
@@ -549,18 +549,18 @@ docker compose up -d --build</code></pre>
  li15: "<strong>Открытый код, AGPL-3.0</strong> — исходники на <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, без телеметрии и аккаунта.",
  li16: "<strong>Один Docker-контейнер</strong> — веб-интерфейс на <code>http://localhost:8020</code>, три тома под данные, workspace и сгенерированные медиа.",
  li17: "<strong>37 инструментов из коробки</strong> — shell и файлы, веб-поиск, браузер Playwright, Telegram-бот, cron, память и скиллы, MCP-серверы, крипто-данные (BTC Observer), картинки.",
- li18: "<strong>Ваша модель</strong> — Ollama на той же машине (qwen3.5:4b влезает в 4 ГБ VRAM, qwen2.5:7b идёт на 16 ГБ RAM на CPU) или любой облачный ключ.",
- li19: "<strong>Windows, Linux, macOS</strong> — Setup.exe для Windows или четыре команды Docker; работает даже на старом ноутбуке с 2 ГБ RAM с бесплатным облачным ключом (на нашем тестовом железе: AMD A4-3300M — сборка образа ~14 минут; мини-ПК Intel N97 — полная установка ~314 секунд).",
+ li18: "<strong>Ваша модель</strong> — настраивается ровно один провайдер, и агент работает из коробки. ASI1 — бесплатный ключ, хватает для несложных задач; платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант для серьёзной работы; мощная видеокарта — Ollama локально (qwen3.5:4b влезает в 4 ГБ VRAM).",
+ li19: "<strong>Windows, Linux, macOS</strong> — Setup.exe для Windows или четыре команды Docker; работает даже на старом ноутбуке с 2 ГБ RAM с бесплатным API-ключом ASI1 (на нашем тестовом железе: AMD A4-3300M — сборка образа ~14 минут; мини-ПК Intel N97 — полная установка ~314 секунд).",
  li20: "<strong>Безопасность по умолчанию</strong> — файлы ограничены workspace, shell работает от непривилегированного пользователя sandbox, опасные команды спрашивают подтверждение.",
  li21: "<strong>Подписанные обновления</strong> — стрелка рядом с ONLINE проверяет SHA-256 и SSH-подпись офлайн перед перезапуском контейнера.",
  p5: "Хотите проверить сами? <a href=\"https://aiagentterminal.space/ru/download/\">Скачивание</a> · <a href=\"https://aiagentterminal.space/ru/install/\">Установка</a> · <a href=\"https://aiagentterminal.space/ru/docker/\">AI-агент в Docker на своём сервере</a> · <a href=\"https://aiagentterminal.space/ru/personal-ai-agent/\">Личный ИИ-агент без облака</a>",
  h2_6: "Как выбрать под себя",
- li22: "<strong>Ноль обслуживания</strong> — облачный сервис или закрытое десктоп-приложение проще; примите подписку и облако вендора.",
+ li22: "<strong>Ноль обслуживания</strong> — облачный сервис или закрытое десктоп-приложение проще; примите подписку и облако вендора. Но модель всё равно нужна: бесплатный ASI1 — для простых задач, платный провайдер (OpenRouter, DeepSeek, Groq) — для серьёзных, Ollama — если есть мощная видеокарта.",
  li23: "<strong>Данные и ключи на своём железе</strong> — self-hosted open-source агент; начните со <a href=\"https://aiagentterminal.space/ru/download/\">скачивания</a> и <a href=\"https://aiagentterminal.space/ru/install/\">установки</a>.",
  li24: "<strong>Строите свой продукт</strong> — фреймворк вроде LangGraph или CrewAI; сравнение — в статье <a href=\"https://aiagentterminal.space/ru/ai-agent-vs-framework/\">«ИИ-агент или фреймворк»</a>.",
  li25: "<strong>Нужен приватный ассистент с shell, браузером, Telegram и cron сегодня</strong> — AI Agent Terminal: 4 команды и один ключ модели.",
  h2_7: "Честно: когда AI Agent Terminal не подойдёт",
- p6: "AI Agent Terminal — однопользовательский агент, а не мультиарендная платформа, и модель уровня 70B ноутбук не потянет. Если не хотите обслуживать машину — берите облако. Подробнее — в разделе <a href=\"https://aiagentterminal.space/ru/docker/#limits\">«Когда self-hosted агент не лучший выбор»</a> и в сравнении <a href=\"https://aiagentterminal.space/ru/vs-cloud/\">«локальный агент или облако»</a>.",
+ p6: "AI Agent Terminal — однопользовательский агент, а не мультиарендная платформа, и модель уровня 70B ноутбук не потянет. Если не хотите обслуживать машину — берите облачный сервис; провайдер модели всё равно нужен: ASI1 — бесплатно для несложных задач, платный API (OpenRouter, DeepSeek, Groq) — лучший вариант, Ollama — при мощной видеокарте. Подробнее — в разделе <a href=\"https://aiagentterminal.space/ru/docker/#limits\">«Когда self-hosted агент не лучший выбор»</a> и в сравнении <a href=\"https://aiagentterminal.space/ru/vs-cloud/\">«локальный агент или облако»</a>.",
  h2_8: "Как попробовать за 15 минут",
  code1: "git clone https://github.com/Matros777/ai-agent-terminal.git\ncd ai-agent-terminal\ncp .env.example .env\ndocker compose up -d --build",
  p7: "После этого откройте <code>http://localhost:8020</code> и добавьте один ключ модели в Настройки → Провайдеры. Подробные шаги — в гайдах <a href=\"https://aiagentterminal.space/ru/install/\">«Установка ИИ-агента на ПК»</a>, <a href=\"https://aiagentterminal.space/ru/download/\">«Скачать ИИ-агент бесплатно»</a> и <a href=\"https://aiagentterminal.space/ru/docker/\">«Self-hosted ИИ-агент в Docker»</a>; для Windows есть <a href=\"https://aiagentterminal.space/ru/windows/\">Setup.exe</a>.",
@@ -576,9 +576,9 @@ docker compose up -d --build</code></pre>
  li34: "<a href=\"https://aiagentterminal.space/ru/telegram/\">Telegram ИИ-агент</a>",
  li35: "<a href=\"https://aiagentterminal.space/ru/how-it-works/\">Как работает AI Agent Terminal</a>",
  h2_10: "Частые вопросы",
- li36: "<strong>Какой локальный ИИ-агент лучший?</strong> — Зависит от задачи: для приватного однопользовательского агента с реальными инструментами и без подписки сильный выбор — AI Agent Terminal; для «без обслуживания» проще облако; для своей сборки — фреймворк.",
- li37: "<strong>Нужна ли подписка?</strong> — У AI Agent Terminal — нет: AGPL-3.0, бесплатно; платить нужно только за API модели, если выберете платную; Ollama бесплатна.",
- li38: "<strong>Нужна ли видеокарта?</strong> — Нет: 7–8B модели идут на 16 ГБ RAM на CPU, в 4 ГБ VRAM помещается qwen3.5:4b.",
+ li36: "<strong>Какой локальный ИИ-агент лучший?</strong> — Зависит от задачи: для приватного однопользовательского агента с реальными инструментами и без подписки сильный выбор — AI Agent Terminal (добавляется один провайдер — ASI1 бесплатно для несложных задач, платный API — для серьёзных); для «без обслуживания» проще облачный сервис; для своей сборки — фреймворк.",
+ li37: "<strong>Нужна ли подписка?</strong> — У AI Agent Terminal — нет: AGPL-3.0, бесплатно. Из коробки агент не работает, пока не добавите провайдера модели: ASI1 — бесплатный ключ для несложных задач, платный провайдер (OpenRouter, DeepSeek, Groq) — лучший вариант; Ollama на своём железе — бесплатно, если есть видеокарта.",
+ li38: "<strong>Нужна ли видеокарта?</strong> — Для комфортной работы — да: 4 ГБ VRAM хватит под qwen3.5:4b, 8+ ГБ — под модели побольше. Ollama на CPU работает, но сложные задачи ей вряд ли по силам — для них лучше платный провайдер по API.",
  li39: "<strong>Где данные?</strong> — В трёх томах Docker (aat-data, aat-workspace, aat-generated) на вашем диске, без телеметрии.",
  p8: "Попробуйте на своём железе: <a href=\"https://aiagentterminal.space/ru/download/\">скачать Setup.exe для Windows</a> или выполнить четыре команды выше — и через 15 минут у вас будет локальный ИИ-агент с 37 инструментами, Telegram-ботом и cron.",
     x1_kicker: "AI Agent Terminal · open source",
@@ -587,7 +587,7 @@ docker compose up -d --build</code></pre>
     x1_actions: "<a class=\"gh-btn\" href=\"https://aiagentterminal.space/ru/download/\" target=\"_blank\" rel=\"noopener\">Скачать бесплатно →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/ru/best-local-ai-agents/\" target=\"_blank\" rel=\"noopener\">Лучшие локальные ИИ-агенты →</a><a class=\"gh-btn ghost\" href=\"https://github.com/Matros777/ai-agent-terminal\" target=\"_blank\" rel=\"noopener\">GitHub →</a>",
     x2_kicker: "AI Agent Terminal · 4 команды",
     x2_title: "Запуск за 15 минут на своём железе",
-    x2_desc: "git clone → docker compose up → один ключ модели. Ollama или облачный ключ; 37 инструментов и Telegram-бот работают сразу.",
+    x2_desc: "git clone → docker compose up → один ключ провайдера (ASI1 бесплатно, OpenRouter, DeepSeek) или Ollama — и агент работает из коробки: 37 инструментов и Telegram-бот сразу.",
     x2_actions: "<a class=\"gh-btn\" href=\"https://aiagentterminal.space/ru/download/\" target=\"_blank\" rel=\"noopener\">Скачать бесплатно →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/ru/install/\" target=\"_blank\" rel=\"noopener\">Установка ИИ-агента на ПК →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/ru/docker/\" target=\"_blank\" rel=\"noopener\">ИИ-агент в Docker →</a>",
     x3_kicker: "AI Agent Terminal · open source · AGPL-3.0",
     x3_title: "Попробуйте локального ИИ-агента на своём железе",
@@ -615,14 +615,14 @@ docker compose up -d --build</code></pre>
  li5: "<strong>Models</strong> — local Ollama / llama.cpp or any OpenAI-compatible API.",
  li6: "<strong>Channels</strong> — web UI, Telegram bot, scheduled reports.",
  li7: "<strong>Safety</strong> — sandbox, approvals, limited file access, keys not in the cloud.",
- li8: "<strong>Hardware</strong> — does it run on 16 GB RAM without a GPU, on Windows, Linux and macOS.",
+ li8: "<strong>Hardware</strong> — is there a GPU (4 GB VRAM for qwen3.5:4b, 8+ GB for bigger models); without one Ollama on CPU runs, but complex tasks are beyond it. No GPU - use a model provider via API.",
  h2_3: "Four categories of local AI agents",
  t1: "Category",
  t2: "What to expect",
  r1a: "Closed desktop agents",
  r1b: "Easy start and a nice UI, but a subscription or an account, cloud sync, closed code and Windows/macOS only",
  r2a: "Cloud agent services",
- r2b: "Nothing to install - but not local: context, keys and files live at the provider, monthly payment",
+ r2b: "Nothing to install - but not local: context, keys and files live at the provider, monthly payment. Here the cloud means a model via API: free ASI1 for simple tasks or a paid provider (OpenRouter, DeepSeek, Groq) - the best option; with a powerful GPU you can keep the model locally in Ollama",
  r3a: "Frameworks (DIY)",
  r3b: "LangGraph, CrewAI, OpenAI Agents SDK: maximum flexibility, but you write the glue code, tools and deployment yourself",
  r4a: "Self-hosted open-source agents",
@@ -639,18 +639,18 @@ docker compose up -d --build</code></pre>
  li15: "<strong>Open source, AGPL-3.0</strong> - the source is on <a href=\"https://github.com/Matros777/ai-agent-terminal\">GitHub</a>, no telemetry and no account.",
  li16: "<strong>One Docker container</strong> - the web UI at <code>http://localhost:8020</code>, three volumes for data, workspace and generated media.",
  li17: "<strong>37 tools out of the box</strong> - shell and files, web search, Playwright browser, Telegram bot, cron, memory and skills, MCP servers, crypto data (BTC Observer), images.",
- li18: "<strong>Your model</strong> - Ollama on the same machine (qwen3.5:4b fits a 4 GB GPU, qwen2.5:7b runs on 16 GB RAM on CPU) or any cloud key.",
- li19: "<strong>Windows, Linux, macOS</strong> - Setup.exe for Windows or four Docker commands; it even runs on an old laptop with 2 GB RAM and a free cloud key (on our test hardware: AMD A4-3300M - image build about 14 minutes; Intel N97 mini-PC - full install about 314 seconds).",
+ li18: "<strong>Your model</strong> - you configure exactly one provider and the agent works out of the box. ASI1 is a free key, enough for simple tasks; a paid provider (OpenRouter, DeepSeek, Groq) is the best choice for serious work; with a powerful GPU - local Ollama (qwen3.5:4b fits 4 GB VRAM).",
+ li19: "<strong>Windows, Linux, macOS</strong> - Setup.exe for Windows or four Docker commands; it even runs on an old laptop with 2 GB RAM and a free ASI1 API key (on our test hardware: AMD A4-3300M - image build about 14 minutes; Intel N97 mini-PC - full install about 314 seconds).",
  li20: "<strong>Safe by default</strong> - files stay inside the workspace, shell runs as the unprivileged sandbox user, dangerous commands ask for approval.",
  li21: "<strong>Signed updates</strong> - the arrow next to ONLINE verifies SHA-256 and the SSH signature offline before restarting the container.",
  p5: "Want to test it yourself? <a href=\"https://aiagentterminal.space/download/\">Download</a> · <a href=\"https://aiagentterminal.space/install/\">Install</a> · <a href=\"https://aiagentterminal.space/docker/\">AI agent in Docker on your own server</a> · <a href=\"https://aiagentterminal.space/personal-ai-agent/\">Personal AI agent without the cloud</a>",
  h2_6: "How to choose for yourself",
- li22: "<strong>Zero maintenance</strong> - a cloud service or a closed desktop app is simpler; accept the subscription and the vendor cloud.",
+ li22: "<strong>Zero maintenance</strong> - a cloud service or a closed desktop app is simpler; accept the subscription and the vendor cloud. You still need a model: free ASI1 for simple tasks, a paid provider (OpenRouter, DeepSeek, Groq) for serious work, Ollama if you have a powerful GPU.",
  li23: "<strong>Data and keys on your own hardware</strong> - a self-hosted open-source agent; start with <a href=\"https://aiagentterminal.space/download/\">download</a> and <a href=\"https://aiagentterminal.space/install/\">install</a>.",
  li24: "<strong>You are building your own product</strong> - a framework such as LangGraph or CrewAI; see the comparison <a href=\"https://aiagentterminal.space/ai-agent-vs-framework/\">AI agent vs framework</a>.",
  li25: "<strong>You need a private assistant with shell, browser, Telegram and cron today</strong> - AI Agent Terminal: 4 commands and one model key.",
  h2_7: "Honest limits: when AI Agent Terminal is not the right fit",
- p6: "AI Agent Terminal is a single-user agent, not a multi-tenant platform, and a 70B-class model will not run on a laptop. If you do not want to maintain a machine at all, take a cloud service. More in <a href=\"https://aiagentterminal.space/docker/#limits\">When a self-hosted agent is not the answer</a> and in <a href=\"https://aiagentterminal.space/vs-cloud/\">local agent vs cloud</a>.",
+ p6: "AI Agent Terminal is a single-user agent, not a multi-tenant platform, and a 70B-class model will not run on a laptop. If you do not want to maintain a machine at all, take a cloud service; a model provider is needed anyway: free ASI1 for simple tasks, a paid API (OpenRouter, DeepSeek, Groq) is the best option, Ollama with a powerful GPU. More in <a href=\"https://aiagentterminal.space/docker/#limits\">When a self-hosted agent is not the answer</a> and in <a href=\"https://aiagentterminal.space/vs-cloud/\">local agent vs cloud</a>.",
  h2_8: "Try it in 15 minutes",
  code1: "git clone https://github.com/Matros777/ai-agent-terminal.git\ncd ai-agent-terminal\ncp .env.example .env\ndocker compose up -d --build",
  p7: "Then open <code>http://localhost:8020</code> and add one model key in Settings &rarr; Providers. Step-by-step guides: <a href=\"https://aiagentterminal.space/install/\">Install a local AI agent on your PC</a>, <a href=\"https://aiagentterminal.space/download/\">Free AI agent download</a> and <a href=\"https://aiagentterminal.space/docker/\">Self-hosted AI agent in Docker</a>; for Windows there is <a href=\"https://aiagentterminal.space/windows/\">Setup.exe</a>.",
@@ -666,9 +666,9 @@ docker compose up -d --build</code></pre>
  li34: "<a href=\"https://aiagentterminal.space/telegram/\">Telegram AI agent</a>",
  li35: "<a href=\"https://aiagentterminal.space/how-it-works/\">How AI Agent Terminal works</a>",
  h2_10: "FAQ",
- li36: "<strong>What is the best local AI agent?</strong> - It depends on the task: for a private single-user agent with real tools and no subscription, AI Agent Terminal is a strong pick; for zero maintenance a cloud service is simpler; for your own build a framework is better.",
- li37: "<strong>Do I need a subscription?</strong> - With AI Agent Terminal, no: AGPL-3.0, free; you pay only for a model API if you choose a paid one; Ollama is free.",
- li38: "<strong>Do I need a GPU?</strong> - No: 7-8B models run on 16 GB RAM on CPU, and qwen3.5:4b fits a 4 GB GPU.",
+ li36: "<strong>What is the best local AI agent?</strong> - It depends on the task: for a private single-user agent with real tools and no subscription, AI Agent Terminal is a strong pick (add one provider - free ASI1 for simple tasks, a paid API for serious work); for zero maintenance a cloud service is simpler; for your own build a framework is better.",
+ li37: "<strong>Do I need a subscription?</strong> - With AI Agent Terminal, no: AGPL-3.0, free. Out of the box the agent does not work until you add a model provider: ASI1 is a free key for simple tasks, a paid provider (OpenRouter, DeepSeek, Groq) is the best choice; Ollama on your own hardware is free if you have a GPU.",
+ li38: "<strong>Do I need a GPU?</strong> - For comfortable work, yes: 4 GB VRAM covers qwen3.5:4b, 8+ GB covers bigger models. Ollama on CPU runs, but complex tasks are unlikely to be handled well - for those use a paid provider via API.",
  li39: "<strong>Where is my data?</strong> - In three Docker volumes (aat-data, aat-workspace, aat-generated) on your disk, with no telemetry.",
  p8: "Try it on your own hardware: <a href=\"https://aiagentterminal.space/download/\">download Setup.exe for Windows</a> or run the four commands above - in 15 minutes you will have a local AI agent with 37 tools, a Telegram bot and cron.",
     x1_kicker: "AI Agent Terminal · open source",
@@ -677,7 +677,7 @@ docker compose up -d --build</code></pre>
     x1_actions: "<a class=\"gh-btn\" href=\"https://aiagentterminal.space/download/\" target=\"_blank\" rel=\"noopener\">Download free →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/best-local-ai-agents/\" target=\"_blank\" rel=\"noopener\">Best local AI agents →</a><a class=\"gh-btn ghost\" href=\"https://github.com/Matros777/ai-agent-terminal\" target=\"_blank\" rel=\"noopener\">GitHub →</a>",
     x2_kicker: "AI Agent Terminal · 4 commands",
     x2_title: "Running in 15 minutes on your own hardware",
-    x2_desc: "git clone → docker compose up → one model key. Ollama or a cloud key; 37 tools and the Telegram bot work right away.",
+    x2_desc: "git clone → docker compose up → one provider key (ASI1 free, OpenRouter, DeepSeek) or Ollama - and the agent works out of the box: 37 tools and the Telegram bot right away.",
     x2_actions: "<a class=\"gh-btn\" href=\"https://aiagentterminal.space/download/\" target=\"_blank\" rel=\"noopener\">Download free →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/install/\" target=\"_blank\" rel=\"noopener\">Install a local AI agent on PC →</a><a class=\"gh-btn ghost\" href=\"https://aiagentterminal.space/docker/\" target=\"_blank\" rel=\"noopener\">AI agent in Docker →</a>",
     x3_kicker: "AI Agent Terminal · open source · AGPL-3.0",
     x3_title: "Try a local AI agent on your own hardware",
