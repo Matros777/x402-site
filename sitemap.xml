@@ -583,6 +583,13 @@
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>
  </url>
+ <!-- Blog: best-local-ai-agents-2026 -->
+ <url>
+ <loc>https://x402-ai-agent.space/blog/best-local-ai-agents-2026</loc>
+ <lastmod>2026-12-30</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
  <!-- Wallet Intelligence -->
   <url>
     <loc>https://x402-ai-agent.space/wallet-intelligence/</loc>
