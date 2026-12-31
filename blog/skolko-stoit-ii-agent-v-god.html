@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">Сколько стоит свой ИИ-агент в год: честный расчёт против подписок — x402-ai-agent.space</title>
+  <meta name="description" data-i18n="metaDescription" content="Сколько на самом деле стоит свой ИИ-агент в год: сравниваем подписки на чат, код и картинки с одним Docker-контейнером — электричество, локальная модель через Ollama и бесплатный ключ ASI1 для сложного. Формулы для своего расчёта и честные минусы.">
+  <meta name="robots" content="index, follow">
+  <meta name="msvalidate.01" content="4457C676C7E5C459E1EAC0547DFFC6F1" />
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:url" content="https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god">
+  <meta property="og:title" data-i18n="title" content="Сколько стоит свой ИИ-агент в год: честный расчёт против подписок — x402-ai-agent.space">
+  <meta property="og:description" data-i18n="metaDescription" content="Сколько на самом деле стоит свой ИИ-агент в год: сравниваем подписки на чат, код и картинки с одним Docker-контейнером — электричество, локальная модель через Ollama и бесплатный ключ ASI1 для сложного. Формулы для своего расчёта и честные минусы.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="x402-ai-agent.space">
+  <meta property="og:image" content="https://x402-ai-agent.space/assets/img/blog/skolko-stoit-ii-agent-v-god-cover.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" data-i18n="title" content="Сколько стоит свой ИИ-агент в год: честный расчёт против подписок — x402-ai-agent.space">
+  <meta name="twitter:description" data-i18n="metaDescription" content="Сколько на самом деле стоит свой ИИ-агент в год: сравниваем подписки на чат, код и картинки с одним Docker-контейнером — электричество, локальная модель через Ollama и бесплатный ключ ASI1 для сложного. Формулы для своего расчёта и честные минусы.">
+  <meta name="twitter:image" content="https://x402-ai-agent.space/assets/img/blog/skolko-stoit-ii-agent-v-god-cover.jpg">
+  <link rel="canonical" href="https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god">
+  <link rel="alternate" hreflang="ru" href="https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="robots" href="/robots.txt">
+  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="yandex-tableau-widget" content="/assets/favicon/yandex-tableau.png">
+  <meta name="msapplication-TileImage" content="/assets/favicon/mstile-150.png">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --border: #222;
+      --border-subtle: #1a1a1a;
+      --text: #ffffff;
+      --text-secondary: #c9c9c9;
+      --muted: #8f8f8f;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --radius-full: 9999px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    .wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 500; font-size: 1.25rem; letter-spacing: -0.02em;
+      color: #a3a3a3; flex-shrink: 0;
+    }
+    .logo-img { height: 34px; width: auto; border-radius: 6px; }
+    .logo span span { color: #a3a3a3; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav .link {
+      padding: 8px 14px; border-radius: var(--radius-xs);
+      font-size: 0.875rem; color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    nav .link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .lang-switch {
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      padding: 6px 14px !important; font-size: 0.8rem !important;
+    }
+    .lang-switch:hover { border-color: #444; background: rgba(255,255,255,0.06) !important; }
+
+    article { padding: 48px 0 80px; }
+    article img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: 437px;
+      object-fit: cover;
+      margin: 0 auto 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    article h1 {
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+    article h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 40px 0 16px;
+    }
+    article p {
+      margin-bottom: 18px;
+      color: var(--text-secondary);
+    }
+    article p strong { color: var(--text); font-weight: 600; }
+    .highlight {
+      margin: 28px 0;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(139,92,246,0.06));
+      border: 1px solid rgba(34,211,238,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .note {
+      margin: 28px 0;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .note a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .note a:hover { color: var(--text); }
+
+    footer.site {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      article { padding: 32px 0 56px; }
+      article h2 { margin-top: 32px; }
+      /* Mobile only: show the whole cover, no cropping (desktop unchanged).
+         !important + html body overrides the fixed 437px / object-fit:cover rule above. */
+      html body article img,
+      html body article figure img,
+      html body article img.inline {
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        object-fit: contain !important;
+        margin: 14px auto !important;
+      }
+    }
+    /* --- Header: full-width like main page --- */
+    header.site .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header.site .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    header.site .logo { font-size: 1.25rem; gap: 10px; }
+    header.site .logo span span { color: #a3a3a3; }
+    header.site nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    header.site nav .link { padding: 8px 12px; }
+    header.site .lang-switch { margin-left: 8px; }
+  </style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/img/logo.png" alt="x402-ai-agent.space" class="logo-img" width="34" height="34" fetchpriority="low">
+      <span>x402<span>.ai</span></span>
+    </div>
+    <nav>
+      <a class="link" href="/blog/" data-i18n="nav.back">← Блог</a>
+      <a class="link" href="/" data-i18n="nav.home">На сайт</a>
+      <a class="link lang-switch" href="#" data-i18n="nav.lang">🇬🇧 EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap">
+ <a class="back-link" href="/blog/" data-i18n="backLink">← Назад к блогу</a>
+
+ <img src="/assets/img/blog/skolko-stoit-ii-agent-v-god-cover.jpg" alt="Сколько стоит свой ИИ-агент в год: честный расчёт против подписок" loading="lazy">
+
+ <h1 data-i18n="h1">Сколько стоит свой ИИ-агент в год: честный расчёт против подписок</h1>
+
+ <div class="meta" data-i18n="meta">2026-12-31 · 5 мин чтения</div>
+
+ <div class="highlight" data-i18n="p1">Считаю на декабрь 2026. Цены подписок — публичные прайсы, тарифы у всех меняются; электричество — оценка по среднему потреблению. Формулы приведу, чтобы вы подставили свои значения.</div>
+
+<h2 data-i18n="h2_1">Сколько уходит на подписки</h2>
+
+<p data-i18n="p2">Типичный набор активного пользователя выглядит так:</p>
+
+ <table>
+ <thead>
+ <tr><th data-i18n="t1">Сервис</th><th data-i18n="t2">Цена</th><th data-i18n="t3">В год</th></tr>
+ </thead>
+ <tbody>
+ <tr><td data-i18n="r1a">Чат-ассистент (ChatGPT Plus / Claude Pro)</td><td data-i18n="r1b">~$20/мес</td><td data-i18n="r12">~$240</td></tr>
+ <tr><td data-i18n="r2a">ИИ-редактор кода (Cursor Pro / Copilot Pro)</td><td data-i18n="r2b">$10–20/мес</td><td data-i18n="r22">$120–240</td></tr>
+ <tr><td data-i18n="r3a">Генерация картинок (Midjourney Basic и аналоги)</td><td data-i18n="r3b">~$10/мес</td><td data-i18n="r32">~$120</td></tr>
+ </tbody>
+ </table>
+
+<p data-i18n="p3">Две подписки (чат + код) — это ~$40/мес или ~$480/год. Три — ~$50–60/мес, то есть $600–720/год. К этому добавьте лимиты: у каждой подписки свои квоты, и при упоре в них выбор простой — апгрейд или ждать.</p>
+
+<p data-i18n="p4">И ещё одна вещь, которую легко упустить: подписка даёт <strong>чат</strong>, а не инструменты. Чтобы модель не просто отвечала текстом, а читала ваши файлы, запускала команды, открывала браузер и присылала отчёт в Telegram, нужен агент с инструментами.</p>
+
+<h2 data-i18n="h2_2">Что даёт локальный агент</h2>
+
+<p data-i18n="p5">AI Agent Terminal — открытый (AGPL-3.0) self-hosted агент в одном Docker-контейнере. Веб-чат на <code>localhost:8020</code>, 37 встроенных инструментов: оболочка и файлы, веб-поиск, браузер, Telegram-бот, задачи по расписанию, память, Git, крипто-данные, подключение MCP-серверов. Модель — любая: локальная через Ollama или облачный OpenAI-совместимый API.</p>
+
+<p data-i18n="p6">Цена самого агента — ноль. Без подписки, аккаунта и телеметрии.</p>
+
+<h2 data-i18n="h2_3">Честная стоимость владения</h2>
+
+<p data-i18n="p7">Главная статья расходов — электричество. Формула простая: кВт·ч в год = мощность (кВт) × часы работы. Возьмём для расчёта $0,15 за кВт·ч.</p>
+
+ <table>
+ <thead>
+ <tr><th data-i18n="t1">Железо</th><th data-i18n="t2">Среднее потребление</th><th data-i18n="t3">кВт·ч/год</th><th data-i18n="t4">$/год</th></tr>
+ </thead>
+ <tbody>
+ <tr><td data-i18n="r1a">Мини-ПК (Intel N97, 16 ГБ), 24/7</td><td data-i18n="r1b">~20–25 Вт</td><td data-i18n="r12">175–220</td><td data-i18n="r13">$26–33</td></tr>
+ <tr><td data-i18n="r2a">Ноутбук, 24/7</td><td data-i18n="r2b">~15–20 Вт</td><td data-i18n="r22">130–175</td><td data-i18n="r23">$20–26</td></tr>
+ <tr><td data-i18n="r3a">Десктоп с GPU 4 ГБ, ~4 ч/день</td><td data-i18n="r3b">40 Вт + GPU 60–100 Вт</td><td data-i18n="r32">150–200</td><td data-i18n="r33">$22–30</td></tr>
+ <tr><td data-i18n="r4a">Десктоп с GPU, 24/7</td><td data-i18n="r4b">60–100 Вт</td><td data-i18n="r42">525–876</td><td data-i18n="r43">$79–131</td></tr>
+ </tbody>
+ </table>
+
+<p data-i18n="p8">Итог: софт — $0, электричество — обычно $20–35 в год, если агент живёт на мини-ПК или ноутбуке. Сравните с $480–720 за две-три подписки.</p>
+
+<h2 data-i18n="h2_4">Модель: где может понадобиться ключ</h2>
+
+<ul>
+ <li data-i18n="li1"><strong>Локально (Ollama)</strong> — на видеокарте 4 ГБ или 16 ГБ памяти идёт модель 7–8B (полегче — 3–4B). Ноль за запросы, работает без интернета.</li>
+ <li data-i18n="li2"><strong>Бесплатный ключ ASI1</strong> — для несложных задач; агент запускается даже на слабом ноутбуке без GPU.</li>
+ <li data-i18n="li3"><strong>Платный облачный API по ключу</strong> — платите только за фактические запросы, без месячной подписки: держите его «для сложного» и не платите, когда не пользуетесь.</li>
+</ul>
+
+<h2 data-i18n="h2_5">Где подвох</h2>
+
+<ul>
+ <li data-i18n="li4">Слабее модель — скромнее результат: 7–8B на процессоре отвечает медленно, а для самых сложных задач облачная модель по-прежнему лучше.</li>
+ <li data-i18n="li5">Установка занимает минут пятнадцать: <code>Setup.exe</code> на Windows или четыре команды Docker на Linux, macOS и WSL 2.</li>
+ <li data-i18n="li6">Электричество всё же не ноль: мощный десктоп круглосуточно — это $80–130 в год.</li>
+ <li data-i18n="li7">Сервер ваш: обновления ставятся кнопкой в приложении (подпись релиза проверяется офлайн по SSH-ключу), но отвечать за аптайм тоже вам.</li>
+</ul>
+
+<h2 data-i18n="h2_6">Три сценария</h2>
+
+ <table>
+ <thead>
+ <tr><th data-i18n="t1">Сценарий</th><th data-i18n="t2">В год</th></tr>
+ </thead>
+ <tbody>
+ <tr><td data-i18n="r1a">Две облачные подписки (чат + код)</td><td data-i18n="r1b">~$480</td></tr>
+ <tr><td data-i18n="r2a">Три подписки (с картинками)</td><td data-i18n="r2b">~$600–720</td></tr>
+ <tr><td data-i18n="r3a">Свой агент на мини-ПК 24/7, локальная модель</td><td data-i18n="r3b">$0 софт + $26–33 электричество</td></tr>
+ <tr><td data-i18n="r4a">Гибрид: свой агент + облачный API для сложного</td><td data-i18n="r4b">$0 софт + электричество + оплата по факту</td></tr>
+ </tbody>
+ </table>
+
+<h2 data-i18n="h2_7">Что посчитать самому</h2>
+
+<ul>
+ <li data-i18n="li8">Ваши подписки: сумма в месяц × 12.</li>
+ <li data-i18n="li9">Потребление: Вт ÷ 1000 × часы в год.</li>
+ <li data-i18n="li10">Цена кВт·ч — из своего счёта.</li>
+</ul>
+
+<p data-i18n="p9">Свой агент не «бесплатный» — его стоимость это электричество и ваше время. Зато нет подписки, лимитов и данных на чужом сервере.</p>
+
+<p data-i18n="p10">Гайд по установке: <a href="https://aiagentterminal.space/ru/install/">aiagentterminal.space/ru/install/</a></p>
+
+<p data-i18n="p11">Исходники: <a href="https://github.com/Matros777/ai-agent-terminal">github.com/Matros777/ai-agent-terminal</a></p>
+
+
+  </div>
+</article>
+</main>
+
+<footer class="site" style="border-top:1px solid var(--border-subtle);padding:24px 0;margin-top:16px;">
+  <div class="wrap" style="text-align:center;color:var(--muted);font-size:0.85rem;">
+    <span>© <span id="yr"></span> x402.ai</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Сколько стоит свой ИИ-агент в год: честный расчёт против подписок",
+  "description": "Сколько на самом деле стоит свой ИИ-агент в год: сравниваем подписки на чат, код и картинки с одним Docker-контейнером — электричество, локальная модель через Ollama и бесплатный ключ ASI1 для сложного. Формулы для своего расчёта и честные минусы.",
+  "datePublished": "2026-12-31",
+  "author": {
+    "@type": "Organization",
+    "name": "x402-ai-agent.space"
+  },
+  "image": "https://x402-ai-agent.space/assets/img/blog/skolko-stoit-ii-agent-v-god-cover.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Блог x402",
+      "item": "https://x402-ai-agent.space/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Сколько стоит свой ИИ-агент в год: честный расчёт против подписок",
+      "item": "https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god"
+    }
+  ]
+}
+</script>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const DEFAULT_LANG = 'ru';
+  const LANG_KEY = 'x402_lang';
+  const embeddedRu = {
+ title: "Сколько стоит свой ИИ-агент в год: честный расчёт против подписок — x402-ai-agent.space",
+ metaDescription: "Сколько на самом деле стоит свой ИИ-агент в год: сравниваем подписки на чат, код и картинки с одним Docker-контейнером — электричество, локальная модель через Ollama и бесплатный ключ ASI1 для сложного. Формулы для своего расчёта и честные минусы.",
+ nav: { back: "← Блог", home: "На сайт", lang: "🇬🇧 EN" },
+ backLink: "← Назад к блогу",
+ h1: "Сколько стоит свой ИИ-агент в год: честный расчёт против подписок",
+ meta: "2026-12-31 · 5 мин чтения",
+ p1: "Считаю на декабрь 2026. Цены подписок — публичные прайсы, тарифы у всех меняются; электричество — оценка по среднему потреблению. Формулы приведу, чтобы вы подставили свои значения.",
+ h2_1: "Сколько уходит на подписки",
+ p2: "Типичный набор активного пользователя выглядит так:",
+ t1: "Сценарий",
+ t2: "В год",
+ t3: "кВт·ч/год",
+ r1a: "Две облачные подписки (чат + код)",
+ r1b: "~$480",
+ r12: "175–220",
+ r2a: "Три подписки (с картинками)",
+ r2b: "~$600–720",
+ r22: "130–175",
+ r3a: "Свой агент на мини-ПК 24/7, локальная модель",
+ r3b: "$0 софт + $26–33 электричество",
+ r32: "150–200",
+ p3: "Две подписки (чат + код) — это ~$40/мес или ~$480/год. Три — ~$50–60/мес, то есть $600–720/год. К этому добавьте лимиты: у каждой подписки свои квоты, и при упоре в них выбор простой — апгрейд или ждать.",
+ p4: "И ещё одна вещь, которую легко упустить: подписка даёт <strong>чат</strong>, а не инструменты. Чтобы модель не просто отвечала текстом, а читала ваши файлы, запускала команды, открывала браузер и присылала отчёт в Telegram, нужен агент с инструментами.",
+ h2_2: "Что даёт локальный агент",
+ p5: "AI Agent Terminal — открытый (AGPL-3.0) self-hosted агент в одном Docker-контейнере. Веб-чат на <code>localhost:8020</code>, 37 встроенных инструментов: оболочка и файлы, веб-поиск, браузер, Telegram-бот, задачи по расписанию, память, Git, крипто-данные, подключение MCP-серверов. Модель — любая: локальная через Ollama или облачный OpenAI-совместимый API.",
+ p6: "Цена самого агента — ноль. Без подписки, аккаунта и телеметрии.",
+ h2_3: "Честная стоимость владения",
+ p7: "Главная статья расходов — электричество. Формула простая: кВт·ч в год = мощность (кВт) × часы работы. Возьмём для расчёта $0,15 за кВт·ч.",
+ t4: "$/год",
+ r13: "$26–33",
+ r23: "$20–26",
+ r33: "$22–30",
+ r4a: "Гибрид: свой агент + облачный API для сложного",
+ r4b: "$0 софт + электричество + оплата по факту",
+ r42: "525–876",
+ r43: "$79–131",
+ p8: "Итог: софт — $0, электричество — обычно $20–35 в год, если агент живёт на мини-ПК или ноутбуке. Сравните с $480–720 за две-три подписки.",
+ h2_4: "Модель: где может понадобиться ключ",
+ li1: "<strong>Локально (Ollama)</strong> — на видеокарте 4 ГБ или 16 ГБ памяти идёт модель 7–8B (полегче — 3–4B). Ноль за запросы, работает без интернета.",
+ li2: "<strong>Бесплатный ключ ASI1</strong> — для несложных задач; агент запускается даже на слабом ноутбуке без GPU.",
+ li3: "<strong>Платный облачный API по ключу</strong> — платите только за фактические запросы, без месячной подписки: держите его «для сложного» и не платите, когда не пользуетесь.",
+ h2_5: "Где подвох",
+ li4: "Слабее модель — скромнее результат: 7–8B на процессоре отвечает медленно, а для самых сложных задач облачная модель по-прежнему лучше.",
+ li5: "Установка занимает минут пятнадцать: <code>Setup.exe</code> на Windows или четыре команды Docker на Linux, macOS и WSL 2.",
+ li6: "Электричество всё же не ноль: мощный десктоп круглосуточно — это $80–130 в год.",
+ li7: "Сервер ваш: обновления ставятся кнопкой в приложении (подпись релиза проверяется офлайн по SSH-ключу), но отвечать за аптайм тоже вам.",
+ h2_6: "Три сценария",
+ h2_7: "Что посчитать самому",
+ li8: "Ваши подписки: сумма в месяц × 12.",
+ li9: "Потребление: Вт ÷ 1000 × часы в год.",
+ li10: "Цена кВт·ч — из своего счёта.",
+ p9: "Свой агент не «бесплатный» — его стоимость это электричество и ваше время. Зато нет подписки, лимитов и данных на чужом сервере.",
+ p10: "Гайд по установке: <a href=\"https://aiagentterminal.space/ru/install/\">aiagentterminal.space/ru/install/</a>",
+ p11: "Исходники: <a href=\"https://github.com/Matros777/ai-agent-terminal\">github.com/Matros777/ai-agent-terminal</a>",
+    copyBtn: "⧉ Копировать",
+  };
+  const embeddedEn = {
+ title: "What a self-hosted AI agent costs per year: an honest count vs subscriptions — x402-ai-agent.space",
+ metaDescription: "How much a self-hosted AI agent really costs per year: chat, coding and image subscriptions vs one Docker container - electricity, a local Ollama model and a free ASI1 key for the hard stuff. Formulas to do your own math, plus honest caveats.",
+ nav: { back: "← Blog", home: "Home", lang: "🇷🇺 RU" },
+ backLink: "← Back to blog",
+ h1: "What a self-hosted AI agent costs per year: an honest count vs subscriptions",
+ meta: "2026-12-31 · 5 min read",
+ p1: "Counted in December 2026. Subscription prices are public list prices and change; electricity is an estimate from average consumption. The formulas are here so you can plug in your own numbers.",
+ h2_1: "What subscriptions cost",
+ p2: "A typical stack for an active user:",
+ t1: "Scenario",
+ t2: "Per year",
+ t3: "kWh/year",
+ r1a: "Two cloud subscriptions (chat + code)",
+ r1b: "~$480",
+ r12: "175–220",
+ r2a: "Three subscriptions (with images)",
+ r2b: "~$600–720",
+ r22: "130–175",
+ r3a: "Your own agent on a mini-PC 24/7, local model",
+ r3b: "$0 software + $26–33 electricity",
+ r32: "150–200",
+ p3: "Two subscriptions (chat + code) are about $40/mo, or ~$480/year. Three are ~$50–60/mo, i.e. $600–720/year. Then add the quotas: every subscription has its own limits, and when you hit one the choice is simple — upgrade or wait.",
+ p4: "One more thing that is easy to miss: a subscription gives you a <strong>chat</strong>, not tools. For a model to actually read your files, run commands, open a browser and send a report to Telegram, you need an agent with tools.",
+ h2_2: "What a local agent gives you",
+ p5: "AI Agent Terminal is an open-source (AGPL-3.0) self-hosted agent in one Docker container. A web chat on <code>localhost:8020</code>, 37 built-in tools: shell and files, web search, a browser, a Telegram bot, scheduled tasks, memory, Git, crypto data, MCP servers. The model is up to you: a local Ollama model or any OpenAI-compatible cloud API.",
+ p6: "The agent itself costs zero. No subscription, no account, no telemetry.",
+ h2_3: "The honest cost of ownership",
+ p7: "The main expense is electricity. The formula is simple: kWh per year = power (kW) × hours. Let's use $0.15 per kWh.",
+ t4: "$/year",
+ r13: "$26–33",
+ r23: "$20–26",
+ r33: "$22–30",
+ r4a: "Hybrid: your own agent + cloud API for hard tasks",
+ r4b: "$0 software + electricity + pay-per-use",
+ r42: "525–876",
+ r43: "$79–131",
+ p8: "Total: software $0, electricity usually $20–35 a year on a mini-PC or a laptop. Compare that with $480–720 for two or three subscriptions.",
+ h2_4: "The model: where a key may be needed",
+ li1: "<strong>Locally (Ollama)</strong> — a 7–8B model runs on a 4 GB GPU or 16 GB of RAM (3–4B if you need lighter). Zero cost per request, works offline.",
+ li2: "<strong>A free ASI1 key</strong> — for simple tasks; the agent runs even on a weak laptop without a GPU.",
+ li3: "<strong>A paid cloud API by key</strong> — you pay only for the requests you actually make, with no monthly subscription: keep it \"for the hard stuff\" and pay nothing when idle.",
+ h2_5: "Where the catch is",
+ li4: "A weaker model means weaker results: 7–8B on a CPU is slow, and for the hardest tasks a cloud model is still better.",
+ li5: "Setup takes about fifteen minutes: <code>Setup.exe</code> on Windows, or four Docker commands on Linux, macOS and WSL 2.",
+ li6: "Electricity is not zero: a powerful desktop running around the clock is $80–130 a year.",
+ li7: "The server is yours: updates are a button in the app (the release signature is verified offline with an SSH key), but uptime is your responsibility too.",
+ h2_6: "Three scenarios",
+ h2_7: "Do the math yourself",
+ li8: "Your subscriptions: monthly total × 12.",
+ li9: "Consumption: W ÷ 1000 × hours per year.",
+ li10: "Your kWh price — from your own bill.",
+ p9: "A self-hosted agent is not \"free\" — its cost is electricity and your time. In exchange: no subscription, no quotas, no data on someone else's server.",
+ p10: "Install guide: <a href=\"https://aiagentterminal.space/install/\">aiagentterminal.space/install/</a>",
+ p11: "Source: <a href=\"https://github.com/Matros777/ai-agent-terminal\">github.com/Matros777/ai-agent-terminal</a>",
+    copyBtn: "⧉ Copy",
+  };
+  function getNested(obj, path) {
+    return path.split('.').reduce((o, p) => (o && o[p] !== undefined) ? o[p] : undefined, obj);
+  }
+  function applyTranslations(data) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = getNested(data, key);
+      if (value !== undefined) {
+        el.innerHTML = value;
+        if (key === 'title') document.title = value;
+        if (key === 'metaDescription') {
+          const meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', value);
+        }
+      }
+    });
+  }
+  function setLanguage(lang) {
+    const data = lang === 'en' ? embeddedEn : embeddedRu;
+    applyTranslations(data);
+    document.documentElement.lang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.textContent = lang === 'ru' ? '🇬🇧 EN' : '🇷🇺 RU';
+      switcher.href = lang === 'ru' ? '?lang=en' : '?lang=ru';
+    }
+  }
+  function copyBlock(id, btn) {
+    const pre = document.querySelector('[data-i18n="' + id + '"]');
+    if (!pre) return;
+    const text = pre.textContent;
+    const done = () => {
+      const orig = btn.textContent;
+      btn.textContent = '✅ Copied';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(pre, done); });
+    } else {
+      fallbackCopy(pre, done);
+    }
+  }
+  function fallbackCopy(pre, done) {
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges();
+    done();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') === 'en' ? 'en' : (localStorage.getItem(LANG_KEY) || DEFAULT_LANG);
+    const switcher = document.querySelector('.lang-switch');
+    if (switcher) {
+      switcher.addEventListener('click', e => {
+        e.preventDefault();
+        const next = (document.documentElement.lang || 'ru') === 'ru' ? 'en' : 'ru';
+        setLanguage(next);
+        history.replaceState({}, '', `?lang=${next}`);
+      });
+    }
+    setLanguage(lang);
+  });
+</script>
+</body>
+</html>

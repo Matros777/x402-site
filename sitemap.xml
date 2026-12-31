@@ -590,6 +590,13 @@
  <changefreq>monthly</changefreq>
  <priority>0.8</priority>
  </url>
+ <!-- Blog: skolko-stoit-ii-agent-v-god -->
+ <url>
+ <loc>https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god</loc>
+ <lastmod>2026-12-31</lastmod>
+ <changefreq>monthly</changefreq>
+ <priority>0.8</priority>
+ </url>
  <!-- Wallet Intelligence -->
   <url>
     <loc>https://x402-ai-agent.space/wallet-intelligence/</loc>

@@ -5,8 +5,15 @@
     <link>https://x402-ai-agent.space/blog/</link>
     <description>Articles about x402 protocol, AI agent payments, agentic economy, and autonomous agents.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://x402-ai-agent.space/feed.xml" rel="self" type="application/rss+xml"/>
+ <item>
+ <title>What a self-hosted AI agent costs per year: an honest count vs subscriptions</title>
+ <link>https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god</link>
+ <guid isPermaLink="true">https://x402-ai-agent.space/blog/skolko-stoit-ii-agent-v-god</guid>
+ <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+ <description>How much a self-hosted AI agent really costs per year: chat, coding and image subscriptions vs one Docker container - electricity, a local Ollama model and a free ASI1 key for the hard stuff. Formulas to do your own math, plus honest caveats.</description>
+ </item>
  <item>
  <title>Best local AI agents 2026: how to choose and not buy a subscription</title>
  <link>https://x402-ai-agent.space/blog/best-local-ai-agents-2026</link>
